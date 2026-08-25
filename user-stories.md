@@ -9,6 +9,7 @@
     - [1.2.2 The end-of-day reporting obligation](#122-the-end-of-day-reporting-obligation)
     - [1.2.3 Current process](#123-current-process)
     - [1.2.4 The Amharic-language gap](#124-the-amharic-language-gap)
+  - [1.3 Problems to Solve](#13-problems-to-solve)
 
 ---
 
@@ -40,3 +41,11 @@
 #### 1.2.4 The Amharic-language gap
 
 - **US-1.10** — As an Area Supervisor, I want speech-to-text that is specialized for Amharic, so that my narrations are transcribed accurately enough to anchor professional business reporting.
+
+### 1.3 Problems to Solve
+
+- **US-1.11** — As an Area Supervisor, I want to capture narration during the working day and keep it attached to the same day's report, so that nothing depends on post-day recall and submission is never delayed.
+- **US-1.12** — As an Area Supervisor, I want the audio-to-report transformation fully automated — including the report's fixed structure — so that information I already stated verbally is never rewritten by hand and quality no longer varies with how carefully I format.
+- **US-1.13** — As an Area Supervisor, I want a day covering several branches to produce one consistent report with a working-time range per branch, so that multi-branch reporting stops being complex and error-prone to format.
+- **US-1.14** — As an Area Supervisor, I want speech-to-text and AI that handle Amharic properly rather than general-purpose tools with poor Ethiopian-language support, so that transcription accuracy is high and AI-assisted reporting is actually worth adopting.
+- **US-1.15** — As an Area Supervisor, I want built-in export to multiple formats, so that producing the deliverable never depends on external editing tools.
