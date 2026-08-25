@@ -10,6 +10,7 @@
     - [1.2.3 Current process](#123-current-process)
     - [1.2.4 The Amharic-language gap](#124-the-amharic-language-gap)
   - [1.3 Problems to Solve](#13-problems-to-solve)
+  - [1.4 Solution Objectives](#14-solution-objectives)
 
 ---
 
@@ -49,3 +50,19 @@
 - **US-1.13** — As an Area Supervisor, I want a day covering several branches to produce one consistent report with a working-time range per branch, so that multi-branch reporting stops being complex and error-prone to format.
 - **US-1.14** — As an Area Supervisor, I want speech-to-text and AI that handle Amharic properly rather than general-purpose tools with poor Ethiopian-language support, so that transcription accuracy is high and AI-assisted reporting is actually worth adopting.
 - **US-1.15** — As an Area Supervisor, I want built-in export to multiple formats, so that producing the deliverable never depends on external editing tools.
+
+### 1.4 Solution Objectives
+
+- **US-1.16** — As an Area Supervisor, I want to record one or more audio clips per working day directly in the browser and attach every clip to that same day's report, so that capturing the day requires nothing beyond my voice and the application.
+- **US-1.17** — As an Area Supervisor, I want every clip transcribed automatically while the transcription itself remains raw material — a source I refine, never something presented to me as the finished report — and re-transcribable at any clip whenever accuracy is in doubt, so that verification always stays available.
+- **US-1.18** — As an Area Supervisor, I want to edit the transcription directly, save my edits, and revert at any moment back to the untouched original, so that manual fixing stays simple and fully recoverable.
+- **US-1.19** — As an Area Supervisor, I want to instruct the AI to fix the transcription by typing the instruction — or by speaking it aloud, letting its transcription fill the same field for me to review before applying — so that corrections never force typing when my voice is faster.
+- **US-1.20** — As an Area Supervisor, I want report generation to combine the metadata the report format defines — everything behind the header lines and the closing work-exit line, such as date, branches and working times — with the transcription I refined, so that the produced report carries both what I recorded about the day and what I said about it.
+- **US-1.21** — As an Area Supervisor, I want my spoken content extracted automatically at generation — statements filed as activities that start completed unless still in progress, problems filed as issues that start reported and advance only when my own words show action promised or done, and my overall remark kept as a single comment without status — so that the day's substance becomes trackable records without me filling anything in.
+- **US-1.22** — As an Area Supervisor, I want to converse with the AI whenever the generated report is not yet the way I want it, so that every exchange adjusts exactly what I address while sections that are already correct come out unchanged.
+- **US-1.23** — As an Area Supervisor, I want the generated report to remain fully editable afterwards with the original transcription always kept intact behind it, so that improving the report is a safe, reversible act rather than a destructive rewrite.
+- **US-1.24** — As an Area Supervisor, I want delivery through PDF, TXT, CSV and XLSX alongside a Google document created straight into my own Drive, so that every channel my boss expects is served from inside the application under my own account.
+- **US-1.25** — As an Area Supervisor, I want to browse the activities, issues and comments recorded for any of my branches through filters — by branch, period and, for activities and issues, their current status — so that reviewing what happened at a branch takes seconds instead of report digging.
+- **US-1.26** — As an Area Supervisor, I want to update the status of any activity or issue I previously recorded, moving it freely among its allowed states as reality on the ground changes, so that follow-up tracking stays truthful over time.
+- **US-1.27** — As an Area Supervisor, I want to export a branch's activities and issues in a clean structured format, so that I can put a professional summary of outstanding matters in front of my boss.
+- **US-1.28** — As an Area Supervisor, I want English and technical workplace terms written in natural Amharic workplace pronunciation — never literal translation and never raw English spelling — so that reports read exactly the way professionals actually speak.

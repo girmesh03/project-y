@@ -34,8 +34,30 @@
 - planning-with-files skill loaded; mui-mcp assessed not applicable (D10 in task_plan.md).
 - Owner Q&A: working files tracked on branch; all pending approvals confirmed.
 
+## Session 4 — Section 1.3 + standing policy + superpowers adoption (SHIPPED)
+
+- Owner flagged heading/tone mismatch ("Problem Statement" vs want-shaped stories).
+- Logical audit of all committed headings (all PASS except 1.3).
+- Locked via owner Q&A: heading adapted to "1.3 Problems to Solve"; standing heading-tone
+  policy adopted; forward map approved (incl. future "1.7 Language & Tone").
+- planning-with-files skill loaded; mui-mcp assessed not applicable (D10 in task_plan.md).
+- Owner Q&A: working files tracked on branch; all pending approvals confirmed.
+- Build: created task_plan.md / findings.md / progress.md; applied 1.3 edits.
+- Commits `84e0b63` (working files bootstrap) + `1e36352` (Section 1.3) pushed.
+
 ## Next
 
-- Build window (current): create task_plan.md / findings.md / progress.md; apply 1.3 edits
-  (Navigation entry + US-1.11–US-1.15 under adapted heading); commit A (working files bootstrap)
-  + commit B (Section 1.3 stories); push; announce **1.4 Solution Objectives**.
+- Await owner switch to plan mode → present exact statements for **1.4 Solution Objectives**.
+
+## Session 5 — Section 1.4 Solution Objectives
+
+- Plan: initial 8-story draft; owner corrections round 1 (voice instruction = STT fills the
+  typed field, not a third parallel path; edit/save/revert named explicitly; metadata spans
+  header AND closing line per the report format; generation output + chat-to-adjust loop).
+- Owner additions round 2 (logical-reasoning pass applied): automatic extraction at generation
+  with per-type status defaults (activities completed/in_progress default completed; issues
+  reported/in_progress/completed default reported; comment no status); browse items with
+  filters (status filters exclude comments); status updates on activities/issues; branch-level
+  structured export for boss presentation.
+- Build: Navigation + 1.4 block appended as US-1.16–US-1.28.
+- Working files synced this cycle; commit pending owner confirmation.

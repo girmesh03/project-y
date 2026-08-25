@@ -25,11 +25,11 @@ plan → feedback → build → commit protocol.
 
 ## Current Cycle
 
-**Sub-section:** 1.3 Problems to Solve (heading adapted per tone policy)
-**State:** approved in plan mode; build window executing now
-**Next Step:** write working files + apply 1.3 edits to user-stories.md, request commit
-confirmation (Commit A: bootstrap working files; Commit B: Section 1.3 stories), then
-announce **1.4 Solution Objectives**.
+**Sub-section:** 1.5 System Overview
+**State:** 1.4 shipped this cycle (stories + working-file sync, one commit); awaiting owner
+switch to plan mode for 1.5
+**Next Step:** plan mode — present exact story statements for 1.5 System Overview (the
+end-to-end loop as one want; heading stays verbatim per tone policy).
 
 ## Phases (one per top-level section; cycles are per sub-section)
 
@@ -38,8 +38,8 @@ announce **1.4 Solution Objectives**.
 | 1 | 1. Introduction, Background & Problem Statement | in_progress | partial |
 |   | — 1.1 Product Overview | complete | 2688f1c |
 |   | — 1.2 Background (incl. 1.2.1–1.2.4) | complete | 0e0520d |
-|   | — 1.3 Problems to Solve | building | pending |
-|   | — 1.4 Solution Objectives | pending | — |
+|   | — 1.3 Problems to Solve | complete | 84e0b63 (files) / 1e36352 |
+|   | — 1.4 Solution Objectives | complete | this cycle |
 |   | — 1.5 System Overview | pending | — |
 |   | — 1.6 Report Format Summary | pending | — |
 |   | — 1.7 Language & Tone | pending (adapted name) | — |
