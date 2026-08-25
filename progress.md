@@ -61,3 +61,21 @@
   structured export for boss presentation.
 - Build: Navigation + 1.4 block appended as US-1.16–US-1.28.
 - Working files synced this cycle; commit pending owner confirmation.
+
+## Session 6 — Sole-source pivot + Section 1 amendments + Section 1.5
+
+- Owner reminder: after derivation completes, the source specification will be deleted; an AI
+  builder will use only user-stories.md.
+- Locked via owner Q&A: D11 full self-sufficiency (no preamble — completeness lives in story
+  content), D12 working files process-only, D13 decisions-not-placeholders, D14 overlap over
+  omission, D15 breakdown-table presentation convention.
+- Gap audit of committed blocks: two objective-level gaps found (US-1.21 comment rating;
+  US-1.28 canonical example); owner chose surgical patch. Coverage ledger opened in findings.md.
+- US-1.21 clarity feedback → rewritten as four plain sentences (lesson logged).
+- Build: US-1.21/US-1.28 amended in place; Navigation + 1.5 block appended (US-1.29–US-1.30);
+  working files synced with D11–D15 + coverage ledger. Commits pending owner confirmation:
+  A = Section 1 amendments, B = 1.5 System Overview.
+
+## Next
+
+- Await commit confirmation → push → announce **1.6 Report Format Summary**.

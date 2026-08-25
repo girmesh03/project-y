@@ -55,6 +55,35 @@
 - Navigation block at file top mirrors source order; anchors from heading text.
 - Forbidden inside stories: spec file name/path references; inter-section cross-references.
 
+## Sole-source conventions (D11–D15, binding from Section 1.5 on)
+
+- `user-stories.md` = the only surviving build input after the source document is deleted;
+  document composition stays title + navigation + stories (never add preambles/meta text).
+- Owning-cycle stories embed exact mechanics: real numbers, state names, flows, verbatim
+  templates (e.g., Amharic skeletons word-for-word in the format cycles).
+- Unresolved points are decided with the owner during plan mode; no placeholders in output.
+- Overlap between subsections is acceptable; omission is not.
+- Plan-mode presentations of mechanic-dense stories include a plain-language breakdown table
+  (rule → trigger → default) before wording approval (D15).
+
+## Coverage ledger (mechanic → owning cycle; audit before declaring derivation complete)
+
+| Build-critical mechanic | Owning cycle |
+|---|---|
+| Status machine (4 states, terminal generated, single rewind, freeze sets at generated) | Core Business Rules + Report & Status API cycles |
+| Verbatim Type-1/Type-2 skeletons, fixed Amharic labels, formatting conventions, tone rules | Report Format Summary + Report Format Specification cycles |
+| Transliteration rule matrix + term dictionary + verbatim examples | Language & Tone cycles |
+| AI behavior rules incl. no-invention mandate + 16 generation rules + surgical-correction contract | AI Behavior Rules cycle |
+| Clip caps (900 s / 50 MB / MIME allowlist), 60 s chunking, STT exclusivity (Addis) | Audio/STT pipeline cycles |
+| Provider fallback chain, structured-output mandate + plain-prose carve-out | Provider Integration cycle |
+| Auth specifics (email-derived names, dual httpOnly tokens 15 min/7 d rotated, OAuth stub) | Authentication cycle |
+| Retention window 30 days, sweeper two-pass semantics, reference-check refusal | Sweeper/Retention cycle |
+| Model field registries, unique/partial indexes, TTL declaration | Data model cycles |
+| Endpoint contracts (paths, methods, DTO surfaces, error semantics) | Backend domain cycles |
+| Page/component contracts, responsive buckets, states protocol | Frontend cycles |
+| Security double-gate sanitization, secret hygiene, rate tiers | Security cycle |
+| Deployment topology (single process, static serving + SPA fallback) | Deployment cycle |
+
 ## Heading-tone classification (standing)
 
 | Class | Rule | Examples |

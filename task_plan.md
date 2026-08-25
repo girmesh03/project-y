@@ -25,11 +25,12 @@ plan → feedback → build → commit protocol.
 
 ## Current Cycle
 
-**Sub-section:** 1.5 System Overview
-**State:** 1.4 shipped this cycle (stories + working-file sync, one commit); awaiting owner
-switch to plan mode for 1.5
-**Next Step:** plan mode — present exact story statements for 1.5 System Overview (the
-end-to-end loop as one want; heading stays verbatim per tone policy).
+**Sub-section:** 1.6 Report Format Summary
+**State:** Section 1 amendments + 1.5 shipped this window; awaiting owner switch to plan mode for 1.6
+**Next Step:** plan mode — present exact story statements for 1.6 Report Format Summary with the
+plain-language breakdown style (D15); heading stays verbatim per tone policy; per D11 embed the
+format mechanics the objective level owns (Type-1/Type-2 distinction at want altitude; verbatim
+skeletons land at their owning cycles).
 
 ## Phases (one per top-level section; cycles are per sub-section)
 
@@ -39,7 +40,9 @@ end-to-end loop as one want; heading stays verbatim per tone policy).
 |   | — 1.1 Product Overview | complete | 2688f1c |
 |   | — 1.2 Background (incl. 1.2.1–1.2.4) | complete | 0e0520d |
 |   | — 1.3 Problems to Solve | complete | 84e0b63 (files) / 1e36352 |
-|   | — 1.4 Solution Objectives | complete | this cycle |
+|   | — 1.4 Solution Objectives | complete | 9f35173 |
+|   | — Section 1 completeness amendments (US-1.21, US-1.28) | complete | this window |
+|   | — 1.5 System Overview | complete | this window |
 |   | — 1.5 System Overview | pending | — |
 |   | — 1.6 Report Format Summary | pending | — |
 |   | — 1.7 Language & Tone | pending (adapted name) | — |
@@ -74,6 +77,11 @@ end-to-end loop as one want; heading stays verbatim per tone policy).
 | D08 | Gate-class headings (Success Criteria, Guardrails, Definition of Done): keep names, guarantee-toned wants ("so that accuracy is proven before anything ships") | policy |
 | D09 | Reference-only material (Glossary, OQ registry, Implementation Phases): propose skip-or-distill with owner sign-off when reached | policy |
 | D10 | mui-mcp not applicable (markdown prose task, no UI code generation) | 1.3 |
+| D11 | **Sole-source bar**: the source specification will be deleted after derivation; `user-stories.md` is the only surviving build input. Stories embed ALL necessary mechanics inline (exact values, statuses, flows, verbatim templates at their owning cycles). Document composition stays pure title + navigation + stories — zero preamble or meta text | 1.5 |
+| D12 | Planning working files are process-only; the future builder AI consumes solely `user-stories.md` | 1.5 |
+| D13 | Unresolved source points become owner decisions taken during plan mode — no placeholders survive into stories | 1.5 |
+| D14 | Overlap between subsections tolerated over omission: no constraint vanishes because a neighboring story mentions the topic | 1.5 |
+| D15 | Plan-mode presentation convention: mechanic-dense stories are accompanied by a plain-language breakdown (what each rule encodes, triggers, defaults) before wording approval | 1.5 |
 
 ## Errors Encountered
 
@@ -81,3 +89,5 @@ end-to-end loop as one want; heading stays verbatim per tone policy).
 |-------|---------|------------|
 | 1.2.3 stories misframed (memory-reconstruction angle instead of the manual-writing-in-tools pain) | 1st draft of 1.2 | Owner corrected: current process = preparing reports by handwriting in MS Word / Google Docs / Telegram / WhatsApp; rewritten US-1.06–US-1.09, IDs re-flowed (Amharic STT became US-1.10) |
 | Heading/tone mismatch at 1.3 ("Problem Statement" vs want-shaped stories) | 1st draft of 1.3 | Owner flagged; resolved by D04/D05 after logical audit of all committed headings |
+| US-1.21 packed three extraction rules into one nested sentence — owner could not parse it | 1.4 amendment round | Rewritten as four plain sentences (one per record type with explicit triggers); lesson: dense mechanics always get plain-sentence treatment per D15 |
+| Sole-source reminder arrived mid-derivation; earlier cycles risked intent-only altitude | Session 6 | Gap audit of committed blocks → surgical patch approved (US-1.21 rating clause, US-1.28 example); forward coverage ledger opened in findings.md so every deferred mechanic has a named owning cycle |
