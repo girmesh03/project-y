@@ -116,3 +116,20 @@
 ## Next
 
 - Await commit confirmation → push → announce **2.2 Supporting Goals**.
+
+## Session 10 — Section 2 Round A (2.2 Supporting Goals + 2.3 Objectives)
+
+- Owner floated whole-Section-2 batching; logical analysis given (matches original
+  section-by-section mandate; holistic dedup; fewer round-trips) with volume counter-risk.
+- Locked via owner Q&A: two-batch cadence for Section 2 + standing rule D16.
+- Plan A presented: 9 goal-facet wants (accuracy-first, format-lock, surgical promise,
+  preservation, day-uniformity, full centralization, export breadth, Amharic-first identity,
+  per-clip verification guarantee) + 1 unowned platform constraint (product-owner voice).
+  2.3's remaining objectives deliberately not duplicated (owned by US-1.16–1.28).
+- Build: Navigation + blocks appended (US-2.03–US-2.12); working files synced with D16.
+- Commit pending: docs: user stories — Section 2.2–2.3 Supporting Goals & Objectives.
+
+## Next
+
+- Await commit confirmation → push → announce **Round B (2.4 Success Criteria + 2.5 Guardrails
+  + 2.6 Definition of Done)** — closes Section 2.

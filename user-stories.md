@@ -16,6 +16,8 @@
   - [1.7 Language & Tone](#17-language--tone)
 - [2. Goals, Objectives & Success Criteria](#2-goals-objectives--success-criteria)
   - [2.1 Primary Goal](#21-primary-goal)
+  - [2.2 Supporting Goals](#22-supporting-goals)
+  - [2.3 Objectives](#23-objectives)
 
 ---
 
@@ -99,3 +101,19 @@
 
 - **US-2.01** — As an Area Supervisor, I want to describe my working day once, aloud in Amharic, and receive the finished, professionally structured Amharic daily supervision report back with only minimal effort from me along the way, so that producing the report becomes a natural by-product of speaking rather than a task I must sit down and perform.
 - **US-2.02** — As an Area Supervisor, I want our way of reporting transformed — away from hand-writing reports in Microsoft Word, Google Docs, Telegram or WhatsApp and into an AI-assisted digital process that carries the work for me — so that daily documentation no longer leans on typing stamina, free evenings or perfect recall.
+
+### 2.2 Supporting Goals
+
+- **US-2.03** — As an Area Supervisor, I want transcription accuracy treated as the one thing nothing else may outrank — every design choice favoring it over convenience, speed or simplicity, any change that degrades it handled as a breaking defect to be undone immediately, and its quality proven against real Amharic audio before anything ships — so that everything built on top of the spoken word stands on solid ground.
+- **US-2.04** — As an Area Supervisor, I want report generation locked to my organization's exact report shape rather than any free-form layout the model might prefer, so that output consistency never depends on the AI's mood.
+- **US-2.05** — As an Area Supervisor, I want the surgical promise held as an inviolable rule on every correction path, typed or spoken, so that a fix for one line can never quietly become a rewrite of the whole report.
+- **US-2.06** — As an Area Supervisor, I want the current version of my report to be the one that always wins while its original remains recoverable behind it, so that improvement and safety coexist after generation.
+- **US-2.07** — As an Area Supervisor, I want the reporting day to work identically whether it covered one branch or several, so that the workflow never branches into special cases I must remember.
+- **US-2.08** — As an Area Supervisor, I want branches, daily reports, transcriptions, generated reports, AI conversations, my profile and reporting analytics all managed from within this one application, so that nothing about my supervision record lives anywhere else.
+- **US-2.09** — As an Area Supervisor, I want every delivery format my boss accepts available without leaving the application, so that finishing a report never opens another tool.
+- **US-2.10** — As an Area Supervisor, I want Amharic treated as a core requirement of the product rather than an optional extra, so that the system is built for my language from the ground up instead of adapting to it later.
+- **US-2.11** — As an Area Supervisor, I want the verify-and-refine workflow guaranteed on every single recording — hear it back, correct it, re-run it until I am satisfied — so that trust in the final report is earned clip by clip, never assumed.
+
+### 2.3 Objectives
+
+- **US-2.12** — As the product owner, I want the platform locked to a single web application written purely in JavaScript with its interface built on the MUI community edition — no native mobile apps, no TypeScript, no framework takeover such as Next.js, and no Tailwind CSS — so that the codebase stays simple, consistent and maintainable for its whole life.

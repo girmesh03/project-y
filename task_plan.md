@@ -25,12 +25,11 @@ plan → feedback → build → commit protocol.
 
 ## Current Cycle
 
-**Sub-section:** 2.2 Supporting Goals
-**State:** 2.1 shipped this window (Section 2 opened); awaiting owner switch to plan mode for 2.2
-**Next Step:** plan mode — present exact story statements for 2.2 Supporting Goals with D15
-breakdowns; G1–G9 map to wants; dedupe against US-1.x owners per D14, carrying only each goal's
-distinctive facet (e.g., accuracy-first principle, surgical-correction guarantee, verified
-workflow, export breadth, Amharic-first stance).
+**Sub-section:** Round B — 2.4 Success Criteria + 2.5 Guardrails + 2.6 Definition of Done (batched per D16)
+**State:** Round A (2.2–2.3) shipped this window; awaiting owner switch to plan mode for Round B
+**Next Step:** plan mode — present guarantee-toned wants for the gate-class trio per D08 with D15
+breakdowns: SC-1…SC-8 as verification guarantees; guardrails as accepted constraints; DoD as
+completion promises. Single commit closes Section 2.
 
 ## Phases (one per top-level section; cycles are per sub-section)
 
@@ -52,11 +51,8 @@ workflow, export breadth, Amharic-first stance).
 | 2 | Goals, Objectives & Success Criteria | pending | — |
 | 2 | Goals, Objectives & Success Criteria | in_progress | partial |
 |   | — 2.1 Primary Goal | complete | this window |
-|   | — 2.2 Supporting Goals | pending | — |
-|   | — 2.3 Objectives | pending | — |
-|   | — 2.4 Success Criteria | pending (gate class per D08) | — |
-|   | — 2.5 Guardrails | pending (gate class) | — |
-|   | — 2.6 Definition of Done | pending (gate class) | — |
+|   | — 2.2 Supporting Goals + 2.3 Objectives (batch A) | complete | this window |
+|   | — 2.4 Success Criteria + 2.5 Guardrails + 2.6 DoD (batch B) | pending | — |
 | 3 | Scope, Users & Personas | pending | — |
 | 4 | Deferred Features & Non-Goals | pending | — |
 | 5 | Core Business Rules | pending | — |
@@ -92,6 +88,7 @@ workflow, export breadth, Amharic-first stance).
 | D13 | Unresolved source points become owner decisions taken during plan mode — no placeholders survive into stories | 1.5 |
 | D14 | Overlap between subsections tolerated over omission: no constraint vanishes because a neighboring story mentions the topic | 1.5 |
 | D15 | Plan-mode presentation convention: mechanic-dense stories are accompanied by a plain-language breakdown (what each rule encodes, triggers, defaults) before wording approval | 1.5 |
+| D16 | Cadence rule: default to whole-section cycles; split into batches only on volume (>~15 expected stories) or mixed altitude (capability wants vs gate-class guarantees), always announced before planning starts. Section 2 runs as two approved batches (A: 2.2+2.3; B: 2.4+2.5+2.6) | 2.2 |
 
 ## Errors Encountered
 
