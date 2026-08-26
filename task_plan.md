@@ -65,7 +65,8 @@ plan → feedback → build → commit protocol.
 | 12–17 | Architecture, Stack, ADR-distill, Structure, Providers, Data System | complete | this window |
 | 18–25 | Data models + mock/seeding rules | complete | this window |
 | 26–40 | Backend foundation + domains | complete | this window |
-| 41–59 | Frontend foundation → pages/features | complete | this window |
+| 41–47 | Frontend foundation, network, theme, responsive, components, layout | complete | this window |
+| 48–59 | Page-level sections — REMOVED per owner directive D18; UI detail moves to a dedicated UI document | removed | — |
 | 60–65 | Cross-cutting (UX, security, retention, testing, perf, deploy) | complete | this window |
 | 66–69 | Phases distilled + risks (glossary/registry skipped per D09) | complete | this window |
 
@@ -102,3 +103,4 @@ plan → feedback → build → commit protocol.
 | Sole-source reminder arrived mid-derivation; earlier cycles risked intent-only altitude | Session 6 | Gap audit of committed blocks → surgical patch approved (US-1.21 rating clause, US-1.28 example); forward coverage ledger opened in findings.md so every deferred mechanic has a named owning cycle |
 
 | D17 | Single-pass completion: owner waived per-round review for Sections 4–67 ("all rounds in one go and commit"); corrections handled post-hoc as amendments | S4+ |
+| D18 | Page-level UI sections 48–59 removed from user-stories.md by owner directive; a separate detailed UI document will own screen-level design. Capability wants remain in Section 3 scope; behavioral contracts remain in Sections 30–40/60. ID gaps at 48–58 ranges are permanent (stable-ID policy) | S-removal |

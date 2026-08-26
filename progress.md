@@ -185,3 +185,12 @@
   edits; lost Samples 3–4 and Sections 7–11 restored surgically; numbering slip US-25.01→US-24A.01 fixed.
 - §68 Glossary & §69 registry skipped per D09 (substance lives inline; open points decided per D13).
 - Final counts: 411 story bullets, 69 top-level sections, full navigation rewritten.
+
+## Session 15 — Removal of page-level sections (48–59)
+
+- Owner directive: separate detailed UI document will be created; user-stories.md drops all
+  twelve page sections (Public Pages, Dashboard, Reports List, Details, Wizard, Editor Surfaces,
+  Correction Modes, Conversation Panel, Branches Pages, Profile, Export Features, Search & 404).
+- Owner Q&A: range = all page sections 48–59; disposition = clean delete (no seed preservation).
+- Surgical line-range deletion verified: headings 69→57, stories 411→354, nav 87→75, junctions
+  clean (§47 → Part E), zero leftover US-48x–58x references, ID gaps permanent per stable-ID policy.
