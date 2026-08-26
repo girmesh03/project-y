@@ -19,3 +19,9 @@
 - Worktree note: owner's prior deletions (project-specification.md, stale planning files) left
   untouched/unstaged; commit will stage only this session's files.
 - Awaiting: commit approval → push ui-ux → owner names first item (rec: PublicLayout).
+- COMMITTED & PUSHED: 28e214c → origin/ui-ux (17 files; includes owner-directed retirement of
+  legacy specification + first-time tracking of theme/). Not merged to main.
+- NEXT: owner switches to plan mode for PublicLayout cycle.
+- PublicLayout cycle: plan draft → 2 feedback rounds (zero-reference rule, logic rule +
+  Authentication-State Matrix added) → owner approved. Build mode: recorded rules D-09/D-10 +
+  binding rules in working files; appended section to ui-ux.md. Commit requested.

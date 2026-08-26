@@ -39,3 +39,12 @@ Toasts: bottom-right desktop / top full-width narrow; max 4 stacked; 5s success 
 (client/src/components/<domain>/). See task_plan.md Decisions D-01…D-08 and ui-ux.md.
 Dropped from pre-declared belt (re-identifiable per page): MuiStatusBadge, MuiRegistryValue,
 MuiDotStepper, MuiReportPreview.
+
+## Binding Writing Rules (owner-mandated)
+- R1 ZERO-REFERENCES: ui-ux.md uses no cross-reference symbols or IDs (no section markers, no story
+  IDs). Statements are self-contained; rationale lives in working files instead.
+- R2 LOGIC-OVER-TRANSCRIPTION: never merely restate source docs. Resolve every behavioral detail by
+  walking all relevant state combinations (auth state × surface × viewport × lifecycle stage) to a
+  single definitive answer. Silence in the corpus = decide logically + record the decision here.
+- Practical consequence: sections open with an explicit Authentication-State Matrix (or equivalent
+  state table) before any composition details.

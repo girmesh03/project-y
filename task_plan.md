@@ -19,10 +19,15 @@ done; each approved layout/page/component section appended one cycle at a time, 
 - [x] Create ui-ux.md skeleton (canonical notes + inventory)
 - [x] Initialize planning files (this fileset)
 
-### Phase 1..N — One phase per inventory item (awaiting owner selection) — Status: pending
+### Phase 1 — L1 PublicLayout — Status: complete (commit pending owner approval)
+- [x] Plan draft → two feedback rounds (zero-reference + logic rules born here)
+- [x] Owner approved final section with Authentication-State Matrix
+- [x] Section appended to ui-ux.md; R1 sweep clean (0 reference matches)
+
+### Phase 2..N — Remaining inventory items (awaiting owner selection) — Status: pending
 Each cycle: plan-mode draft → owner feedback loop → build: append section to ui-ux.md →
 commit+push `ui-ux` branch → notify next item.
-Candidate order (owner may override): PublicLayout → ProtectedLayout → Landing …
+Candidate order (owner may override): ProtectedLayout → Landing → belt primitives …
 
 ## Decisions Made
 | # | Decision | Date |
@@ -35,6 +40,13 @@ Candidate order (owner may override): PublicLayout → ProtectedLayout → Landi
 | D-06 | AppBar uses MUI stock Toolbar heights (56 <600px / 64 ≥600px); headerHeight constant deleted | 2026-08-26 |
 | D-07 | Anonymous entry surface = Landing (user-stories wording aligned) | 2026-08-26 |
 | D-08 | ProtectedLayout outlet = MuiPageHeader + content as ONE scroll unit under fixed bar/sidebar chrome | 2026-08-26 |
+| D-09 | ZERO-REFERENCE RULE: ui-ux.md carries no cross-reference symbols or IDs of any kind (no section marks, no story IDs). Every statement is self-contained | 2026-08-26 |
+| D-10 | LOGIC-OVER-TRANSCRIPTION RULE: every behavioral detail must be logically resolved across all state combinations (e.g., authenticated visitor on Landing sees Log out only) — never copied blindly from source docs | 2026-08-26 |
+
+## Standing Rules (binding on every future section)
+- R1 (=D-09): no reference symbols/IDs anywhere in ui-ux.md.
+- R2 (=D-10): resolve each detail by reasoning state × context to one definitive answer; where the
+  corpus is silent, decide logically and document the decision here.
 
 ## Errors Encountered
 | Error | Attempt | Resolution |
