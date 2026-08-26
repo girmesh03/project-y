@@ -25,11 +25,11 @@ plan → feedback → build → commit protocol.
 
 ## Current Cycle
 
-**Sub-section:** Round B — 2.4 Success Criteria + 2.5 Guardrails + 2.6 Definition of Done (batched per D16)
-**State:** Round A (2.2–2.3) shipped this window; awaiting owner switch to plan mode for Round B
-**Next Step:** plan mode — present guarantee-toned wants for the gate-class trio per D08 with D15
-breakdowns: SC-1…SC-8 as verification guarantees; guardrails as accepted constraints; DoD as
-completion promises. Single commit closes Section 2.
+**Sub-section:** 3.1 Scope (Section 3 — Scope, Users & Personas; cadence per D16: propose
+whole-section batching, split announced before planning if volume exceeds the rule)
+**State:** Section 2 COMPLETE this window (Round B shipped); awaiting owner switch to plan mode
+**Next Step:** plan mode — present Section 3 derivation proposal (batching plan + breakdowns);
+personas/actors extend the roster; scope tables become capability wants.
 
 ## Phases (one per top-level section; cycles are per sub-section)
 
@@ -52,7 +52,8 @@ completion promises. Single commit closes Section 2.
 | 2 | Goals, Objectives & Success Criteria | in_progress | partial |
 |   | — 2.1 Primary Goal | complete | this window |
 |   | — 2.2 Supporting Goals + 2.3 Objectives (batch A) | complete | this window |
-|   | — 2.4 Success Criteria + 2.5 Guardrails + 2.6 DoD (batch B) | pending | — |
+|   | — 2.4 Success Criteria + 2.5 Guardrails + 2.6 DoD (batch B) | complete | this window |
+|   | **Section 2 — COMPLETE (US-2.01 … US-2.20)** | done | — |
 | 3 | Scope, Users & Personas | pending | — |
 | 4 | Deferred Features & Non-Goals | pending | — |
 | 5 | Core Business Rules | pending | — |

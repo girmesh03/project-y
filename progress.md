@@ -133,3 +133,13 @@
 
 - Await commit confirmation → push → announce **Round B (2.4 Success Criteria + 2.5 Guardrails
   + 2.6 Definition of Done)** — closes Section 2.
+
+## Session 11 — Section 2 Round B (2.4 + 2.5 + 2.6) — SECTION 2 COMPLETE
+
+- Plan with D15 disposition table: SC-1/SC-3 skipped as fully owned (US-2.03, US-1.22/2.05);
+  residues carried (no-invention rule; end-to-end both day-shapes; export usability +
+  Drive link-back); SC-6/7/8 carried fully in product-owner voice; guardrail constraints
+  consolidated; DoD as one completion promise.
+- Owner pre-approved commit with build ("proceed and at the same time commit").
+- Build: Navigation + blocks appended (US-2.13–US-2.20); working files synced.
+- Milestone: Section 2 fully derived (US-2.01 … US-2.20).

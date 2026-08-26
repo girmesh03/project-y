@@ -18,6 +18,9 @@
   - [2.1 Primary Goal](#21-primary-goal)
   - [2.2 Supporting Goals](#22-supporting-goals)
   - [2.3 Objectives](#23-objectives)
+  - [2.4 Success Criteria](#24-success-criteria)
+  - [2.5 Guardrails](#25-guardrails)
+  - [2.6 Definition of Done](#26-definition-of-done)
 
 ---
 
@@ -117,3 +120,20 @@
 ### 2.3 Objectives
 
 - **US-2.12** — As the product owner, I want the platform locked to a single web application written purely in JavaScript with its interface built on the MUI community edition — no native mobile apps, no TypeScript, no framework takeover such as Next.js, and no Tailwind CSS — so that the codebase stays simple, consistent and maintainable for its whole life.
+
+### 2.4 Success Criteria
+
+- **US-2.13** — As an Area Supervisor, I want the system to leave anything missing exactly that way — a blank line or an explicit "not specified" when a date, branch name, time, action, person, problem or opinion was never captured — so that my reports contain only what really happened and never a confident invention.
+- **US-2.14** — As an Area Supervisor, I want the complete journey — speak, transcribe, refine, generate, adjust, deliver — proven working start to finish on both a single-branch day and a multi-branch day, so that "it works" means my real days, not just easy examples.
+- **US-2.15** — As an Area Supervisor, I want every export to hand me a genuinely usable file in return, and the Google Docs option to place the document straight into my own Drive and give me its link to open, so that delivery succeeds rather than merely claiming to.
+- **US-2.16** — As the product owner, I want the codebase held to visible engineering discipline at all times — the interface building cleanly with zero errors and passing lint, every server file passing syntax checks, all logging flowing through the proper logger instead of raw console output, every limit and label living as a named frozen constant rather than an inline guess, and outcomes reported by their meaning names rather than bare numbers — so that quality is structural, not cosmetic.
+- **US-2.17** — As the product owner, I want security guaranteed by construction — AI provider keys existing only in the backend's private environment and never reaching browser code, storage, state or logs; sensitive entry points both login-protected and rate-limited; the browser never speaking to any AI provider directly, always through our backend; and the protective request chain kept in one fixed order that is never reordered — so that trust in the system does not depend on vigilance.
+- **US-2.18** — As the product owner, I want no performance, accuracy or timeline number claimed anywhere unless it was actually supplied, and any future measurable target adopted only after being registered by decision first, so that the project's promises remain honest by design.
+
+### 2.5 Guardrails
+
+- **US-2.19** — As the product owner, I want the accepted constraints held without exception — no automated test frameworks introduced, field validation written by hand rather than delegated to a schema-validation library, and the codebase kept purely JavaScript — so that the project keeps its deliberately small, fully understood surface.
+
+### 2.6 Definition of Done
+
+- **US-2.20** — As the product owner, I want nothing declared finished until it truly is — every promised behavior implemented exactly, the engineering and security guarantees passing, the generated output compared against the organization's sample reports, and speech understanding proven on real Amharic recordings — so that "done" always means verified, never assumed.
