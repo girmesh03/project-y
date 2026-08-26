@@ -214,3 +214,178 @@ signature belongs to Landing's hero.
 AppBar · Toolbar · Box — plus belt components `MuiButton`, `MuiThemeToggle`, `MuiSpinner`, and
 library `Tooltip`, `IconButton`. All styling flows through the theme customizations; zero
 page-level overrides.
+
+### 1.2 ProtectedLayout — L2
+
+**Metaphor:** steady desk frame — one chrome, many working papers.
+**File:** `client/src/layouts/ProtectedLayout.jsx`
+**Shell-owned domain components:** `client/src/components/shell/` — `NavSidebar`, `NavItemLink`,
+`RailToggle`.
+
+Serves all nine authenticated surfaces: Dashboard, Reports list, ReportCreate wizard, ReportEdit,
+ReportDetails, Branches, BranchDetails, Profile — plus NotFound rendered inside this shell whenever
+an unknown path is opened while signed in.
+
+#### Structure
+A sidebar sits beside a content column. Fixed chrome = sidebar + app bar — nothing else is pinned.
+Beneath the bar lies the **outlet**: the incoming page's `reusable/MuiPageHeader` followed by that
+page's content, composed as ONE scrollable unit — the header scrolls away with its content; neither
+is sticky. Every wrapper is full-height with hidden overflow (`height:100dvh; overflow:hidden`);
+only the outlet scrolls (`overflow-y:auto`). Sidebar geometry at md and wider: **collapsed icon-rail
+~72px by DEFAULT**, expandable to 240px via its toggle. Bar height follows MUI stock Toolbar sizing
+(56px below 600px viewport width, 64px at 600px+).
+
+```text
+md / lg / xl — sidebar permanent, RAIL BY DEFAULT
+┌──────┬───────────────────────────────────────────────────────────┐
+│  ◉ ⋮≡│ [⌕]                                              [☾][◍]   │ ← AppBar (fixed, no logo)
+├──────┼────────────────────────────────────────────────────── ▲──┤ ╮
+│ ● ☐  │ Page Title ………………………………………… [actions]                    │ │ OUTLET =
+│ ○ ≣  │ ──────────────────────────────────────────────           │ │ page header +
+│ ○ ⌂  │                                                          │ │ content,
+│ ○ ◎  │                page content                              │ │ ONE scroll unit
+│ ──── │                                                          │ │
+│ ⎋    │                                                   ▼      │ ╯
+└──────┴───────────────────────────────────────────────────────────┘
+ ~72px rail (icons + tooltips)         flex 1
+        ⇄ expands to 240px with labels via IC-A9
+```
+
+```text
+xs / sm — sidebar temporary overlay
+┌─────────────────────────────────────┐   ┌─────────────────────┐
+│ [☰] [⌕]                  [☾][◍]     │   │ ◉ ReportBuilder  ✕  │ ← drawer header
+├─────────────────────────────────────┤ ╮ │                     │    carries logo
+│ Page Title …………………… [actions]    ▲  │ │ │  ● Dashboard        │
+│ ────────────────────────────────    │◄──│  ○ Reports          │
+│          page content               │ │ │  ○ Branches         │
+│                                     │ │ │  ○ Profile          │
+│                                  ▼  │ ╯ │  ──────────────     │
+└─────────────────────────────────────┘   │  Logout             │
+   outlet = header + content,             └─────────────────────┘
+   one scroll unit                        closes: ✕ · backdrop · Escape · selection
+```
+
+#### Authentication-State Matrix (the single authority for rendering)
+
+| Visitor state | Rendering |
+|---|---|
+| Authenticated (valid session) | Full shell: sidebar (rail by default) + bar + requested page in the outlet |
+| Session initializing | Chrome frames immediately (sidebar + bar visible); outlet shows a centered spinner until the guard resolves — the screen never renders blank |
+| No session / refresh chain exhausted | Guard silently replaces to `/sign-in`, remembering the attempted route; successful sign-in returns the visitor to it |
+| Render crash inside any page | The root-level error boundary fallback fills the outlet region only; sidebar and bar survive untouched |
+
+#### Sidebar Composition
+- Four destinations as icon-plus-label links: **Dashboard · Reports · Branches · Profile** — real
+  anchor elements, not scripted buttons. In default rail mode labels are hidden and each icon
+  exposes its name through hover/focus tooltips.
+- Divider, then **Logout** pinned at the bottom; its hover state renders in the error color — the
+  only red anywhere in chrome.
+- Selected destination: tinted background + 3px left accent border in primary + bold weight; its
+  icon shifts to primary.
+- Active marking is **exact-match only**: ReportCreate, ReportEdit, ReportDetails, BranchDetails and
+  every other nested path never light up their parent destination.
+- Header row while permanent: logo mark + rail toggle; the application name appears beside the logo
+  ONLY in the expanded 240px state. Below the md breakpoint the sidebar becomes a temporary overlay
+  whose drawer header carries logo + application name + close affordance.
+
+#### App Bar Composition (no logo, no title text — at every viewport)
+| Slot | Element | Visibility | Source |
+|---|---|---|---|
+| Leading | Hamburger IconButton | below md only | inline |
+| Leading | Search IconButton | always | opens `reusable/MuiSearchDialog` |
+| Trailing | Theme toggle pair | always | `reusable/MuiThemeToggle` |
+| Trailing | Avatar (32px below md, 40px at md+) opening Profile/Logout menu | always | library Avatar |
+
+#### Interaction Contracts (exhaustive)
+
+**IC-A1 · Hamburger (below md only)**
+1. Pointer click, or Tab-focus then Enter/Space.
+2. Temporary drawer slides in from the left over a scrim; background stops receiving pointer events;
+   keyboard focus traps inside the drawer; hamburger reports expanded state.
+3. Dismissal paths: Escape key, scrim click, the drawer's close affordance, or selecting any item.
+4. On dismissal: drawer slides out, scrim fades, focus returns to the hamburger, expanded state clears.
+
+**IC-A2 · Search**
+1. Pointer click or Enter/Space.
+2. Opens `reusable/MuiSearchDialog` — fullscreen below sm, sized paper above; input autofocused;
+   background scroll freezes.
+3. Close via Escape or back-arrow: dialog unmounts, focus restores to the search button, background
+   scroll resumes. Query semantics belong to that component's own future section.
+
+**IC-A3 · Theme toggle pair**
+Same semantics everywhere in the product: reads scheme from the interface-state slice
+(boot-seeded from system preference), flips instantly via the container scheme attribute with no
+transition, session-only persistence, moon/sun swap with accessible labels and pressed state,
+rapid-click safe.
+
+**IC-A4 · Avatar**
+1. Pointer click or Enter/Space.
+2. Menu anchors below-left of the avatar with two items: **Profile**, **Logout**; focus enters the menu.
+3. Escape, Tab-out, or outside click closes; focus returns to the avatar.
+4. Choosing Profile executes IC-A6 toward `/profile`. Choosing Logout executes the sign-out
+   contract IC-A7.
+
+**IC-A5 · Sidebar nav item (Dashboard / Reports / Branches / Profile)**
+1. Pointer click or Enter/Space.
+2. If the drawer was temporary: it closes first (per IC-A1 dismissal), then navigation proceeds.
+3. Router pushes the destination; history entry added.
+4. During load the ENTIRE outlet — incoming page header plus content — swaps to a centered spinner;
+   sidebar and bar hold perfectly still; chrome never remounts.
+5. On arrival the header tops the fresh outlet; outlet scroll position is 0; active styles recompute
+   by exact-match against the four canonical paths.
+6. Edge — clicking the already-active destination: same-route push resolves without remount; no
+   spinner; scroll position preserved.
+
+**IC-A6 · Profile**
+Closes the avatar menu if open, then performs IC-A5 targeted at `/profile`.
+
+**IC-A7 · Sign-out (sidebar bottom action OR avatar-menu Logout — identical behavior)**
+1. Pointer click or Enter/Space; triggering control disables immediately (double-fire guard).
+2. Exactly one network call: `DELETE {API}/auth/logout` with cookies attached; endpoint idempotent,
+   clearing both session cookies even without a live session.
+3. On response — success OR any failure (expired, server error, offline): identical continuation —
+   auth state resets, cached entities purge, transient UI selections clear.
+4. Router replaces to `/sign-in`; Back cannot resurrect the authenticated shell.
+5. Success-variant toast: "You have been logged out." — bottom-right ≥sm, full-width top <sm,
+   five-second auto-dismiss, manual close icon.
+
+**IC-A8 · Logo (sidebar header when permanent; drawer header when temporary)**
+Router pushes `/dashboard` under the same mechanics as any nav item — history entry, outlet-swap
+spinner, scroll reset; no-op when already exactly there.
+
+**IC-A9 · Rail/expand toggle (md and wider only)**
+1. Pointer click or Enter/Space.
+2. Sidebar animates ~72px ↔ 240px over ~100ms ease; labels show/hide; application name appears in
+   or leaves the header row; tooltips disappear when expanded.
+3. **Rail is the resting default:** every fresh browser session at md+ opens collapsed; an
+   expansion persists across in-session navigation via the interface-state slice but never reaches
+   storage or server, and resets to rail next session.
+4. The outlet reflows fluidly; bar and header rows never shift.
+
+#### Responsive Matrix
+| Bucket | Sidebar | Bar | Outlet |
+|---|---|---|---|
+| xs <600 | Temporary overlay (drawer header carries logo) | 56px; hamburger + search + theme + 32px avatar; 44px touch floors | Full-width; header actions wrap; primary buttons full-width icon-plus-text |
+| sm 600–899 | Temporary overlay | 64px; hamburger remains | 24px padding |
+| md 900–1199 | Permanent, **rail by default** ⇄ expanded 240px; hamburger leaves the bar — toggle lives in sidebar header | 64px | Two-column geometry |
+| lg 1200–1535 | Permanent rail-by-default (expansion honored in-session) | 64px; 40px avatar | 32px gutters |
+| xl ≥1536 | Permanent rail-by-default | Standard | Pages apply their own max widths |
+| Landscape-short | Unchanged | Unchanged | Dialogs opened from within render fullscreen |
+
+Label-collapse below sm applies to chrome actions only; controls inside pages keep icon-plus-text
+at full available width.
+
+#### Accessibility
+Drawer traps focus while open; focus returns to the hamburger on dismissal. Rail-mode icons expose
+accessible names via tooltips on hover AND focus — collapsing never removes information, only
+visual density. Landmarks: navigation (sidebar), banner (bar), main (outlet — the skip-link target,
+since the page header lives inside it). Exact-match active destination sets current-page semantics.
+All dismissal paths are keyboard-reachable; no invisible focus escapes anywhere.
+
+#### MUI Inventory
+Drawer (temporary/permanent variants) · AppBar · Toolbar · Box · Backdrop (via Drawer) — plus belt
+components `MuiThemeToggle`, `MuiSpinner`, `MuiPageHeader` (mounted by pages into the outlet slot),
+`MuiSearchDialog` (opened from the bar), and library `IconButton`, `Tooltip`, `Avatar`, `Menu`,
+`MenuItem`, `Divider`, `List`, `ListItemButton`, `CircularProgress`. Styling flows exclusively
+through theme customizations; zero layout-level overrides.

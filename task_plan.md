@@ -24,10 +24,15 @@ done; each approved layout/page/component section appended one cycle at a time, 
 - [x] Owner approved final section with Authentication-State Matrix
 - [x] Section appended to ui-ux.md; R1 sweep clean (0 reference matches)
 
-### Phase 2..N — Remaining inventory items (awaiting owner selection) — Status: pending
+### Phase 2 — L2 ProtectedLayout — Status: complete (commit pending owner approval)
+- [x] Plan draft under R1/R2 (Authentication-State Matrix; bar carries no logo at any viewport)
+- [x] Owner ruling applied: rail-by-default at md+ (D-11) woven through structure/IC-A9/matrix
+- [x] Section appended to ui-ux.md
+
+### Phase 3..N — Remaining inventory items (awaiting owner selection) — Status: pending
 Each cycle: plan-mode draft → owner feedback loop → build: append section to ui-ux.md →
 commit+push `ui-ux` branch → notify next item.
-Candidate order (owner may override): ProtectedLayout → Landing → belt primitives …
+Candidate order (owner may override): belt primitives → Landing → SignIn …
 
 ## Decisions Made
 | # | Decision | Date |
@@ -42,6 +47,7 @@ Candidate order (owner may override): ProtectedLayout → Landing → belt primi
 | D-08 | ProtectedLayout outlet = MuiPageHeader + content as ONE scroll unit under fixed bar/sidebar chrome | 2026-08-26 |
 | D-09 | ZERO-REFERENCE RULE: ui-ux.md carries no cross-reference symbols or IDs of any kind (no section marks, no story IDs). Every statement is self-contained | 2026-08-26 |
 | D-10 | LOGIC-OVER-TRANSCRIPTION RULE: every behavioral detail must be logically resolved across all state combinations (e.g., authenticated visitor on Landing sees Log out only) — never copied blindly from source docs | 2026-08-26 |
+| D-11 | ProtectedLayout sidebar: collapsed rail (~72px) is the DEFAULT at md and wider; expandable to 240px; expansion persists in-session only, resets to rail each fresh session | 2026-08-26 |
 
 ## Standing Rules (binding on every future section)
 - R1 (=D-09): no reference symbols/IDs anywhere in ui-ux.md.

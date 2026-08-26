@@ -25,3 +25,7 @@
 - PublicLayout cycle: plan draft → 2 feedback rounds (zero-reference rule, logic rule +
   Authentication-State Matrix added) → owner approved. Build mode: recorded rules D-09/D-10 +
   binding rules in working files; appended section to ui-ux.md. Commit requested.
+- COMMITTED & PUSHED: ce04d0d → origin/ui-ux (PublicLayout §1.1 + rules). Not merged to main.
+- NEXT: owner switches to plan mode for ProtectedLayout cycle.
+- ProtectedLayout cycle: plan draft under R1/R2 → owner ruling rail-by-default at md+ (D-11) →
+  approved. Build mode: §1.2 appended to ui-ux.md; D-11 + Phase 2 logged. Commit requested.
