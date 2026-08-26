@@ -25,12 +25,9 @@ plan → feedback → build → commit protocol.
 
 ## Current Cycle
 
-**Sub-section:** 4.1 (Section 4 — Deferred Features & Non-Goals; cadence per D16 — likely ONE
-whole-section batch since heavy overlap with US-3.16–3.21 means few residual stories: rationale
-detail + re-admission conditions)
-**State:** Section 3 COMPLETE this window (Batch B shipped); awaiting owner switch to plan mode
-**Next Step:** plan mode — present Section 4 proposal with D15 dispositions; expect mostly
-owned-by-Section-3 skips with only re-admission conditions as new wants.
+**Sub-section:** NONE — derivation complete (Sections 1–67; 68/69 skipped per D09)
+**State:** All rounds shipped this window under D17 single-pass directive; coverage ledger empty
+**Next Step:** owner review of the complete document; post-hoc amendments per feedback
 
 ## Phases (one per top-level section; cycles are per sub-section)
 
@@ -55,22 +52,22 @@ owned-by-Section-3 skips with only re-admission conditions as new wants.
 |   | — 2.2 Supporting Goals + 2.3 Objectives (batch A) | complete | this window |
 |   | — 2.4 Success Criteria + 2.5 Guardrails + 2.6 DoD (batch B) | complete | this window |
 |   | **Section 2 — COMPLETE (US-2.01 … US-2.20)** | done | — |
-| 3 | Scope, Users & Personas | in_progress | partial |
+| 3 | Scope, Users | 3 | Scope, Users & Personas | in_progress | partial | Personas | complete | 0504b09 / 0db8fb4 |
 |   | — Batch A: scope capabilities (identity, branches, report mgmt, views, chat, analytics) | complete | this window |
 |   | — Batch B: boundaries & access | complete | this window |
 |   | **Section 3 — COMPLETE (US-3.01 … US-3.27; Google-stub story dropped by owner ruling)** | done | — |
-| 4 | Deferred Features & Non-Goals | pending | — |
-| 5 | Core Business Rules | pending | — |
-| 6 | Report Format Specification | pending | — |
-| 7 | Language & Tone Requirements | pending | — |
-| 8 | AI Behavior Rules | pending | — |
-| 9–11 | Standards / Environment / Constants (engineering class) | pending | — |
-| 12–17 | Architecture, Stack, ADRs, Structure, Providers, Data System | pending | — |
-| 18–25 | Data models + mock/seeding | pending | — |
-| 26–40 | Backend foundation + domains | pending | — |
-| 41–59 | Frontend foundation → pages/features | pending | — |
-| 60–65 | Cross-cutting (UX, security, retention, testing, perf, deploy) | pending | — |
-| 66–69 | Delivery (phases, risks, glossary, open questions — skip-or-distill flags) | pending | — |
+| 4 | Deferred Features & Non-Goals | complete | this window |
+| 5 | Core Business Rules | complete | this window |
+| 6 | Report Format Specification | complete | this window |
+| 7 | Language & Tone Requirements | complete | this window |
+| 8 | AI Behavior Rules | complete | this window |
+| 9–11 | Standards / Environment / Constants | complete | this window |
+| 12–17 | Architecture, Stack, ADR-distill, Structure, Providers, Data System | complete | this window |
+| 18–25 | Data models + mock/seeding rules | complete | this window |
+| 26–40 | Backend foundation + domains | complete | this window |
+| 41–59 | Frontend foundation → pages/features | complete | this window |
+| 60–65 | Cross-cutting (UX, security, retention, testing, perf, deploy) | complete | this window |
+| 66–69 | Phases distilled + risks (glossary/registry skipped per D09) | complete | this window |
 
 (Phases 9–69 are range-grouped; each expands into per-sub-section cycles as reached.)
 
@@ -103,3 +100,5 @@ owned-by-Section-3 skips with only re-admission conditions as new wants.
 | Heading/tone mismatch at 1.3 ("Problem Statement" vs want-shaped stories) | 1st draft of 1.3 | Owner flagged; resolved by D04/D05 after logical audit of all committed headings |
 | US-1.21 packed three extraction rules into one nested sentence — owner could not parse it | 1.4 amendment round | Rewritten as four plain sentences (one per record type with explicit triggers); lesson: dense mechanics always get plain-sentence treatment per D15 |
 | Sole-source reminder arrived mid-derivation; earlier cycles risked intent-only altitude | Session 6 | Gap audit of committed blocks → surgical patch approved (US-1.21 rating clause, US-1.28 example); forward coverage ledger opened in findings.md so every deferred mechanic has a named owning cycle |
+
+| D17 | Single-pass completion: owner waived per-round review for Sections 4–67 ("all rounds in one go and commit"); corrections handled post-hoc as amendments | S4+ |

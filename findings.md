@@ -117,3 +117,8 @@ names have required adaptation so far.
   server-side in the Google Docs export path.
 - Toasts: catalogue-driven, single showToast API; exactly one success toast per mutation;
   401s never toast (silent reauth redirect).
+
+## Coverage Ledger — EMPTIED (derivation complete)
+
+All mechanic rows above are now carried by their owning cycles in user-stories.md.
+The ledger served its purpose during derivation; retained as an audit record.

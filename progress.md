@@ -172,3 +172,16 @@
 
 - Await commit confirmation → push → announce **Section 4 (Deferred Features & Non-Goals)**,
   proposed as a single light batch per D16.
+
+## Session 14 — Complete remaining sections (4–67) — DERIVATION COMPLETE
+
+- Owner directive: all remaining rounds in one pass, committed together; per-round review
+  waived in favor of post-hoc amendments (recorded as D17).
+- Executed R1–R18 inline: S4 (4), S5 (8), S6 (11 + verbatim skeleton + 4 verbatim samples),
+  S7 (7), S8 (3), S9 (7), S10 (5), S11 (6), S12 (11), S13 (3), S14 (1), S15 (3), S16 (8),
+  S17 (6), S18 (8), S19–S21, S22–S24A, S25, S26–S29, S30–S31 (incl. one status-table story),
+  S32–S35, S36–S40, S41–S45, S46–S47, S48–S51, S52–S55, S56–S59, S60, S61–S65, S66–S67.
+- Incidents recovered: two heredoc truncations (command-size limit) — repaired via targeted
+  edits; lost Samples 3–4 and Sections 7–11 restored surgically; numbering slip US-25.01→US-24A.01 fixed.
+- §68 Glossary & §69 registry skipped per D09 (substance lives inline; open points decided per D13).
+- Final counts: 411 story bullets, 69 top-level sections, full navigation rewritten.
