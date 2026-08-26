@@ -21,6 +21,8 @@
   - [2.4 Success Criteria](#24-success-criteria)
   - [2.5 Guardrails](#25-guardrails)
   - [2.6 Definition of Done](#26-definition-of-done)
+- [3. Scope, Users & Personas](#3-scope-users--personas)
+  - [3.1 Scope](#31-scope)
 
 ---
 
@@ -137,3 +139,39 @@
 ### 2.6 Definition of Done
 
 - **US-2.20** — As the product owner, I want nothing declared finished until it truly is — every promised behavior implemented exactly, the engineering and security guarantees passing, the generated output compared against the organization's sample reports, and speech understanding proven on real Amharic recordings — so that "done" always means verified, never assumed.
+
+---
+
+## 3. Scope, Users & Personas
+
+### 3.1 Scope
+
+#### Identity & Profile
+
+- **US-3.01** — As an Area Supervisor, I want to create my own account myself, without depending on any administrator to set me up, so that starting with the application takes minutes on my own.
+- **US-3.02** — As an Area Supervisor, I want to sign in to reach my workspace and sign out when I am done, staying signed in comfortably between visits, so that access feels natural day after day.
+- **US-3.03** — As an Area Supervisor, I want a dedicated place to add or change my profile picture and workplace position whenever I like, so that my account reflects who I am as my role evolves.
+
+#### Branch Management
+
+- **US-3.04** — As an Area Supervisor, I want to add new branches with their details and edit existing ones at any time, so that the system always mirrors the restaurants I actually supervise.
+- **US-3.05** — As an Area Supervisor, I want to retire a branch safely — archiving it so it disappears from daily use while remaining restorable, with true removal happening only after a grace window — so that mistakes are reversible and history is never destroyed in one click.
+- **US-3.06** — As an Area Supervisor, I want active branches presented everywhere by default while archived ones surface only when I explicitly ask for them, so that everyday choices stay clean without hiding what I might still need.
+- **US-3.07** — As an Area Supervisor, I want a dedicated page for each branch where everything about that branch comes together — its reports and every activity, issue and comment recorded across its days — so that reviewing a single restaurant never means hunting across dates.
+
+#### Report Management
+
+- **US-3.08** — As an Area Supervisor, I want a clear starting point for a brand-new day's report that walks me through capturing it step by step, so that beginning a day never requires figuring out where to begin.
+- **US-3.09** — As an Area Supervisor, I want a manageable list of all my reports — browsable page by page, each showing its date, branch and status — so that finding any working day takes seconds.
+- **US-3.10** — As an Area Supervisor, I want to act on any report straight from that list — opening it, continuing where I left off, archiving it when superseded, restoring it within the grace window, or removing it into that same safe removal path — so that managing my history happens in one place with no dead ends.
+- **US-3.11** — As an Area Supervisor, I want a details page where one report's whole record lives together, so that reviewing a specific day never means piecing screens together.
+- **US-3.12** — As an Area Supervisor, I want a single search that finds any report or branch from wherever I am, so that retrieval never depends on remembering where something lives.
+- **US-3.13** — As an Area Supervisor, I want wrong or outdated links to land on a clear not-found page instead of a dead end, so that the application always feels guided.
+
+#### Correction Chat
+
+- **US-3.14** — As an Area Supervisor, I want my ongoing conversation with the AI available right beside the report as a persistent chat panel built on the dedicated MUI X Chat component library — complete message history, a proper composer input, typing indicator and scroll-to-bottom behavior included — so that shaping a report feels like one continuous discussion rather than scattered requests.
+
+#### Analytics
+
+- **US-3.15** — As an Area Supervisor, I want my records turned into ready-made insight — counts, statuses and activity per branch served to me — so that spotting patterns never requires manual tallying.

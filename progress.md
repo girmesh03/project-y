@@ -143,3 +143,18 @@
 - Owner pre-approved commit with build ("proceed and at the same time commit").
 - Build: Navigation + blocks appended (US-2.13–US-2.20); working files synced.
 - Milestone: Section 2 fully derived (US-2.01 … US-2.20).
+
+## Session 12 — Section 3 Batch A (scope capabilities)
+
+- D16 cadence proposal → owner chose two batches (A: capabilities; B: boundaries & access).
+- mui-mcp fetched @mui/x-chat docs per owner request; ChatBox building blocks confirmed and
+  named inside the chat story (sole-source bar).
+- Owner corrections applied: branch page also gathers its reports + activities/issues/comments
+  (US-3.07); report management added explicitly — wizard entry point (US-3.08) + lifecycle
+  actions on the list (US-3.10); chat story names MUI X Chat (US-3.14).
+- Build: Section 3 opened; Navigation extended; US-3.01–US-3.15 appended; working files synced.
+- Commit pending: docs: user stories — Section 3 Batch A: scope capabilities.
+
+## Next
+
+- Await commit confirmation → push → announce **Section 3 Batch B (boundaries & access)**.
