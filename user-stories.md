@@ -1,4 +1,4 @@
-# Report Builder V3 — User Stories
+# Report Builder — User Stories
 
 ## Navigation
 
@@ -248,7 +248,7 @@
 
 ### 3.2 Users & Actor Model
 
-- **US-3.22** — As an anonymous visitor, I want exactly three places available to me — the introduction page plus sign-in and sign-up — while every working surface waits behind an account, so that the boundary between browsing and working stays obvious; and once signed in, I may still revisit the introduction page, seeing a sign-out affordance there instead of entry buttons.
+- **US-3.22** — As an anonymous visitor, I want exactly three places available to me — the landing page plus sign-in and sign-up — while every working surface waits behind an account, so that the boundary between browsing and working stays obvious; and once signed in, I may still revisit the landing page, seeing a sign-out affordance there instead of entry buttons.
 - **US-3.23** — As a Boss receiving my supervisor's reports, I want to do so entirely through the delivered files and documents — with no account of my own anywhere in the system — so that reading a report never requires joining anything.
 - **US-3.24** — As an Area Supervisor, I want sign-up to ask only for my email and password while my display name forms itself from my address, leaving picture and position for my profile page afterwards, so that joining takes seconds without questionnaires.
 - **US-3.25** — As an Area Supervisor, I want everything I create — branches, reports, recordings, transcriptions, conversations and analytics — to belong to me alone and stay invisible to every other account, with nothing ever shared or visible across accounts, so that my workspace is truly mine.
@@ -849,8 +849,8 @@
 
 - **US-41.01** — As the maintainer, I want one entry module mounting everything in fixed order — font loading, strict-mode root, then provider nesting of store, date localization and router — so that composition is deterministic.
 - **US-41.02** — As the maintainer, I want routes declared as one flat lazy-loaded array owned by that entry — every routed page code-split with literal import specifiers keeping static analysis intact, guard wrappers and error surfaces shipping statically so unguarded flashes are impossible, the catch-all shipping statically too for instant not-found rendering — so that navigation never flickers half-built.
-- **US-41.03** — As an Area Supervisor, I want exactly these working surfaces — introduction, sign-in, sign-up, dashboard, reports list, report creation, report editing, report details, branches, branch details, profile, plus the catch-all — with chat, recording, review, exports and search embedded inside pages rather than being routes — so that the map stays small and purposeful.
-- **US-41.04** — As an Area Supervisor, I want protected surfaces waiting on a visible spinner while my session initializes, redirecting me to sign-in with a return memory when absent, public auth surfaces bouncing me to the dashboard when already signed in, and the introduction page browsable by everyone either way — redirects always to fixed destinations — so that movement between states feels choreographed.
+- **US-41.03** — As an Area Supervisor, I want exactly these working surfaces — landing, sign-in, sign-up, dashboard, reports list, report creation, report editing, report details, branches, branch details, profile, plus the catch-all — with chat, recording, review, exports and search embedded inside pages rather than being routes — so that the map stays small and purposeful.
+- **US-41.04** — As an Area Supervisor, I want protected surfaces waiting on a visible spinner while my session initializes, redirecting me to sign-in with a return memory when absent, public auth surfaces bouncing me to the dashboard when already signed in, and the landing page browsable by everyone either way — redirects always to fixed destinations — so that movement between states feels choreographed.
 - **US-41.05** — As the maintainer, I want the root layout owning theme application, the single global style reset, one render-error boundary with its own fallback distinct from not-found, and the single toast container — nothing page-level duplicating any of these — plus a store holding one query descriptor with domain slices carrying only interface state, entity caching keyed by underscore id, tag-based invalidation instead of manual refetches, and selectors exported rather than raw store paths consumed — so that cross-cutting UI has singular owners.
 
 ---
