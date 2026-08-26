@@ -92,3 +92,15 @@
 ## Next
 
 - Await commit confirmation → push → announce **1.7 Language & Tone** (adapted name per D05).
+
+## Session 8 — Section 1.7 Language & Tone (SECTION 1 COMPLETE)
+
+- Plan with D15 breakdown (chrome/content/translation/capture-assumption surfaces); dedup check
+  kept US-1.28 transliteration untouched.
+- Build: Navigation + 1.7 block appended (US-1.36–US-1.38); working files synced.
+- Milestone: Section 1 fully derived (US-1.01 … US-1.38 across 1.1–1.7).
+- Commit pending: docs: user stories — Section 1.7 Language & Tone.
+
+## Next
+
+- Await commit confirmation → push → announce **2.1 Primary Goal** (Section 2 opens).

@@ -25,11 +25,13 @@ plan → feedback → build → commit protocol.
 
 ## Current Cycle
 
-**Sub-section:** 1.7 Language & Tone (adapted name per D05)
-**State:** 1.6 shipped this window; awaiting owner switch to plan mode for 1.7
-**Next Step:** plan mode — present exact story statements for 1.7 with D15 breakdowns;
-per D11 embed the language-boundary mechanics the objective level owns (English chrome /
-content freedom / transliteration already partly in US-1.28 — dedupe carefully per D14).
+**Sub-section:** 2.1 Primary Goal (Section 2 — Goals, Objectives & Success Criteria)
+**State:** Section 1 fully shipped this window (1.7 done → all of Section 1 complete); awaiting
+owner switch to plan mode for the first Section 2 cycle
+**Next Step:** plan mode — present exact story statements for 2.1 Primary Goal with D15
+breakdowns; heading verbatim (goals = wants); per D11 embed goal mechanics inline; watch overlap
+with US-1.01/US-1.06 (speak-and-report vision + manual-writing elimination already stated) and
+carry only genuinely new framing per D14.
 
 ## Phases (one per top-level section; cycles are per sub-section)
 
@@ -42,7 +44,9 @@ content freedom / transliteration already partly in US-1.28 — dedupe carefully
 |   | — 1.4 Solution Objectives | complete | 9f35173 |
 |   | — Section 1 completeness amendments (US-1.21, US-1.28) | complete | this window |
 |   | — 1.5 System Overview | complete | f52b786 |
-|   | — 1.6 Report Format Summary | complete | this window |
+|   | — 1.6 Report Format Summary | complete | 3017c84 |
+|   | — 1.7 Language & Tone | complete | this window |
+|   | **Section 1 — COMPLETE (US-1.01 … US-1.38)** | done | — |
 |   | — 1.5 System Overview | pending | — |
 |   | — 1.6 Report Format Summary | pending | — |
 |   | — 1.7 Language & Tone | pending (adapted name) | — |

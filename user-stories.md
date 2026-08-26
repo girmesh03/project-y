@@ -13,6 +13,7 @@
   - [1.4 Solution Objectives](#14-solution-objectives)
   - [1.5 System Overview](#15-system-overview)
   - [1.6 Report Format Summary](#16-report-format-summary)
+  - [1.7 Language & Tone](#17-language--tone)
 
 ---
 
@@ -81,3 +82,9 @@
 - **US-1.33** — As an Area Supervisor, I want a day covering several visits rendered in the multi-branch form — all visited branches joined with " / " on the branch line, and one time-range line per visit reading ከ[HH:mm] - [HH:mm] followed by the branch name and ብራንች, ordered by when each visit started, with the day starting at the earliest clock-in and ending at the latest clock-out — so that even the busiest day reads unambiguously.
 - **US-1.34** — As a Boss receiving an exported report, I want professional, direct, clear Amharic written from the supervisor's point of view in the style of the organization's sample reports, so that every submission reads finished and presentable without edits.
 - **US-1.35** — As an Area Supervisor, I want each activity in the generated report written in my first-person voice with wording shaped by the kind of work it was — a check reported as verifying, a repair follow-up as arranging, a directive as instructing — and every issue written as an open matter asking for its solution, so that each line reads like me reporting my own day rather than loose narration.
+
+### 1.7 Language & Tone
+
+- **US-1.36** — As an Area Supervisor, I want every piece of interface text — the application shell, navigation, page titles, labels, buttons, validation messages and helper guidance — written in English, so that the tooling around my work stays uniform and professional no matter which language my content uses.
+- **US-1.37** — As an Area Supervisor, I want my audio, transcriptions, AI conversations and generated reports kept exactly in the language I used — Amharic, English or a mix of both — with the system never translating anything on its own and any translation ability existing only as a separate future choice rather than part of this application, so that my words survive the whole journey verbatim.
+- **US-1.38** — As an Area Supervisor, I want every recording I make treated as Amharic speech by definition, so that transcription arrives tuned for my language on each and every clip.
