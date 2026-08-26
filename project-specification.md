@@ -26,8 +26,8 @@
 >
 > **Implementation protocol:** this document is implemented by an agent
 > executing the §66 phase protocol (§66.2) in the §66.5 protocol chain,
-> using the workspace agent skills — the *frontend-design* skill (UI
-> practice, §66.4) and the *planning-with-files* skill (working-files
+> using the workspace agent skills — the _frontend-design_ skill (UI
+> practice, §66.4) and the _planning-with-files_ skill (working-files
 > practice, §66.3) — and any skills added to that set.
 
 ## Table of Contents
@@ -218,18 +218,18 @@ recorded audio is always Amharic.
 
 The following problem set defines what the system must solve:
 
-| # | Problem | Consequence |
-| - | ------- | ----------- |
-| P1 | Reports are prepared manually after the working day | After-hours labor; reduced personal time |
-| P2 | The day must be reconstructed from memory | Missed details and inaccuracies |
-| P3 | Supervision activities are unstructured narration | Manual conversion cost |
-| P4 | Reports are formatted manually to the required structure | Inconsistency; formatting errors |
-| P5 | No automation of audio-to-report transformation | Rewriting of information the supervisor already stated verbally |
-| P6 | Multi-branch days require per-branch time ranges | Complex formatting; error-prone |
-| P7 | No centralized system for branches, reports, transcriptions, AI conversations, and history | Weak organization, search, retrieval, and review; limited trend monitoring and accountability |
-| P8 | General STT/AI tools support Amharic poorly | Reduced transcription accuracy; slower adoption of AI-assisted reporting |
-| P9 | No tooling supports mid-day capture | Post-day recall; submission delays |
-| P10 | No built-in multi-format export | Dependence on external tools (Word, Google Docs, ...) |
+| #   | Problem                                                                                    | Consequence                                                                                   |
+| --- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| P1  | Reports are prepared manually after the working day                                        | After-hours labor; reduced personal time                                                      |
+| P2  | The day must be reconstructed from memory                                                  | Missed details and inaccuracies                                                               |
+| P3  | Supervision activities are unstructured narration                                          | Manual conversion cost                                                                        |
+| P4  | Reports are formatted manually to the required structure                                   | Inconsistency; formatting errors                                                              |
+| P5  | No automation of audio-to-report transformation                                            | Rewriting of information the supervisor already stated verbally                               |
+| P6  | Multi-branch days require per-branch time ranges                                           | Complex formatting; error-prone                                                               |
+| P7  | No centralized system for branches, reports, transcriptions, AI conversations, and history | Weak organization, search, retrieval, and review; limited trend monitoring and accountability |
+| P8  | General STT/AI tools support Amharic poorly                                                | Reduced transcription accuracy; slower adoption of AI-assisted reporting                      |
+| P9  | No tooling supports mid-day capture                                                        | Post-day recall; submission delays                                                            |
+| P10 | No built-in multi-format export                                                            | Dependence on external tools (Word, Google Docs, ...)                                         |
 
 **Aggregate impact.** The existing process reduces productivity, consumes
 valuable personal time outside working hours, delays report submission,
@@ -385,9 +385,11 @@ to the sample reports in §6.
   Amharic workplace transliteration, not literal translation and not raw
   English spelling (e.g. `deep fryer` → `ዲፕ ፍራየር`). Full language rules: §7;
   AI prompt rules: §8.
+
 ---
 
 ## 2. Goals, Objectives & Success Criteria
+
 ### 2.1 Primary Goal
 
 Report Builder V3 has two primary, product-defining goals:
@@ -404,17 +406,17 @@ Report Builder V3 has two primary, product-defining goals:
 
 ### 2.2 Supporting Goals
 
-| Goal | Intent (source basis) | Traced to |
-| ---- | --------------------- | --------- |
-| G1 | Accurate Amharic transcription — the foundation of the entire product (§2.4 SC-1) | §33 (Addis-only STT — ADR-001; ffmpeg+wavSplitter chunking — ADR-007) |
-| G2 | Structured report generation that follows the organization's report format | §6, §34, §8 |
-| G3 | Corrections that update only the relevant parts of the report, never rewriting correct unrelated sections | §35, §54 (modes per §1.4) |
-| G4 | Reports remain editable after generation, with the current content preserved | `raw`/`latest` content model (BR-11; §21) |
-| G5 | Full support for supervision across multiple branches in a single working day (per-branch time ranges) | §6 (Type-2), §21 |
-| G6 | Centralized management of branches, daily reports, transcriptions, generated reports, AI conversations, user profiles, and reporting analytics in one application | §17, Part C, Part D |
-| G7 | Export in multiple formats: PDF, TXT, CSV, XLSX (client-side) and Google Docs (backend-side, user-owned Drive documents) | §37, §58 |
-| G8 | Amharic treated as a core language requirement, not an optional feature; English/technical words in common Amharic workplace transliteration | §7, §8, §5 |
-| G9 | A verified transcription workflow: review, correction, and re-transcription on every recording | §33, §54 |
+| Goal | Intent (source basis)                                                                                                                                             | Traced to                                                             |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| G1   | Accurate Amharic transcription — the foundation of the entire product (§2.4 SC-1)                                                                                 | §33 (Addis-only STT — ADR-001; ffmpeg+wavSplitter chunking — ADR-007) |
+| G2   | Structured report generation that follows the organization's report format                                                                                        | §6, §34, §8                                                           |
+| G3   | Corrections that update only the relevant parts of the report, never rewriting correct unrelated sections                                                         | §35, §54 (modes per §1.4)                                             |
+| G4   | Reports remain editable after generation, with the current content preserved                                                                                      | `raw`/`latest` content model (BR-11; §21)                             |
+| G5   | Full support for supervision across multiple branches in a single working day (per-branch time ranges)                                                            | §6 (Type-2), §21                                                      |
+| G6   | Centralized management of branches, daily reports, transcriptions, generated reports, AI conversations, user profiles, and reporting analytics in one application | §17, Part C, Part D                                                   |
+| G7   | Export in multiple formats: PDF, TXT, CSV, XLSX (client-side) and Google Docs (backend-side, user-owned Drive documents)                                          | §37, §58                                                              |
+| G8   | Amharic treated as a core language requirement, not an optional feature; English/technical words in common Amharic workplace transliteration                      | §7, §8, §5                                                            |
+| G9   | A verified transcription workflow: review, correction, and re-transcription on every recording                                                                    | §33, §54                                                              |
 
 ### 2.3 Objectives
 
@@ -487,6 +489,7 @@ report content; Google Docs export creates the document in the user's own
 Google Drive (drive.file scope) and returns its URL for the user to open.
 
 **SC-6 — Engineering gates pass.**
+
 - Frontend builds with 0 errors (`npx vite build`) and passes lint.
 - Backend files pass `node --check`.
 - No `console.log` in backend code (Winston replaces it).
@@ -496,6 +499,7 @@ Google Drive (drive.file scope) and returns its URL for the user to open.
   `httpStatus.js` only.
 
 **SC-7 — Security gates pass.**
+
 - All AI API keys live only in `backend/.env`; no key ever reaches client
   code, Vite env vars, localStorage, Redux state, or client logs.
 - AI and auth endpoints are rate-limited (§27) and protected by
@@ -529,7 +533,7 @@ A work item against this specification is done only when:
 
 ---
 
-*§2
+\*§2
 
 ---
 
@@ -549,17 +553,17 @@ out of scope for this release.
 
 #### 3.1.2 In-scope feature set
 
-| # | Feature group | In scope (this version) | Traced to |
-| - | ------------- | ----------------------- | --------- |
-| F1 | Identity & profile | Self-service registration with email + password only; auto-extraction of `firstName`/`lastName` from the email local part; optional profile fields (`avatar`, `position`) set later on the Profile page; Google account registration/sign-in (name, email, avatar; no password for OAuth-created accounts); login, logout, refresh-token rotation (JWT 2-token, httpOnly cookies) | §28, §19 |
-| F2 | Branch management | Branch create/read/update; archive → restore → permanent delete (two-path deletion lifecycle); branches listed in pickers, Reports UI, and global search (active-only by default; archived only on explicit filter) | §20, §30, §62 |
-| F3 | Report workflow | Wizard-created report (Steps 1–5); one or more audio clips per report; upload as `multipart/form-data` (`clips` field); STT transcription via Addis AI with backend chunking; transcription review, edit, AI correction (typed or voice), re-transcription; AI report generation; report review/correction after generation (3 modes, per §1.4); generation is terminal — the content and Item rows are persisted in one session | §52, §53, §32, §33, §54, §34, §35, §31, §21 |
-| F4 | Status & lifecycle | Report status machine (draft → audio_attached → transcribed → generated) + guards; archive/restore/delete; sweeper + TTL retention | §31, §62 |
-| F5 | Content data | Report content (`raw`, `latest`); transcription content (`raw`, `latest`); audio records; AI chat conversations per report | §21, §23, §22, §24 |
-| F6 | Views & retrieval | Dashboard with KPI cards and charts; Reports list (paginated, status/branch filters); Report details; Global search (Reports + Branches); 404 page | §49, §50, §51, §39, §59 |
-| F7 | AI chat | Correction chat UI (MUI X Chat community) over conversation history with provider selection | §55, §36, §24 |
-| F8 | Export | PDF, TXT, CSV, XLSX (client-side); Google Docs (backend-side, user-owned Drive document via `drive.file` scope) | §37, §58 |
-| F9 | Management | Analytics API + dashboard; user profile; responsive app shell (sidebar, appbar, global search dialog) | §38, §57, §47, §46 |
+| #   | Feature group      | In scope (this version)                                                                                                                                                                                                                                                                                                                                                                                                          | Traced to                                   |
+| --- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| F1  | Identity & profile | Self-service registration with email + password only; auto-extraction of `firstName`/`lastName` from the email local part; optional profile fields (`avatar`, `position`) set later on the Profile page; Google account registration/sign-in (name, email, avatar; no password for OAuth-created accounts); login, logout, refresh-token rotation (JWT 2-token, httpOnly cookies)                                                | §28, §19                                    |
+| F2  | Branch management  | Branch create/read/update; archive → restore → permanent delete (two-path deletion lifecycle); branches listed in pickers, Reports UI, and global search (active-only by default; archived only on explicit filter)                                                                                                                                                                                                              | §20, §30, §62                               |
+| F3  | Report workflow    | Wizard-created report (Steps 1–5); one or more audio clips per report; upload as `multipart/form-data` (`clips` field); STT transcription via Addis AI with backend chunking; transcription review, edit, AI correction (typed or voice), re-transcription; AI report generation; report review/correction after generation (3 modes, per §1.4); generation is terminal — the content and Item rows are persisted in one session | §52, §53, §32, §33, §54, §34, §35, §31, §21 |
+| F4  | Status & lifecycle | Report status machine (draft → audio_attached → transcribed → generated) + guards; archive/restore/delete; sweeper + TTL retention                                                                                                                                                                                                                                                                                               | §31, §62                                    |
+| F5  | Content data       | Report content (`raw`, `latest`); transcription content (`raw`, `latest`); audio records; AI chat conversations per report                                                                                                                                                                                                                                                                                                       | §21, §23, §22, §24                          |
+| F6  | Views & retrieval  | Dashboard with KPI cards and charts; Reports list (paginated, status/branch filters); Report details; Global search (Reports + Branches); 404 page                                                                                                                                                                                                                                                                               | §49, §50, §51, §39, §59                     |
+| F7  | AI chat            | Correction chat UI (MUI X Chat community) over conversation history with provider selection                                                                                                                                                                                                                                                                                                                                      | §55, §36, §24                               |
+| F8  | Export             | PDF, TXT, CSV, XLSX (client-side); Google Docs (backend-side, user-owned Drive document via `drive.file` scope)                                                                                                                                                                                                                                                                                                                  | §37, §58                                    |
+| F9  | Management         | Analytics API + dashboard; user profile; responsive app shell (sidebar, appbar, global search dialog)                                                                                                                                                                                                                                                                                                                            | §38, §57, §47, §46                          |
 
 #### 3.1.3 Out of scope — deferred to later versions
 
@@ -592,11 +596,11 @@ The system is not, and is not intended to become:
 
 #### 3.2.1 Actors
 
-| Actor | Type | Access |
-| ----- | ---- | ------ |
-| Area Supervisor | Authenticated application user (single user type) | All in-scope features; own data (see §3.2.3) |
-| Boss (report reader) | Implicit consumer — reads the exported/generated reports; no application account | None (receives the deliverable) |
-| Anonymous visitor | Unauthenticated | Landing, Login, Register pages only |
+| Actor                | Type                                                                             | Access                                       |
+| -------------------- | -------------------------------------------------------------------------------- | -------------------------------------------- |
+| Area Supervisor      | Authenticated application user (single user type)                                | All in-scope features; own data (see §3.2.3) |
+| Boss (report reader) | Implicit consumer — reads the exported/generated reports; no application account | None (receives the deliverable)              |
+| Anonymous visitor    | Unauthenticated                                                                  | Landing, Login, Register pages only          |
 
 An authenticated session may also browse the Landing page
 (read-only, §41.5/§48.2 — the bar shows the Logout action
@@ -633,38 +637,38 @@ guests-only.
 
 #### 3.3.1 Primary persona — Area Supervisor
 
-| Attribute | Description |
-| --------- | ----------- |
-| Summary | An employee of a restaurant company with more than 14 branches in Addis Ababa. Supervises restaurant operations across one or more branches each working day. |
-| Typical day | Visits branches to monitor daily operations, check cleanliness and employee readiness, follow the checklist, observe urgent problems, communicate with staff and responsible people, follow up on previously reported issues, act or give instructions, form an opinion about branch performance, and identify immediate-attention and improvement items (duties: §1.2.1). |
-| End of day | Must produce a report that explains: date, branch(es), working time, completed activities, unresolved issues, general opinion, and exit time (§1.2.2). |
-| Frustrations | Manual post-working-day writing; recall-from-memory; unstructured narration; formatting; multi-branch days with per-branch time ranges; scattered records (§1.2.3). |
-| Language | Amharic conversation (always); UI in English; workplace transliteration of English/technical words (§1.7). |
-| Skill context | Speaks Amharic; the workflow avoids typing by using audio (§1.1). |
-| Goals (per §2) | Boss-ready structured report with minimal effort (G1); correct information; corrected report without full rewrite (G3); editable-after-generation (single-undo, BR-11), exportable, managed centrally (G4–G7). |
-| Frustrations → success criteria | After-hours work (→ SC-4), text-typing (→ no-typing loop), manual formatting (→ §6 format compliance SC-2). |
+| Attribute                       | Description                                                                                                                                                                                                                                                                                                                                                                |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Summary                         | An employee of a restaurant company with more than 14 branches in Addis Ababa. Supervises restaurant operations across one or more branches each working day.                                                                                                                                                                                                              |
+| Typical day                     | Visits branches to monitor daily operations, check cleanliness and employee readiness, follow the checklist, observe urgent problems, communicate with staff and responsible people, follow up on previously reported issues, act or give instructions, form an opinion about branch performance, and identify immediate-attention and improvement items (duties: §1.2.1). |
+| End of day                      | Must produce a report that explains: date, branch(es), working time, completed activities, unresolved issues, general opinion, and exit time (§1.2.2).                                                                                                                                                                                                                     |
+| Frustrations                    | Manual post-working-day writing; recall-from-memory; unstructured narration; formatting; multi-branch days with per-branch time ranges; scattered records (§1.2.3).                                                                                                                                                                                                        |
+| Language                        | Amharic conversation (always); UI in English; workplace transliteration of English/technical words (§1.7).                                                                                                                                                                                                                                                                 |
+| Skill context                   | Speaks Amharic; the workflow avoids typing by using audio (§1.1).                                                                                                                                                                                                                                                                                                          |
+| Goals (per §2)                  | Boss-ready structured report with minimal effort (G1); correct information; corrected report without full rewrite (G3); editable-after-generation (single-undo, BR-11), exportable, managed centrally (G4–G7).                                                                                                                                                             |
+| Frustrations → success criteria | After-hours work (→ SC-4), text-typing (→ no-typing loop), manual formatting (→ §6 format compliance SC-2).                                                                                                                                                                                                                                                                |
 
 #### 3.3.2 Secondary persona — Boss (report reader)
 
-| Attribute | Description |
-| --------- | ----------- |
-| Summary | The report's recipient (the supervisor's boss / senior management). Reads finished daily supervision reports; has no application account. |
-| Expectations | Professional, direct, clear, well-structured Amharic; correct per format §6; tone per §1.7/§2.4 SC-2. |
-| Interaction surface | Only the exported deliverable: PDF / TXT / CSV / XLSX / Google Docs document (§37, §58). |
+| Attribute           | Description                                                                                                                               |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Summary             | The report's recipient (the supervisor's boss / senior management). Reads finished daily supervision reports; has no application account. |
+| Expectations        | Professional, direct, clear, well-structured Amharic; correct per format §6; tone per §1.7/§2.4 SC-2.                                     |
+| Interaction surface | Only the exported deliverable: PDF / TXT / CSV / XLSX / Google Docs document (§37, §58).                                                  |
 
 Persona statements are illustrative and are derived strictly from the
 requirements; they do not assert any invented facts, capacities, or metrics.
 
 ### 3.4 Scope boundaries & assumptions
 
-| # | Assumption / boundary | Statement |
-| --- | --------------------- | --------- |
-| A1 | Single application | All features are part of one web app (client + backend), no satellite tools. |
-| A2 | One user per account | A single account belongs to one person; no shared accounts. |
-| A3 | Branch user scope | Each branch is created and owned by the registering user; all records — branches, reports, transcriptions, conversations — are user-scoped (§3.2.3). |
-| A4 | Days & reports | A report may be created per date; the date comes from the report format (§6), not the system clock; multi-clip days are allowed. |
-| A5 | Single-branch vs multi-branch | Both format types supported (§6 Type-1 / Type-2) with per-branch time ranges. |
-| A6 | Language realism | Amharic is first-class; English/tech words transliterated; UI stays English (§1.7). |
+| #   | Assumption / boundary         | Statement                                                                                                                                            |
+| --- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A1  | Single application            | All features are part of one web app (client + backend), no satellite tools.                                                                         |
+| A2  | One user per account          | A single account belongs to one person; no shared accounts.                                                                                          |
+| A3  | Branch user scope             | Each branch is created and owned by the registering user; all records — branches, reports, transcriptions, conversations — are user-scoped (§3.2.3). |
+| A4  | Days & reports                | A report may be created per date; the date comes from the report format (§6), not the system clock; multi-clip days are allowed.                     |
+| A5  | Single-branch vs multi-branch | Both format types supported (§6 Type-1 / Type-2) with per-branch time ranges.                                                                        |
+| A6  | Language realism              | Amharic is first-class; English/tech words transliterated; UI stays English (§1.7).                                                                  |
 
 ### 3.5 Explicit non-claims
 
@@ -674,8 +678,6 @@ requirements; they do not assert any invented facts, capacities, or metrics.
   to the sample reports in §6.
 
 ---
-
-
 
 ---
 
@@ -692,7 +694,7 @@ where applicable, the condition under which it may be re-admitted.
 Two distinct classes are kept separate:
 
 - **Deferred features (§4.2)** — deliberately postponed by user decision;
-  they are *not* open questions and *not* `TODO(open)` markers. Open
+  they are _not_ open questions and _not_ `TODO(open)` markers. Open
   questions live only in §69. A deferred feature returns only through a new
   §66 phase and an explicit amendment of this section.
 - **Non-goals (§4.3, §4.4)** — permanent boundaries (technical and domain).
@@ -705,13 +707,13 @@ is the canonical home for their rationale.
 
 These features are **excluded for this version** by user decision:
 
-| # | Feature | What it would do | Why deferred | Re-admission condition |
-| - | ------- | ---------------- | ------------ | ---------------------- |
-| D1 | Text-to-speech (TTS) | Read reports, transcriptions, or notifications aloud in Amharic | Not required for the record-and-report loop; no audio-output dependency in the current pipeline | User request with concrete use case; new phase in §66; audio-output dependency added to §13 |
-| D2 | Realtime audio processing | Transcribe audio while it is being recorded (streaming) | The current pipeline is asynchronous: record clip → upload → process (§32, §33); realtime requires streaming architecture and push channel | New phase in §66; streaming component in §12/§33; performance targets in §64 |
-| D3 | Native mobile apps (iOS/Android) | Separate native apps wrapping the same domain abilities | Web-only decision (user; §1.1, §3.1.4); the responsive web shell (§47) covers in-browser use | New phase in §66; separate client (§41) and store deployment; §13 change |
-| D4 | Role-based access control (RBAC) | Multiple user roles, permissions, and per-role UI | Single user type (Area Supervisor), no RBAC — ADR-036 (§1.1, §3.2.1, §19) | New phase in §66; user model (§19) and auth (§28) redesign; ADR-036 reversal |
-| D5 | Automated translation | Translate report content or transcription to a target language automatically | Reports remain in their original language; Amharic-first (ADR-001), no forced translation; only transliteration of workplace terms (§1.7, §7) | New phase in §66; translation provider design (§16) and language policy (§7) |
+| #   | Feature                          | What it would do                                                             | Why deferred                                                                                                                                  | Re-admission condition                                                                      |
+| --- | -------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| D1  | Text-to-speech (TTS)             | Read reports, transcriptions, or notifications aloud in Amharic              | Not required for the record-and-report loop; no audio-output dependency in the current pipeline                                               | User request with concrete use case; new phase in §66; audio-output dependency added to §13 |
+| D2  | Realtime audio processing        | Transcribe audio while it is being recorded (streaming)                      | The current pipeline is asynchronous: record clip → upload → process (§32, §33); realtime requires streaming architecture and push channel    | New phase in §66; streaming component in §12/§33; performance targets in §64                |
+| D3  | Native mobile apps (iOS/Android) | Separate native apps wrapping the same domain abilities                      | Web-only decision (user; §1.1, §3.1.4); the responsive web shell (§47) covers in-browser use                                                  | New phase in §66; separate client (§41) and store deployment; §13 change                    |
+| D4  | Role-based access control (RBAC) | Multiple user roles, permissions, and per-role UI                            | Single user type (Area Supervisor), no RBAC — ADR-036 (§1.1, §3.2.1, §19)                                                                     | New phase in §66; user model (§19) and auth (§28) redesign; ADR-036 reversal                |
+| D5  | Automated translation            | Translate report content or transcription to a target language automatically | Reports remain in their original language; Amharic-first (ADR-001), no forced translation; only transliteration of workplace terms (§1.7, §7) | New phase in §66; translation provider design (§16) and language policy (§7)                |
 
 Each deferred feature carries no API surface, no UI placeholder, and no
 dependency in this version — their absence is real, testable, and intentional.
@@ -720,7 +722,7 @@ dependency in this version — their absence is real, testable, and intentional.
 
 - D1–D5 are full user cases we have decided to postpone.
 - OQ-004 (§69) concerns **Google OAuth real vs stub** — that is a pending
-  question about an *in-scope* feature, not a deferred feature; it is managed
+  question about an _in-scope_ feature, not a deferred feature; it is managed
   in §69. The two lists never overlap in items or intent.
 
 ### 4.3 Technical stack exclusions (permanent decisions)
@@ -768,8 +770,6 @@ it is moved here with a record in §69.
 
 ---
 
-
-
 ---
 
 ## 5. Core Business Rules
@@ -793,7 +793,7 @@ live in their owning sections: §6–§8 (format, language, AI rules), §21/§31
 ### 5.2 Reporting-day rules
 
 - **BR-01 — Report date from the report, not the clock.** A report is tied
-  to a report date that comes from the report-format date field (§6), *not*
+  to a report date that comes from the report-format date field (§6), _not_
   from the system clock; a day's recordings may be captured as multiple
   clips within one report (assumption A4; §1.2.2).
 - **BR-02 — Multiple clips per report.** One or more audio clips may be
@@ -926,7 +926,6 @@ day-level invariants above.
 
 ---
 
-
 ---
 
 ## 6. Report Format Specification
@@ -987,16 +986,16 @@ line per branch visit (see §6.4); every other line is identical.
 
 ### 6.3 Field definitions
 
-| # | Label (Amharic) | Meaning | Value source | Cardinality | Format / notes |
-| - | --------------- | ------- | ------------ | ----------- | -------------- |
-| 1 | `ቀን` | Report date | Capture form (report date); fallback: reviewed transcription → blank | Single line | Ethiopian `DD-MM-YY` (e.g. `29-10-18`); never the system clock (§5 BR-01) |
-| 2 | `ብራንች` | Branch (Type-1) or branches (Type-2) | Capture form (the report's branch + `visits[]` → branch names joined with ` / ` in chronological visit order); fallback: reviewed transcription → blank | Type-1: one name. Type-2: names joined with ` / ` | Text |
-| 3 | `ስም` | Full supervisor name | User profile (§19) — the `fullName` virtual (first + last names); rendered at the boundary, never captured or stored on the report | Single line | Text |
-| 4 | `ስራ የገባሁበት ሰዓት` | Work-start time / per-branch time ranges | Capture form (the day pair `clockIn`/`clockOut` + `visits[]` times); fallback: reviewed transcription → blank | Type-1: one line (the day pair's `clockIn`). Type-2: one line per visit, the main visit included | 24h `HH:mm` (Type-1); `ከ[HH:mm] - [HH:mm] [branch] ብራንች` (Type-2) |
-| 5 | `የተሰሩ ስራዎች` | Completed activities | Transcription, organized | Bullet list | ` - ` bullets |
-| 6 | `መፍትሄ የሚፈሉ ጉዳዮች` | Issues needing solutions (incl. urgent problems) | Transcription, organized | Bullet list | ` - ` bullets |
-| 7 | `አጠቃላይ አስተያየት` | General opinion / improvement opinion | Transcription, organized | Bullet list | ` - ` bullets |
-| 8 | `ከስራ የወጣሁበት ሰዓት` | Work exit time | Capture form (day exit — last visit end); fallback: reviewed transcription → blank | Single line | 24h `HH:mm` |
+| #   | Label (Amharic)  | Meaning                                          | Value source                                                                                                                                          | Cardinality                                                                                      | Format / notes                                                            |
+| --- | ---------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| 1   | `ቀን`             | Report date                                      | Capture form (report date); fallback: reviewed transcription → blank                                                                                  | Single line                                                                                      | Ethiopian `DD-MM-YY` (e.g. `29-10-18`); never the system clock (§5 BR-01) |
+| 2   | `ብራንች`           | Branch (Type-1) or branches (Type-2)             | Capture form (the report's branch + `visits[]` → branch names joined with `/` in chronological visit order); fallback: reviewed transcription → blank | Type-1: one name. Type-2: names joined with `/`                                                  | Text                                                                      |
+| 3   | `ስም`             | Full supervisor name                             | User profile (§19) — the `fullName` virtual (first + last names); rendered at the boundary, never captured or stored on the report                    | Single line                                                                                      | Text                                                                      |
+| 4   | `ስራ የገባሁበት ሰዓት`  | Work-start time / per-branch time ranges         | Capture form (the day pair `clockIn`/`clockOut` + `visits[]` times); fallback: reviewed transcription → blank                                         | Type-1: one line (the day pair's `clockIn`). Type-2: one line per visit, the main visit included | 24h `HH:mm` (Type-1); `ከ[HH:mm] - [HH:mm] [branch] ብራንች` (Type-2)         |
+| 5   | `የተሰሩ ስራዎች`      | Completed activities                             | Transcription, organized                                                                                                                              | Bullet list                                                                                      | `-` bullets                                                               |
+| 6   | `መፍትሄ የሚፈሉ ጉዳዮች` | Issues needing solutions (incl. urgent problems) | Transcription, organized                                                                                                                              | Bullet list                                                                                      | `-` bullets                                                               |
+| 7   | `አጠቃላይ አስተያየት`   | General opinion / improvement opinion            | Transcription, organized                                                                                                                              | Bullet list                                                                                      | `-` bullets                                                               |
+| 8   | `ከስራ የወጣሁበት ሰዓት` | Work exit time                                   | Capture form (day exit — last visit end); fallback: reviewed transcription → blank                                                                    | Single line                                                                                      | 24h `HH:mm`                                                               |
 
 ### 6.4 Type-specific rules
 
@@ -1026,7 +1025,7 @@ additional visits):**
 
 - The day covers the report's branch plus one or more additional
   visits (`visits.length ≥ 2`).
-- `ብራንች:` line lists all visited branches joined with ` / ` (e.g.
+- `ብራንች:` line lists all visited branches joined with `/` (e.g.
   `መድኃኒዓለም / ኤርፖርት`); a branch visited more than once is listed
   once in this header line.
 - `ስራ የገባሁበት ሰዓት:` shows **one time-range line per visit — the
@@ -1048,6 +1047,7 @@ the first visit (`visits[0]`), so the count already includes it
 sequence is `visits[]` in stored order (main first), sorted by
 `clockIn`; the `ብራንች:` line and the time-range
 lines follow that order.
+
 - Day start = the earliest `clockIn` of the day sequence.
 - The final `ከስራ የወጣሁበት ሰዓት:` equals the latest `clockOut` (the
   end of the last visit).
@@ -1056,14 +1056,14 @@ lines follow that order.
 
 - **Times:** 24-hour `HH:mm`, zero-padded (`01:05`, `09:55`).
 - **Time ranges:** exactly `ከ[HH:mm] - [HH:mm] [branch] ብራንች` — the dash
-  is ` - ` (space-hyphen-space); visit lines appear in chronological
+  is `-` (space-hyphen-space); visit lines appear in chronological
   visit-start order, one line per branch visit (§6.4).
 - **Dates:** Ethiopian `DD-MM-YY` with zero-padded numerals (`29-10-18`).
-- **Bullets:** each item on its own line starting with ` - `.
+- **Bullets:** each item on its own line starting with `-`.
 - **Labels:** fixed Amharic label + ASCII colon + space (`ቀን: ...`).
 - The §6.8 samples are preserved **verbatim** from the requirements even
   where a sample's typing differs from these conventions (e.g. `2:30`
-  without leading zero, `እስከ` instead of ` - `, and the requirement
+  without leading zero, `እስከ` instead of `-`, and the requirement
   authors' own skeleton using `፡` — Ethiopic colon — in the exit-time
   label). Canonical generation follows the conventions in this section;
   samples remain the tone-and-structure reference, not byte-level
@@ -1083,12 +1083,12 @@ lines follow that order.
 
 ### 6.7 Content routing
 
-| Information | Destination |
-| ----------- | ----------- |
-| Date, branch names, working times, branch time ranges | Header lines (fields 1–4) |
-| Completed/checked activities, follow-ups, instructions given, repairs verified | `የተሰሩ ስራዎች` |
-| Unresolved issues, urgent problems needing a solution, missing items | `መፍትሄ የሚፈሉ ጉዳዮች` |
-| General branch opinion, improvement observations | `አጠቃላይ አስተያየት` |
+| Information                                                                    | Destination               |
+| ------------------------------------------------------------------------------ | ------------------------- |
+| Date, branch names, working times, branch time ranges                          | Header lines (fields 1–4) |
+| Completed/checked activities, follow-ups, instructions given, repairs verified | `የተሰሩ ስራዎች`               |
+| Unresolved issues, urgent problems needing a solution, missing items           | `መፍትሄ የሚፈሉ ጉዳዮች`          |
+| General branch opinion, improvement observations                               | `አጠቃላይ አስተያየት`            |
 
 - Completed activities are separated from unresolved issues (rule 7 of
   the generation rules in §8).
@@ -1262,7 +1262,7 @@ line, the per-visit time-range lines, the day start/exit, and the
 type (Type-1/Type-2 — main visit only vs additional visits,
 **Type = visits.length**, §6.4) are derived deterministically from `date`/`branch`/
 `clockIn`/`clockOut`/`visits[]` per §6.4 and are never stored as
-copies (§21.2). On a Type-2 day the branch names join with ` / `
+copies (§21.2). On a Type-2 day the branch names join with `/`
 in chronological visit order (§6.4); a branch visited twice —
 including a return to the report's own branch — appears as two
 time-range lines while the `ብራንች:` line lists it once (§6.4,
@@ -1323,7 +1323,7 @@ locked for this phase:
    → Type-1, additional visits → Type-2 (§6.4, ADR-010).
 4. Header lines derive deterministically from `date`/`branch`/
    `clockIn`/`clockOut`/`visits[]`; the `ብራንች:` value is the
-   chronological ` / ` join — never a stored copy, never
+   chronological `/` join — never a stored copy, never
    LLM-composed at print time (§21.2).
 5. **No per-visit recording tabs** — one recording tab per report;
    every clip belongs to the report (§22).
@@ -1346,19 +1346,19 @@ locked for this phase:
 
 **Edge cases.**
 
-| # | Case | Rule |
-| - | ----- | ---- |
-| 1 | Narration names a branch other than the report's | The name is report content — it stays in the body text and never becomes item metadata (items belong to the report's branch; §24A). |
-| 2 | Audio mentions two branches in one clip | The content remains one report's content; no splitting, no per-branch items, no `unassignedItems` (retired rule 2 of the pre-2026-08-18 model). |
-| 3 | Branch archived/deleted after the report | Branch removal is refused while any report, visit, or item row references the branch — references never dangle (§20/§30/§62; no tombstone text needed). |
-| 4 | Correction adds/removes a visit | `visits[]` is re-derived on the report row; item rows are untouched (they carry the report's branch + date, not visits). |
-| 5 | No rating voiced | `rating: null` — valid. |
-| 6 | No comment voiced | `comment.text: null` — valid (the comment row exists with null text). |
-| 7 | No audio (visits are never zero — the main visit is always present, §6.4/§31.2-1) | The wizard blocks generation (invalid report; §31.2 creation steps, §52.10). |
-| 8 | Multiple clips on the report tab | All merge into the report's transcription (§33) — order-independent. |
-| 9 | Spoken `በሁለቱም ብራንቾች…` | Content of the report body — no global bind, no attribution rule (retired). |
-| 10 | Capture edit after generation | Refused (403): capture fields are editable only at status < `generated` (§21.7). |
-| 11 | Item status change after generation | Any member of the type's set, any direction — the supervisor owns the status (§24A/§54). |
+| #   | Case                                                                              | Rule                                                                                                                                                    |
+| --- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Narration names a branch other than the report's                                  | The name is report content — it stays in the body text and never becomes item metadata (items belong to the report's branch; §24A).                     |
+| 2   | Audio mentions two branches in one clip                                           | The content remains one report's content; no splitting, no per-branch items, no `unassignedItems` (retired rule 2 of the pre-2026-08-18 model).         |
+| 3   | Branch archived/deleted after the report                                          | Branch removal is refused while any report, visit, or item row references the branch — references never dangle (§20/§30/§62; no tombstone text needed). |
+| 4   | Correction adds/removes a visit                                                   | `visits[]` is re-derived on the report row; item rows are untouched (they carry the report's branch + date, not visits).                                |
+| 5   | No rating voiced                                                                  | `rating: null` — valid.                                                                                                                                 |
+| 6   | No comment voiced                                                                 | `comment.text: null` — valid (the comment row exists with null text).                                                                                   |
+| 7   | No audio (visits are never zero — the main visit is always present, §6.4/§31.2-1) | The wizard blocks generation (invalid report; §31.2 creation steps, §52.10).                                                                            |
+| 8   | Multiple clips on the report tab                                                  | All merge into the report's transcription (§33) — order-independent.                                                                                    |
+| 9   | Spoken `በሁለቱም ብራንቾች…`                                                             | Content of the report body — no global bind, no attribution rule (retired).                                                                             |
+| 10  | Capture edit after generation                                                     | Refused (403): capture fields are editable only at status < `generated` (§21.7).                                                                        |
+| 11  | Item status change after generation                                               | Any member of the type's set, any direction — the supervisor owns the status (§24A/§54).                                                                |
 
 ### 6.11 Branch digest & filtering contract — RETIRED
 
@@ -1439,28 +1439,28 @@ the rule of §7.2 (common Amharic workplace pronunciation). The
 dictionary is frozen to the samples — no entry is invented or imported
 from any other source.
 
-| English term | Amharic transliteration | Provenance |
-| ------------ | ----------------------- | ---------- |
-| checklist | `ቼክሊስት` | Samples 1–3 |
-| exhaust fan | `ኤግዝስት ፋን` | Sample 1; §7.3 |
-| locker | `ሎከር` | Sample 1; §7.3 |
-| kitchen | `ኪችን` | Sample 1; §7.3 |
-| burger | `በርገር` | Sample 1 |
-| technician | `ቴክኒሻን` | Sample 1; §7.3 |
-| sofa | `ሶፋ` | Sample 1 |
-| grill | `ግሪል` | Sample 2 |
-| store | `ስቶር` | Sample 2; §7.3 |
-| carpet | `ካርፔት` | Sample 3 |
+| English term | Amharic transliteration | Provenance     |
+| ------------ | ----------------------- | -------------- |
+| checklist    | `ቼክሊስት`                 | Samples 1–3    |
+| exhaust fan  | `ኤግዝስት ፋን`              | Sample 1; §7.3 |
+| locker       | `ሎከር`                   | Sample 1; §7.3 |
+| kitchen      | `ኪችን`                   | Sample 1; §7.3 |
+| burger       | `በርገር`                  | Sample 1       |
+| technician   | `ቴክኒሻን`                 | Sample 1; §7.3 |
+| sofa         | `ሶፋ`                    | Sample 1       |
+| grill        | `ግሪል`                   | Sample 2       |
+| store        | `ስቶር`                   | Sample 2; §7.3 |
+| carpet       | `ካርፔት`                  | Sample 3       |
 
 ### 7.5 Application rules
 
 The transliteration decision matrix is canonical:
 
-| Input in the audio / transcription | Required output |
-| ---------------------------------- | --------------- |
-| English or technical workplace word with a common Amharic phonetic form | Amharic workplace transliteration (e.g. `deep fryer` → `ዲፕ ፍራየር`) |
+| Input in the audio / transcription                                                        | Required output                                                                     |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| English or technical workplace word with a common Amharic phonetic form                   | Amharic workplace transliteration (e.g. `deep fryer` → `ዲፕ ፍራየር`)                   |
 | English or technical workplace word with no Amharic phonetic form in common workplace use | Raw English spelling (explicit exception; the dictionary documents the known cases) |
-| Any English or technical word | Literal translation is forbidden (`ጥልቅ መጥበሻ` for `deep fryer` is never written) |
+| Any English or technical word                                                             | Literal translation is forbidden (`ጥልቅ መጥበሻ` for `deep fryer` is never written)     |
 
 Additional rules:
 
@@ -1612,24 +1612,24 @@ The AI must follow these rules when generating the report:
 
 ### 8.3 Canonical interpretation
 
-| Rule | Canonical interpretation | Implemented / verified in |
-| ---- | ------------------------ | ------------------------- |
-| 1 | All report text is Amharic; §7 transliteration for English/technical words | §34, §31 |
-| 2 | The §6.2 skeleton with §6.3 fields; Type-1/Type-2 per §6.4 | §6, §34 |
-| 3 | Tone per §6.6 and the §6.8 samples | §6.6, §31 |
-| 4 | Source of truth is the transcription **after** review for body content; header metadata (the date, branch names, visit times) comes from the capture form (§6.1, §6.3) | §6.1, §6.3, §30, §34 |
-| 5 | Same as §5 BR-19; no invented facts, blanks allowed | §6.1, §7.2 |
-| 6 | Missing values render as blank or "not specified"; the chosen prompt rule is this default (temporary decision; §14.2 status rule, §14.5 protocol) | §6.1, §34 |
-| 7 | Completed activities vs unresolved issues are separate content classes (§6.7 routing) | §6.7 |
-| 8 | Urgent problems always route to `መፍትሄ የሚፈሉ ጉዳዮች` | §6.7 |
-| 9 | General/improvement opinions route to `አጠቃላይ አስተያየት` | §6.7 |
-| 10 | Multi-branch details preserved; per-branch facts stay with the branch | §6.4, §6.7 |
-| 11 | Per-branch time ranges from the audio are preserved, chronologically ordered | §6.4 |
-| 12 | First-person supervisor voice | §6.6 |
-| 13 | Generation output is the report text only — no meta-explanation | §34 |
-| 14 | Off-topic audio content is dropped (applies to both voices) | §34, §31 |
-| 15 | Person 2 (e.g. the boss) content is excluded unless an answer carries report information | §34, §31 |
-| 16 | Surgical correction — only the addressed part changes | §8.5, §35 |
+| Rule | Canonical interpretation                                                                                                                                               | Implemented / verified in |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| 1    | All report text is Amharic; §7 transliteration for English/technical words                                                                                             | §34, §31                  |
+| 2    | The §6.2 skeleton with §6.3 fields; Type-1/Type-2 per §6.4                                                                                                             | §6, §34                   |
+| 3    | Tone per §6.6 and the §6.8 samples                                                                                                                                     | §6.6, §31                 |
+| 4    | Source of truth is the transcription **after** review for body content; header metadata (the date, branch names, visit times) comes from the capture form (§6.1, §6.3) | §6.1, §6.3, §30, §34      |
+| 5    | Same as §5 BR-19; no invented facts, blanks allowed                                                                                                                    | §6.1, §7.2                |
+| 6    | Missing values render as blank or "not specified"; the chosen prompt rule is this default (temporary decision; §14.2 status rule, §14.5 protocol)                      | §6.1, §34                 |
+| 7    | Completed activities vs unresolved issues are separate content classes (§6.7 routing)                                                                                  | §6.7                      |
+| 8    | Urgent problems always route to `መፍትሄ የሚፈሉ ጉዳዮች`                                                                                                                       | §6.7                      |
+| 9    | General/improvement opinions route to `አጠቃላይ አስተያየት`                                                                                                                   | §6.7                      |
+| 10   | Multi-branch details preserved; per-branch facts stay with the branch                                                                                                  | §6.4, §6.7                |
+| 11   | Per-branch time ranges from the audio are preserved, chronologically ordered                                                                                           | §6.4                      |
+| 12   | First-person supervisor voice                                                                                                                                          | §6.6                      |
+| 13   | Generation output is the report text only — no meta-explanation                                                                                                        | §34                       |
+| 14   | Off-topic audio content is dropped (applies to both voices)                                                                                                            | §34, §31                  |
+| 15   | Person 2 (e.g. the boss) content is excluded unless an answer carries report information                                                                               | §34, §31                  |
+| 16   | Surgical correction — only the addressed part changes                                                                                                                  | §8.5, §35                 |
 
 **Rule-4 reconciliation (canonical).** In keeping with §6.1/§6.3, rule 4
 applies to body content: activities, unresolved issues, urgent problems,
@@ -1890,7 +1890,7 @@ standard:
     (MUI X DatePicker/TimePicker); each `Controller` use is justified
     with a code comment.
   - Cross-field validation via `validate: (value) => value ===
-    getValues('field') || 'message'`; no `watch`.
+getValues('field') || 'message'`; no `watch`.
   - Backend errors are never routed through `setError`; the network
     layer (§42) normalizes them — including field-validated 422
     errors — and the UI surfaces them via toasts (§60). `setError`
@@ -2005,21 +2005,21 @@ values that vary by environment.
 
 ### 10.4 Backend environment variables
 
-| Variable             | Required | Default                      | Description                              |
-| -------------------- | -------- | ---------------------------- | ---------------------------------------- |
-| NODE_ENV             | No       | development                  | Runtime environment                      |
-| PORT                 | No       | 4000                         | Backend HTTP port                      |
-| MONGO_URI            | Yes      | —                            | MongoDB connection string (atlas/local) |
-| CLIENT_ORIGIN        | No       | http://localhost:3000        | CORS origin; `credentials: true`         |
-| JWT_ACCESS_SECRET    | Yes      | —                            | Signs the 15-minute access token         |
-| JWT_REFRESH_SECRET   | Yes      | —                            | Signs the 7-day refresh token            |
-| ADDIS_API_KEY        | Yes      | —                            | Addis AI API key (starts with `sk_`)     |
-| GEMINI_API_KEY       | Yes      | —                            | Google Gemini API key (backend only)     |
-| NVIDIA_API_KEY       | Yes      | —                            | NVIDIA API key (backend only)            |
-| NVIDIA_API_URL       | Yes      | —                            | NVIDIA NIM chat-completions base URL; official value per §16.4 (§16) |
-| AI_TIMEOUT_MS        | No       | 30000                        | AI provider request timeout in ms, env-overridable (§16) |
-| FFMPEG_PATH          | No       | ffmpeg                       | The §33.3 conversion/split binary (env-overridable; the `.env` may pin a full path) |
-| FFPROBE_PATH         | No       | ffprobe                      | The §32.2/§33.3 duration-probe binary (env-overridable; the `.env` may pin a full path) |
+| Variable           | Required | Default               | Description                                                                             |
+| ------------------ | -------- | --------------------- | --------------------------------------------------------------------------------------- |
+| NODE_ENV           | No       | development           | Runtime environment                                                                     |
+| PORT               | No       | 4000                  | Backend HTTP port                                                                       |
+| MONGO_URI          | Yes      | —                     | MongoDB connection string (atlas/local)                                                 |
+| CLIENT_ORIGIN      | No       | http://localhost:3000 | CORS origin; `credentials: true`                                                        |
+| JWT_ACCESS_SECRET  | Yes      | —                     | Signs the 15-minute access token                                                        |
+| JWT_REFRESH_SECRET | Yes      | —                     | Signs the 7-day refresh token                                                           |
+| ADDIS_API_KEY      | Yes      | —                     | Addis AI API key (starts with `sk_`)                                                    |
+| GEMINI_API_KEY     | Yes      | —                     | Google Gemini API key (backend only)                                                    |
+| NVIDIA_API_KEY     | Yes      | —                     | NVIDIA API key (backend only)                                                           |
+| NVIDIA_API_URL     | Yes      | —                     | NVIDIA NIM chat-completions base URL; official value per §16.4 (§16)                    |
+| AI_TIMEOUT_MS      | No       | 30000                 | AI provider request timeout in ms, env-overridable (§16)                                |
+| FFMPEG_PATH        | No       | ffmpeg                | The §33.3 conversion/split binary (env-overridable; the `.env` may pin a full path)     |
+| FFPROBE_PATH       | No       | ffprobe               | The §32.2/§33.3 duration-probe binary (env-overridable; the `.env` may pin a full path) |
 
 Variables marked Required with no default have no fallback values;
 after the §10.3 lookup chain (pre-defined `.env`, `backend/.env`, and
@@ -2028,12 +2028,12 @@ after the §10.3 lookup chain (pre-defined `.env`, `backend/.env`, and
 
 ### 10.5 Client environment variables
 
-| Variable          | Required | Default                        | Description              |
-| ----------------- | -------- | ------------------------------ | ------------------------ |
-| VITE_API_BASE_URL | Yes      | http://localhost:4000/api/v1   | Backend API base URL     |
-| VITE_APP_NAME     | Yes      | Report Builder                 | Application display name |
+| Variable          | Required | Default                      | Description              |
+| ----------------- | -------- | ---------------------------- | ------------------------ |
+| VITE_API_BASE_URL | Yes      | http://localhost:4000/api/v1 | Backend API base URL     |
+| VITE_APP_NAME     | Yes      | Report Builder               | Application display name |
 
-Client reads only VITE_ variables. No API keys are ever exposed there
+Client reads only VITE\_ variables. No API keys are ever exposed there
 (§10.2).
 
 ### 10.6 Verification usage
@@ -2065,7 +2065,7 @@ Client reads only VITE_ variables. No API keys are ever exposed there
 ### 11.2 Constraint rules
 
 - **Home boundary (S12/S1 derivation).** A value's home is decided
-  by *who can change it*: operator-tunable per deployment (keys,
+  by _who can change it_: operator-tunable per deployment (keys,
   URLs, timeouts) → §10 env, read only by `config/env.js`; frozen
   product truth (limits, counts, allowlists, registry members,
   TTLs) → §11 constants. One home per value — no aliases: an env
@@ -2094,93 +2094,93 @@ Client reads only VITE_ variables. No API keys are ever exposed there
 
 ### 11.3 Backend constants inventory
 
-| Constant                          | Value / members                              | Used by                     |
-| --------------------------------- | -------------------------------------------- | --------------------------- |
-| `AUDIO_MAX_DURATION_SEC`          | 900                                          | §32, §53                    |
-| `AUDIO_MAX_SIZE_BYTES`            | 52428800 (50 MB)                             | §32, §53                    |
-| `AUDIO_ALLOWED_MIME_TYPES`        | `[audio/mpeg, audio/wav, audio/mp4, audio/webm]` | §32, §53            |
-| `PAGINATION_DEFAULT_PAGE`         | 1                                            | §30                         |
-| `PAGINATION_DEFAULT_LIMIT`        | 10                                           | §30                         |
-| `PAGINATION_MAX_LIMIT`            | 100                                          | §30                         |
-| `ADDIS_AI_STT_MAX_DURATION_SEC`   | 60                                           | §16, §33                    |
-| `BCRYPT_SALT_ROUNDS`              | 12                                           | §28                         |
-| `AVATAR_MAX_SIZE_BYTES`           | 5242880 (5 MB)                               | §28, §29                    |
-| `AVATAR_ALLOWED_MIME_TYPES`       | `['image/jpeg', 'image/png', 'image/webp']`  | §28, §29                    |
-| `ACCESS_TOKEN_TTL_MIN`            | 15                                           | §28                         |
-| `REFRESH_TOKEN_TTL_DAYS`          | 7                                            | §28                         |
-| `AI_TEMPERATURE`                  | 0.2                                          | §34                         |
-| `AI_MAX_OUTPUT_TOKENS`            | 2048                                         | §34                         |
-| `AI_TOP_P`                        | 0.9                                          | §16 (gemini/nvidia only — the addisai SDK exposes no topP) |
-| `AI_TOP_K`                        | 40                                           | §16 (gemini/nvidia only — the addisai SDK exposes no topK) |
-| `AI_CORRECTION_MAX_OUTPUT_TOKENS` | 2048                                         | §35                         |
-| `AI_CORRECTION_TEMPERATURE`       | 0.15                                         | §35                         |
-| `AI_CONVERSATION_HISTORY_MAX_ENTRIES` | 20                                        | §34, §36                   |
-| `CHAT_MESSAGE_MAX_LENGTH`         | 4000                                         | §36                         |
-| `EXPORT_DOCS_ENABLED`             | `false`                                      | §37                         |
-| `AI_PROVIDER_RETRIES`             | 3                                            | §16 (the SDK `maxRetries` for addis; the axios retry count for gemini/nvidia) |
-| `AI_PROVIDER_BACKOFF_BASE_MS`     | 1000                                         | §16                         |
-| `MONGO_DUPLICATE_KEY_ERROR_CODE`  | 11000                                        | §27 (error envelope mapping; added 2026-08-19) |
-| `MONGO_CONNECT_TIMEOUT_MS`        | 10000                                        | §26 (boot fail-fast; added 2026-08-19) |
-| `DB_RETRY_INITIAL_MS`             | 1000                                         | §26 (boot retry backoff start, D53; added 2026-08-21) |
-| `DB_RETRY_MAX_MS`                 | 30000                                        | §26 (boot retry backoff ceiling, D53; added 2026-08-21) |
-| `DB_RETRY_MAX_ATTEMPTS`           | 10                                           | §26 (consecutive boot retries before fail-fast exit, D53; added 2026-08-21) |
-| `GEMINI_BASE_URL`                 | `https://generativelanguage.googleapis.com/v1beta` | §16                |
-| `RATE_LIMIT_GLOBAL_WINDOW_MIN`    | 15                                           | §27                         |
-| `RATE_LIMIT_GLOBAL_MAX`           | 100                                          | §27                         |
-| `RATE_LIMIT_AUTH_WINDOW_MIN`      | 15                                           | §27                         |
-| `RATE_LIMIT_AUTH_MAX`             | 20                                           | §27                         |
-| `RATE_LIMIT_AI_WINDOW_MIN`        | 1                                            | §27                         |
-| `RATE_LIMIT_AI_MAX`               | 10                                           | §27                         |
-| `ARCHIVED_TTL_SECONDS`            | 2592000 (30 days)                            | §31, §62                    |
-| `LOG_RETENTION_DAYS`              | 30                                           | §26 (logger)                |
-| `SWEEPER_INTERVAL_MS`             | 3600000 (1 hour, default)                    | §31, §62                    |
-| `OFFICIAL_TOKEN_PREFIX`           | `'±'`                                        | §35, §37, §53, §58, §64     |
+| Constant                              | Value / members                                    | Used by                                                                       |
+| ------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `AUDIO_MAX_DURATION_SEC`              | 900                                                | §32, §53                                                                      |
+| `AUDIO_MAX_SIZE_BYTES`                | 52428800 (50 MB)                                   | §32, §53                                                                      |
+| `AUDIO_ALLOWED_MIME_TYPES`            | `[audio/mpeg, audio/wav, audio/mp4, audio/webm]`   | §32, §53                                                                      |
+| `PAGINATION_DEFAULT_PAGE`             | 1                                                  | §30                                                                           |
+| `PAGINATION_DEFAULT_LIMIT`            | 10                                                 | §30                                                                           |
+| `PAGINATION_MAX_LIMIT`                | 100                                                | §30                                                                           |
+| `ADDIS_AI_STT_MAX_DURATION_SEC`       | 60                                                 | §16, §33                                                                      |
+| `BCRYPT_SALT_ROUNDS`                  | 12                                                 | §28                                                                           |
+| `AVATAR_MAX_SIZE_BYTES`               | 5242880 (5 MB)                                     | §28, §29                                                                      |
+| `AVATAR_ALLOWED_MIME_TYPES`           | `['image/jpeg', 'image/png', 'image/webp']`        | §28, §29                                                                      |
+| `ACCESS_TOKEN_TTL_MIN`                | 15                                                 | §28                                                                           |
+| `REFRESH_TOKEN_TTL_DAYS`              | 7                                                  | §28                                                                           |
+| `AI_TEMPERATURE`                      | 0.2                                                | §34                                                                           |
+| `AI_MAX_OUTPUT_TOKENS`                | 2048                                               | §34                                                                           |
+| `AI_TOP_P`                            | 0.9                                                | §16 (gemini/nvidia only — the addisai SDK exposes no topP)                    |
+| `AI_TOP_K`                            | 40                                                 | §16 (gemini/nvidia only — the addisai SDK exposes no topK)                    |
+| `AI_CORRECTION_MAX_OUTPUT_TOKENS`     | 2048                                               | §35                                                                           |
+| `AI_CORRECTION_TEMPERATURE`           | 0.15                                               | §35                                                                           |
+| `AI_CONVERSATION_HISTORY_MAX_ENTRIES` | 20                                                 | §34, §36                                                                      |
+| `CHAT_MESSAGE_MAX_LENGTH`             | 4000                                               | §36                                                                           |
+| `EXPORT_DOCS_ENABLED`                 | `false`                                            | §37                                                                           |
+| `AI_PROVIDER_RETRIES`                 | 3                                                  | §16 (the SDK `maxRetries` for addis; the axios retry count for gemini/nvidia) |
+| `AI_PROVIDER_BACKOFF_BASE_MS`         | 1000                                               | §16                                                                           |
+| `MONGO_DUPLICATE_KEY_ERROR_CODE`      | 11000                                              | §27 (error envelope mapping; added 2026-08-19)                                |
+| `MONGO_CONNECT_TIMEOUT_MS`            | 10000                                              | §26 (boot fail-fast; added 2026-08-19)                                        |
+| `DB_RETRY_INITIAL_MS`                 | 1000                                               | §26 (boot retry backoff start, D53; added 2026-08-21)                         |
+| `DB_RETRY_MAX_MS`                     | 30000                                              | §26 (boot retry backoff ceiling, D53; added 2026-08-21)                       |
+| `DB_RETRY_MAX_ATTEMPTS`               | 10                                                 | §26 (consecutive boot retries before fail-fast exit, D53; added 2026-08-21)   |
+| `GEMINI_BASE_URL`                     | `https://generativelanguage.googleapis.com/v1beta` | §16                                                                           |
+| `RATE_LIMIT_GLOBAL_WINDOW_MIN`        | 15                                                 | §27                                                                           |
+| `RATE_LIMIT_GLOBAL_MAX`               | 100                                                | §27                                                                           |
+| `RATE_LIMIT_AUTH_WINDOW_MIN`          | 15                                                 | §27                                                                           |
+| `RATE_LIMIT_AUTH_MAX`                 | 20                                                 | §27                                                                           |
+| `RATE_LIMIT_AI_WINDOW_MIN`            | 1                                                  | §27                                                                           |
+| `RATE_LIMIT_AI_MAX`                   | 10                                                 | §27                                                                           |
+| `ARCHIVED_TTL_SECONDS`                | 2592000 (30 days)                                  | §31, §62                                                                      |
+| `LOG_RETENTION_DAYS`                  | 30                                                 | §26 (logger)                                                                  |
+| `SWEEPER_INTERVAL_MS`                 | 3600000 (1 hour, default)                          | §31, §62                                                                      |
+| `OFFICIAL_TOKEN_PREFIX`               | `'±'`                                              | §35, §37, §53, §58, §64                                                       |
 
 ### 11.4 Domain constants
 
-| Constant          | Value                                                     | Used by |
-| ----------------- | --------------------------------------------------------- | ------- |
-| `REPORT_STATUSES` | `['draft', 'audio_attached', 'transcribed', 'generated']` | §5, §31, §51 |
-| `ITEM_TYPES` | `['activity', 'issue', 'comment']` | §24A, §34, §38 |
-| `ITEM_STATUSES` | `['reported', 'in_progress', 'completed']` | §24A, §54 |
-| `ITEM_STATUSES_BY_TYPE` | `{ activity: ['completed', 'in_progress'], issue: ['reported', 'in_progress', 'completed'], comment: [] }` | §24A, §54 |
-| `AI_PROVIDERS`    | `['addis', 'gemini', 'nvidia']`                           | §16, §34, §35, §36 |
-| `LANGUAGE_CODES`  | `{ am: 'am', en: 'en' }` with `om`/`ti` reserved, not activated | §7.7, §16, §33, §34 |
-| `AI_MODELS`       | per-provider model registry, see §16.2: every model entry carries an id, a `default` flag, and a `reasoning` capability flag. Initial registry: addis `[Addis-፩-አሌፍ]` (default, reasoning off); gemini `[gemini-3.1-flash-lite]` (default, reasoning on); nvidia `[deepseek flash 4]` (default, reasoning on) | §16, §34, §35, §36, §54 |
-| `AI_REASONING_EFFORTS` | `['off', 'low', 'medium', 'high']`   | §16, §34, §35, §36, §54 |
-| `AI_REASONING_DEFAULT` | `'off'` — the conversation-level standing reasoning effort applied to every TTT request (§16.2, §24.2) | §16, §24, §34, §35, §36 |
-| `MESSAGE_ROLES` | `['system', 'user', 'assistant']` | §24, §36 |
+| Constant                | Value                                                                                                                                                                                                                                                                                                         | Used by                 |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| `REPORT_STATUSES`       | `['draft', 'audio_attached', 'transcribed', 'generated']`                                                                                                                                                                                                                                                     | §5, §31, §51            |
+| `ITEM_TYPES`            | `['activity', 'issue', 'comment']`                                                                                                                                                                                                                                                                            | §24A, §34, §38          |
+| `ITEM_STATUSES`         | `['reported', 'in_progress', 'completed']`                                                                                                                                                                                                                                                                    | §24A, §54               |
+| `ITEM_STATUSES_BY_TYPE` | `{ activity: ['completed', 'in_progress'], issue: ['reported', 'in_progress', 'completed'], comment: [] }`                                                                                                                                                                                                    | §24A, §54               |
+| `AI_PROVIDERS`          | `['addis', 'gemini', 'nvidia']`                                                                                                                                                                                                                                                                               | §16, §34, §35, §36      |
+| `LANGUAGE_CODES`        | `{ am: 'am', en: 'en' }` with `om`/`ti` reserved, not activated                                                                                                                                                                                                                                               | §7.7, §16, §33, §34     |
+| `AI_MODELS`             | per-provider model registry, see §16.2: every model entry carries an id, a `default` flag, and a `reasoning` capability flag. Initial registry: addis `[Addis-፩-አሌፍ]` (default, reasoning off); gemini `[gemini-3.1-flash-lite]` (default, reasoning on); nvidia `[deepseek flash 4]` (default, reasoning on) | §16, §34, §35, §36, §54 |
+| `AI_REASONING_EFFORTS`  | `['off', 'low', 'medium', 'high']`                                                                                                                                                                                                                                                                            | §16, §34, §35, §36, §54 |
+| `AI_REASONING_DEFAULT`  | `'off'` — the conversation-level standing reasoning effort applied to every TTT request (§16.2, §24.2)                                                                                                                                                                                                        | §16, §24, §34, §35, §36 |
+| `MESSAGE_ROLES`         | `['system', 'user', 'assistant']`                                                                                                                                                                                                                                                                             | §24, §36                |
 
 ### 11.5 Client constants inventory
 
 The client constants file mirrors the shared business sets consumed
 by the UI:
 
-| Constant              | Value (mirror of)    | Used by |
-| --------------------- | -------------------- | ------- |
-| `REPORT_STATUSES`     | §11.4                | §51, §50 |
-| `REPORT_STATUS_LABELS`| §11.4 (English chrome, §7.6) | §49, §46.13 |
-| `ITEM_TYPES`          | §11.4                | §54, §50 |
-| `ITEM_STATUSES`       | §11.4                | §54     |
-| `ITEM_STATUSES_BY_TYPE` | §11.4              | §54     |
-| `AI_PROVIDERS`        | §11.4                | §54     |
-| `AI_MODELS`           | §11.4                | §54     |
-| `AI_REASONING_EFFORTS`| §11.4                | §54     |
-| `AI_REASONING_LABELS` | §11.4 (display names, English chrome §7.6: `off: 'Off'`, `low: 'Low'`, `medium: 'Medium'`, `high: 'High'`) | §54, §46.17 |
-| `AI_PROVIDER_LABELS`  | §11.4 (display names, English chrome §7.6; round-7: the `nvidia` row displays "Deepseek" — the wire id stays `nvidia`) | §54 |
-| `WIZARD.modes.*` correction chrome (`revision`, `instructionPlaceholder`, `recordInstruction`, `transcribingInstruction`, `save`, `revertToOriginal`, `apply`, `cancel`, `aiProvider`, `savedAt`, `unsaved`, `saving`, `savedJustNow`, `noChanges`) | §11.4 (English chrome §7.6) | §53.5, §54 |
-| `WIZARD.transcription.*` step chrome (`ledgerTitle`, `ledgerSubtitle`, `transcribe`, `transcribing`, `storyDivider`, `storySubtitle`, `addCorrection`, `failedLine`, `retry`, `reTranscribe`, `storyChangeNotice`, `emptyTitle`, `emptyDescription`) | §11.4 (English chrome §7.6) | §52.7 |
-| `WIZARD.toolbar.*` editor toolbar labels (`bold`, `italic`, `underline`, `paragraph`, `heading1`–`heading3`, `bulletList`, `orderedList`, `alignLeft`–`alignJustify`, `undo`, `redo`, `fontSize`) | §11.4 (English chrome §7.6) | §46.16 |
-| `FONT_SIZES`           | `[Default(0), 10, 11, 12, 14, 16]` — the round-8 toolbar font-size ladder (a 0 sentinel = the editor's default size; selection-level via the TextStyle extension, §46.16; values apply with a `px` suffix because the extension's `renderHTML` emits the inline style bare) | §46.16 |
-| `PAGINATION_*`        | §11.3                | §50     |
-| `PICKER_DATE_FORMAT`  | §46.6 (`DD-MM-YY`)   | §46.6   |
-| `PICKER_TIME_FORMAT`  | §46.6 (`HH:mm`)      | §46.6   |
-| `ETHIOPIAN_MONTH_LABELS` | §43.6 (English chrome) | §46.6 |
-| `AUDIO_*`             | §11.3 (MIME list)    | §53     |
-| `AVATAR_*`            | §11.3 (max size, MIME list) | §57 |
-| `OFFICIAL_TOKEN_PREFIX` | §11.3              | §51, §53, §58 |
-| `TOAST_AUTO_DISMISS_MS` | §60.5 cadence (success/info 5000, error/warning 8000; loading never auto-dismisses) | §60, §48 |
-| `TOAST_CATALOGUE`     | §60.6 catalogue — single-sourced strings (one occurrence per string, §48.6) | §27, §48, §60 |
+| Constant                                                                                                                                                                                                                                             | Value (mirror of)                                                                                                                                                                                                                                                           | Used by       |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| `REPORT_STATUSES`                                                                                                                                                                                                                                    | §11.4                                                                                                                                                                                                                                                                       | §51, §50      |
+| `REPORT_STATUS_LABELS`                                                                                                                                                                                                                               | §11.4 (English chrome, §7.6)                                                                                                                                                                                                                                                | §49, §46.13   |
+| `ITEM_TYPES`                                                                                                                                                                                                                                         | §11.4                                                                                                                                                                                                                                                                       | §54, §50      |
+| `ITEM_STATUSES`                                                                                                                                                                                                                                      | §11.4                                                                                                                                                                                                                                                                       | §54           |
+| `ITEM_STATUSES_BY_TYPE`                                                                                                                                                                                                                              | §11.4                                                                                                                                                                                                                                                                       | §54           |
+| `AI_PROVIDERS`                                                                                                                                                                                                                                       | §11.4                                                                                                                                                                                                                                                                       | §54           |
+| `AI_MODELS`                                                                                                                                                                                                                                          | §11.4                                                                                                                                                                                                                                                                       | §54           |
+| `AI_REASONING_EFFORTS`                                                                                                                                                                                                                               | §11.4                                                                                                                                                                                                                                                                       | §54           |
+| `AI_REASONING_LABELS`                                                                                                                                                                                                                                | §11.4 (display names, English chrome §7.6: `off: 'Off'`, `low: 'Low'`, `medium: 'Medium'`, `high: 'High'`)                                                                                                                                                                  | §54, §46.17   |
+| `AI_PROVIDER_LABELS`                                                                                                                                                                                                                                 | §11.4 (display names, English chrome §7.6; round-7: the `nvidia` row displays "Deepseek" — the wire id stays `nvidia`)                                                                                                                                                      | §54           |
+| `WIZARD.modes.*` correction chrome (`revision`, `instructionPlaceholder`, `recordInstruction`, `transcribingInstruction`, `save`, `revertToOriginal`, `apply`, `cancel`, `aiProvider`, `savedAt`, `unsaved`, `saving`, `savedJustNow`, `noChanges`)  | §11.4 (English chrome §7.6)                                                                                                                                                                                                                                                 | §53.5, §54    |
+| `WIZARD.transcription.*` step chrome (`ledgerTitle`, `ledgerSubtitle`, `transcribe`, `transcribing`, `storyDivider`, `storySubtitle`, `addCorrection`, `failedLine`, `retry`, `reTranscribe`, `storyChangeNotice`, `emptyTitle`, `emptyDescription`) | §11.4 (English chrome §7.6)                                                                                                                                                                                                                                                 | §52.7         |
+| `WIZARD.toolbar.*` editor toolbar labels (`bold`, `italic`, `underline`, `paragraph`, `heading1`–`heading3`, `bulletList`, `orderedList`, `alignLeft`–`alignJustify`, `undo`, `redo`, `fontSize`)                                                    | §11.4 (English chrome §7.6)                                                                                                                                                                                                                                                 | §46.16        |
+| `FONT_SIZES`                                                                                                                                                                                                                                         | `[Default(0), 10, 11, 12, 14, 16]` — the round-8 toolbar font-size ladder (a 0 sentinel = the editor's default size; selection-level via the TextStyle extension, §46.16; values apply with a `px` suffix because the extension's `renderHTML` emits the inline style bare) | §46.16        |
+| `PAGINATION_*`                                                                                                                                                                                                                                       | §11.3                                                                                                                                                                                                                                                                       | §50           |
+| `PICKER_DATE_FORMAT`                                                                                                                                                                                                                                 | §46.6 (`DD-MM-YY`)                                                                                                                                                                                                                                                          | §46.6         |
+| `PICKER_TIME_FORMAT`                                                                                                                                                                                                                                 | §46.6 (`HH:mm`)                                                                                                                                                                                                                                                             | §46.6         |
+| `ETHIOPIAN_MONTH_LABELS`                                                                                                                                                                                                                             | §43.6 (English chrome)                                                                                                                                                                                                                                                      | §46.6         |
+| `AUDIO_*`                                                                                                                                                                                                                                            | §11.3 (MIME list)                                                                                                                                                                                                                                                           | §53           |
+| `AVATAR_*`                                                                                                                                                                                                                                           | §11.3 (max size, MIME list)                                                                                                                                                                                                                                                 | §57           |
+| `OFFICIAL_TOKEN_PREFIX`                                                                                                                                                                                                                              | §11.3                                                                                                                                                                                                                                                                       | §51, §53, §58 |
+| `TOAST_AUTO_DISMISS_MS`                                                                                                                                                                                                                              | §60.5 cadence (success/info 5000, error/warning 8000; loading never auto-dismisses)                                                                                                                                                                                         | §60, §48      |
+| `TOAST_CATALOGUE`                                                                                                                                                                                                                                    | §60.6 catalogue — single-sourced strings (one occurrence per string, §48.6)                                                                                                                                                                                                 | §27, §48, §60 |
 
 Client-side magic-value ban and freeze rules are identical to the
 backend (§11.2).
@@ -2190,22 +2190,22 @@ backend (§11.2).
 Status codes are consumed by semantic name only — numeric literals
 are banned on both sides. Requirement-established codes:
 
-| Name                     | Code | Use case                                     |
-| ------------------------ | ---- | -------------------------------------------- |
-| `OK`                     | 200  | Successful reads and updates                     |
-| `CREATED`                | 201  | Resource creation                            |
-| `NO_CONTENT`             | 204  | Successful deletion                          |
-| `PARTIAL_CONTENT`        | 206  | HTTP range streaming responses (§32.3 audio playback) |
-| `BAD_REQUEST`            | 400  | Malformed requests                           |
-| `UNAUTHORIZED`           | 401  | Missing/invalid credentials                 |
-| `FORBIDDEN`              | 403  | State/lifecycle blockers (e.g. generate on archived) |
-| `NOT_FOUND`              | 404  | Missing resource (report/branch "not found") |
-| `CONFLICT`               | 409  | Duplicate key (11000), duplicate email, archive/restore lifecycle violations |
-| `REQUESTED_RANGE_NOT_SATISFIABLE` | 416 | HTTP range request outside the resource (§32.3 audio playback) |
-| `UNPROCESSABLE_ENTITY`   | 422  | Validation failures                          |
-| `TOO_MANY_REQUESTS`      | 429  | Rate-limit tiers (§11.3)                     |
-| `INTERNAL_SERVER_ERROR`  | 500  | Unexpected errors                            |
-| `BAD_GATEWAY`            | 502  | AI provider errors (any provider)            |
+| Name                              | Code | Use case                                                                     |
+| --------------------------------- | ---- | ---------------------------------------------------------------------------- |
+| `OK`                              | 200  | Successful reads and updates                                                 |
+| `CREATED`                         | 201  | Resource creation                                                            |
+| `NO_CONTENT`                      | 204  | Successful deletion                                                          |
+| `PARTIAL_CONTENT`                 | 206  | HTTP range streaming responses (§32.3 audio playback)                        |
+| `BAD_REQUEST`                     | 400  | Malformed requests                                                           |
+| `UNAUTHORIZED`                    | 401  | Missing/invalid credentials                                                  |
+| `FORBIDDEN`                       | 403  | State/lifecycle blockers (e.g. generate on archived)                         |
+| `NOT_FOUND`                       | 404  | Missing resource (report/branch "not found")                                 |
+| `CONFLICT`                        | 409  | Duplicate key (11000), duplicate email, archive/restore lifecycle violations |
+| `REQUESTED_RANGE_NOT_SATISFIABLE` | 416  | HTTP range request outside the resource (§32.3 audio playback)               |
+| `UNPROCESSABLE_ENTITY`            | 422  | Validation failures                                                          |
+| `TOO_MANY_REQUESTS`               | 429  | Rate-limit tiers (§11.3)                                                     |
+| `INTERNAL_SERVER_ERROR`           | 500  | Unexpected errors                                                            |
+| `BAD_GATEWAY`                     | 502  | AI provider errors (any provider)                                            |
 
 Any additional code used later must be added to `httpStatus.js` with
 a named key before it is referenced (e.g. `NOT_EXTENDED` if not
@@ -2307,10 +2307,10 @@ goals in §2, and the deferral decisions in §4:
    app, no PWA packaging in scope (§4).
 3. **Asynchronous, non-realtime pipeline.** The core loop is
    request/response: clip capture → upload → server-side processing.
-There is no streaming transcription, no server-pushed state, and
-    no browser WebSocket today (D2, §4). All pipeline sections (§33,
-    §53) and §64 assume this; realtime is deferred to §66 and would
-    require a realtime component yet to be defined (owners §33, §66).
+   There is no streaming transcription, no server-pushed state, and
+   no browser WebSocket today (D2, §4). All pipeline sections (§33,
+   §53) and §64 assume this; realtime is deferred to §66 and would
+   require a realtime component yet to be defined (owners §33, §66).
 4. **AI is backend-orchestrated.** Every AI call (speech-to-text and
    text generation) originates on the backend; provider keys live
    only in `backend/.env` (§10.2, SC-7) and never reach the browser.
@@ -2321,7 +2321,7 @@ There is no streaming transcription, no server-pushed state, and
    the version source of truth.
 6. **Fixed request pipeline.** The security middleware chain
    (`helmet -> cors -> compression -> cookie-parser -> express-mongo-sanitize
-   -> rate-limit`) is never reordered and never loses a link (§2.4,
+-> rate-limit`) is never reordered and never loses a link (§2.4,
    enforced in §27).
 7. **Single route registry.** All routes mount under `/api/v1` and
    every route module is registered in `routes/index.js`; `app.js`
@@ -2394,15 +2394,15 @@ The canonical loop matches §1.5 exactly:
 
 **record → upload → STT → review → generate → correct → export**
 
-| # | Stage     | What happens here (from §1.5)                                   | Principal section(s) |
-| - | --------- | --------------------------------------------------------------- | -------------------- |
-| 1 | Record    | The supervisor records one or more Amharic audio clips per report (report-level binding, §22); clip limits (duration 900 s, 50 MB, MIME allowlist) from §11 | §53, §32, §11 |
-| 2 | Upload    | Clips are uploaded as multipart form uploads through multer; files land in `backend/uploads/audio/` (gitignored); validation and temp-cleanup rules of §32 | §32 |
-| 3 | STT       | The backend prepares the audio (chunking per the 60 s threshold, `ADDIS_AI_STT_MAX_DURATION_SEC`), calls Addis AI with retries, and persists the report's 1:1 merged transcription (`raw` set from the merged STT result, `latest` initialized to it); status → `transcribed` | §33, §11 |
-| 4 | Review    | Transcription review supports the four paths of §1.4: direct edit (Mode 1 type=direct), typed instruction (Mode 2), voice instruction (Mode 3), or re-transcription; all persist through the same pipeline | §31, §54, §35 |
-| 5 | Generate  | A provider (addis, gemini, or nvidia) generates the report in the required Amharic structure from the reviewed transcription, under §8 rules; writes the content + Item rows and moves the report to `generated` (terminal, BR-06) | §34, §16 |
-| 6 | Correct   | The supervisor reviews the generated report; changes are surgical (only relevant parts) and never rewrite correct unrelated sections; correction modes: direct edit, typed instruction, or voice instruction (§1.4) | §34, §35 |
-| 7 | Export    | Export happens in the chosen format: PDF, TXT, CSV, XLSX from the client or Google Docs from the backend (§37, §58) | §37, §58 |
+| #   | Stage    | What happens here (from §1.5)                                                                                                                                                                                                                                                 | Principal section(s) |
+| --- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| 1   | Record   | The supervisor records one or more Amharic audio clips per report (report-level binding, §22); clip limits (duration 900 s, 50 MB, MIME allowlist) from §11                                                                                                                   | §53, §32, §11        |
+| 2   | Upload   | Clips are uploaded as multipart form uploads through multer; files land in `backend/uploads/audio/` (gitignored); validation and temp-cleanup rules of §32                                                                                                                    | §32                  |
+| 3   | STT      | The backend prepares the audio (chunking per the 60 s threshold, `ADDIS_AI_STT_MAX_DURATION_SEC`), calls Addis AI with retries, and persists the report's 1:1 merged transcription (`raw` set from the merged STT result, `latest` initialized to it); status → `transcribed` | §33, §11             |
+| 4   | Review   | Transcription review supports the four paths of §1.4: direct edit (Mode 1 type=direct), typed instruction (Mode 2), voice instruction (Mode 3), or re-transcription; all persist through the same pipeline                                                                    | §31, §54, §35        |
+| 5   | Generate | A provider (addis, gemini, or nvidia) generates the report in the required Amharic structure from the reviewed transcription, under §8 rules; writes the content + Item rows and moves the report to `generated` (terminal, BR-06)                                            | §34, §16             |
+| 6   | Correct  | The supervisor reviews the generated report; changes are surgical (only relevant parts) and never rewrite correct unrelated sections; correction modes: direct edit, typed instruction, or voice instruction (§1.4)                                                           | §34, §35             |
+| 7   | Export   | Export happens in the chosen format: PDF, TXT, CSV, XLSX from the client or Google Docs from the backend (§37, §58)                                                                                                                                                           | §37, §58             |
 
 The report's clips merge into one transcription and itemize into the
 report's Item rows (§24A) before and at generation (§6.4).
@@ -2432,8 +2432,8 @@ backend service call. Page content lives in Part D.
      `validationResult(req)` — on failure it responds 422 with the §27
      validation-error shape; on success it attaches
      `req.validated = { body: matchedData(req, { locations: ['body'] }),
-     params: matchedData(req, { locations: ['params'] }),
-     query: matchedData(req, { locations: ['query'] }) }` and calls
+params: matchedData(req, { locations: ['params'] }),
+query: matchedData(req, { locations: ['query'] }) }` and calls
      `next()` (§26, §29);
   4. **Controller layer** — one controller file per domain; handlers
      are wrapped with `express-async-handler`; controllers hold no
@@ -2444,8 +2444,8 @@ backend service call. Page content lives in Part D.
      forwarded via `next(error)` — no catch block responds directly
      or swallows an error (§27);
   5. **Data layer** — Mongoose models (session-aware hooks and
-methods), `mongoose-paginate-v2` on list endpoints (page 1, limit
-      10, max 100), TTL indexes where declared (§18–§24).
+     methods), `mongoose-paginate-v2` on list endpoints (page 1, limit
+     10, max 100), TTL indexes where declared (§18–§24).
 - **Response contract:** every HTTP response is the envelope
   `{ success, message, data }` (paginated lists add
   `{ docs, page, limit, totalDocs, totalPages }`); error responses
@@ -2584,15 +2584,15 @@ This specification is the single source of truth. The decisions below
 are normative: they are stated once here and applied wherever they are
 referenced.
 
-| # | Decision                                                                                           | Applied in                                             |
-| - | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| 1 | Route parameters use the `<resource>Id` form (`:reportId`, `:branchId`, `:transcriptionId`, `:itemId` — and `:visitIndex` for a report's embedded visit rows, positionally addressed, §21.2); a bare `:id` is never used; there is no conversation-by-id route (`:conversationId` never appears — chat is nested per report) | §9.3; route definitions (§30–§39, §49–§54) |
-| 2 | Backend errors (including 422) are surfaced through **toasts**; `setError` is never used for server errors | §9.6, §12.4, §12.6, §42, §60 |
-| 3 | Every document's primary key is **`_id`**; code never uses `id` (`report._id`, never `report.id`) | §9.3, §12.6, §41–§42 |
-| 4 | Environment lookup chain: live process environment → pre-defined `.env` → `backend/.env` and `client/.env` → default → fail-fast (required) | §10.2–§10.4, §12.10 |
-| 5 | Amharic STT is provided by Addis AI **exclusively**; Gemini and NVIDIA are text-generation providers only | §12.8, §16, §33 (ADR-001; index §14) |
-| 6 | Every backend error path — 422 validation failures, controller and service throws, provider failures, unmatched 404s — converges on the single global error handler via `next(error)`; no layer responds directly or swallows errors; the sweeper remains logging-only | §12.5, §27, §62 |
-| 7 | Every user-facing error `message` is plain end-user language ("Please login again"); technical terms never reach the client — internals stay in logs; the stack trace is development-only | §12.5, §27 |
+| #   | Decision                                                                                                                                                                                                                                                                                                                     | Applied in                                 |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| 1   | Route parameters use the `<resource>Id` form (`:reportId`, `:branchId`, `:transcriptionId`, `:itemId` — and `:visitIndex` for a report's embedded visit rows, positionally addressed, §21.2); a bare `:id` is never used; there is no conversation-by-id route (`:conversationId` never appears — chat is nested per report) | §9.3; route definitions (§30–§39, §49–§54) |
+| 2   | Backend errors (including 422) are surfaced through **toasts**; `setError` is never used for server errors                                                                                                                                                                                                                   | §9.6, §12.4, §12.6, §42, §60               |
+| 3   | Every document's primary key is **`_id`**; code never uses `id` (`report._id`, never `report.id`)                                                                                                                                                                                                                            | §9.3, §12.6, §41–§42                       |
+| 4   | Environment lookup chain: live process environment → pre-defined `.env` → `backend/.env` and `client/.env` → default → fail-fast (required)                                                                                                                                                                                  | §10.2–§10.4, §12.10                        |
+| 5   | Amharic STT is provided by Addis AI **exclusively**; Gemini and NVIDIA are text-generation providers only                                                                                                                                                                                                                    | §12.8, §16, §33 (ADR-001; index §14)       |
+| 6   | Every backend error path — 422 validation failures, controller and service throws, provider failures, unmatched 404s — converges on the single global error handler via `next(error)`; no layer responds directly or swallows errors; the sweeper remains logging-only                                                       | §12.5, §27, §62                            |
+| 7   | Every user-facing error `message` is plain end-user language ("Please login again"); technical terms never reach the client — internals stay in logs; the stack trace is development-only                                                                                                                                    | §12.5, §27                                 |
 
 (An ADR index lives in §14; ADR-001 is listed there.)
 
@@ -2656,29 +2656,29 @@ are manifest data, so they appear only in the tables of this section.
 Transcript of `backend/package.json` (dependencies and
 devDependencies, caret ranges preserved verbatim):
 
-| Package                     | Range        | Role                                  | Anchor     |
-| --------------------------- | ------------ | ------------------------------------- | ---------- |
-| express                     | ^5.2.1       | Web framework (Express 5)             | §26, §27   |
-| mongoose                    | ^9.7.4       | ODM / data layer                      | §18–§24    |
-| express-async-handler       | ^1.2.0       | Controller wrapper                    | §26, §27   |
-| helmet                      | ^8.3.0       | Security headers (chain, first)       | §27        |
-| cors                        | ^2.8.6       | CORS with credentials                 | §27, §10.4 |
-| compression                 | ^1.8.1       | Response compression (chain)          | §27        |
-| cookie-parser               | ^1.4.7       | Cookie parsing                        | §27, §28   |
-| express-mongo-sanitize      | ^2.2.0       | Strips `$` and `.` from input (fixed chain, step 5) | §27 |
-| express-rate-limit          | ^8.5.2       | Rate-limit tiers                      | §27        |
-| express-validator           | ^7.3.2       | Request validation middleware         | §29        |
-| mongoose-paginate-v2        | ^1.9.5       | List pagination (1/10/100)            | §27        |
-| jsonwebtoken                | ^9.0.3       | JWT access + refresh tokens           | §28        |
-| bcryptjs                    | ^3.0.3       | Password hashing (12 rounds)          | §28        |
-| multer                      | ^2.2.0       | Audio upload handling (clips)         | §32        |
-| axios                       | ^1.10.0      | Provider HTTP (Gemini, Nvidia)        | §16        |
-| winston                     | ^3.17.0      | Logging (no console.log)              | §9.5       |
-| winston-daily-rotate-file   | ^5.0.0       | Daily log rotation / retention        | §9.5       |
-| dotenv                      | ^17.4.2      | `.env` loading                        | §10.2      |
-| dayjs                       | ^1.11.21     | Date/time utilities                   | §6.6       |
-| morgan (dev)                | ^1.11.0      | HTTP request logging (development)    | §9.7       |
-| nodemon (dev)               | ^3.1.14      | Development auto-restart              | §9.7       |
+| Package                   | Range    | Role                                                | Anchor     |
+| ------------------------- | -------- | --------------------------------------------------- | ---------- |
+| express                   | ^5.2.1   | Web framework (Express 5)                           | §26, §27   |
+| mongoose                  | ^9.7.4   | ODM / data layer                                    | §18–§24    |
+| express-async-handler     | ^1.2.0   | Controller wrapper                                  | §26, §27   |
+| helmet                    | ^8.3.0   | Security headers (chain, first)                     | §27        |
+| cors                      | ^2.8.6   | CORS with credentials                               | §27, §10.4 |
+| compression               | ^1.8.1   | Response compression (chain)                        | §27        |
+| cookie-parser             | ^1.4.7   | Cookie parsing                                      | §27, §28   |
+| express-mongo-sanitize    | ^2.2.0   | Strips `$` and `.` from input (fixed chain, step 5) | §27        |
+| express-rate-limit        | ^8.5.2   | Rate-limit tiers                                    | §27        |
+| express-validator         | ^7.3.2   | Request validation middleware                       | §29        |
+| mongoose-paginate-v2      | ^1.9.5   | List pagination (1/10/100)                          | §27        |
+| jsonwebtoken              | ^9.0.3   | JWT access + refresh tokens                         | §28        |
+| bcryptjs                  | ^3.0.3   | Password hashing (12 rounds)                        | §28        |
+| multer                    | ^2.2.0   | Audio upload handling (clips)                       | §32        |
+| axios                     | ^1.10.0  | Provider HTTP (Gemini, Nvidia)                      | §16        |
+| winston                   | ^3.17.0  | Logging (no console.log)                            | §9.5       |
+| winston-daily-rotate-file | ^5.0.0   | Daily log rotation / retention                      | §9.5       |
+| dotenv                    | ^17.4.2  | `.env` loading                                      | §10.2      |
+| dayjs                     | ^1.11.21 | Date/time utilities                                 | §6.6       |
+| morgan (dev)              | ^1.11.0  | HTTP request logging (development)                  | §9.7       |
+| nodemon (dev)             | ^3.1.14  | Development auto-restart                            | §9.7       |
 
 Notes:
 
@@ -2695,45 +2695,45 @@ Notes:
 Transcript of `client/package.json` (dependencies and devDependencies,
 caret ranges preserved verbatim):
 
-| Package                     | Range             | Role                                            | Anchor     |
-| --------------------------- | ----------------- | ----------------------------------------------- | ---------- |
-| react                       | ^19.2.8           | UI runtime (React 19)                          | §41, §44   |
-| react-dom                   | ^19.2.8           | DOM renderer                                   | §41        |
-| react-router                | ^8.3.0            | Routing (single package)                      | §41, §47   |
-| @reduxjs/toolkit            | ^2.12.0           | Store + RTK Query (createApi)                 | §41, §42   |
-| react-redux                 | ^9.3.0            | React bindings                                 | §41        |
-| react-hook-form             | ^7.84.0           | Forms (register; no debounce)                 | §9.6       |
-| react-toastify              | ^11.1.0           | Toast surfaces (§60 consumer)                  | §60        |
-| react-error-boundary        | ^6.1.2            | Error boundary                                 | §60        |
-| @mui/material               | ^9.3.1            | Component library (community)                 | §43–§46    |
-| @mui/icons-material         | ^9.3.1            | Icons                                          | §46        |
-| @emotion/react              | ^11.14.0          | CSS-in-JS engine (sx/styled)                  | §9.6, §44  |
-| @emotion/styled             | ^11.14.1          | styled() helper                                | §9.6, §44  |
-| @mui/x-data-grid            | ^9.11.0           | Data tables (lists)                            | §50, §56   |
-| @mui/x-date-pickers         | ^9.11.0           | Date & time pickers (with ethiopianDate)     | §52        |
-| @mui/x-charts               | ^9.11.1           | Analytics charts                               | §49        |
-| @mui/x-chat                 | ^9.0.0-alpha.16   | AI chat panel (alpha; §55 usage)              | §55        |
-| @tiptap/react               | ^3.30.1           | Rich-text editor core (ADR-038)              | §46.16, §53 |
-| @tiptap/starter-kit         | ^3.30.1           | Editor bundle (ADR-038)                      | §46.16     |
-| @tiptap/extension-text-style | ^3.30.1          | Font-size bucket select (round-7, §46.16)     | §46.16     |
-| @tiptap/extension-underline | ^3.30.1           | Underline action (round-6, §46.16)           | §46.16     |
-| @tiptap/extension-text-align | ^3.30.1          | Alignment actions (round-6, §46.16)          | §46.16     |
-| @tiptap/extension-placeholder | ^3.30.1         | Editor placeholder                           | §53        |
-| dompurify                   | ^3.4.13           | Sanitizes rich-text HTML on save and on render | §61      |
-| @fontsource/inter           | ^5.3.0            | Inter font (typography)                       | §43        |
-| @fontsource/noto-serif-ethiopic | ^5.3.0        | Ethiopic content face (Amharic body, §43.5)    | §43        |
-| prop-types                  | ^15.8.1           | Runtime prop validation (direct dep of the §46 belt) | §46  |
-| dayjs                       | ^1.11.21          | Date/time (DD-MM-YY display)                 | §6.3, §52  |
-| redux-persist               | ^6.0.0            | Session hydration (auth slice; §28.3/§42.3 — installed Stage 5 Phase B, §69.3.4) | §41, §42 |
-| vite                        | ^8.2.0            | Build tool                                    | §9.7       |
-| @vitejs/plugin-react        | ^6.0.4            | Vite React transform                            | §9.7       |
-| eslint                      | ^10.8.0           | Linting (devDependency)                       | §9.7       |
-| @eslint/js                  | ^10.0.1           | ESLint core config                              | §9.7       |
-| eslint-plugin-react-hooks   | ^7.1.1            | React hooks linting                             | §9.7       |
-| eslint-plugin-react-refresh | ^0.5.3            | Fast-refresh lint                               | §9.7       |
-| globals                     | ^17.7.0           | ESLint globals                                  | §9.7       |
-| @types/react               | ^19.2.17          | Editor/lint typing (dev only)                  | §9.7       |
-| @types/react-dom            | ^19.2.3           | Same (dev only)                                | §9.7       |
+| Package                         | Range           | Role                                                                             | Anchor      |
+| ------------------------------- | --------------- | -------------------------------------------------------------------------------- | ----------- |
+| react                           | ^19.2.8         | UI runtime (React 19)                                                            | §41, §44    |
+| react-dom                       | ^19.2.8         | DOM renderer                                                                     | §41         |
+| react-router                    | ^8.3.0          | Routing (single package)                                                         | §41, §47    |
+| @reduxjs/toolkit                | ^2.12.0         | Store + RTK Query (createApi)                                                    | §41, §42    |
+| react-redux                     | ^9.3.0          | React bindings                                                                   | §41         |
+| react-hook-form                 | ^7.84.0         | Forms (register; no debounce)                                                    | §9.6        |
+| react-toastify                  | ^11.1.0         | Toast surfaces (§60 consumer)                                                    | §60         |
+| react-error-boundary            | ^6.1.2          | Error boundary                                                                   | §60         |
+| @mui/material                   | ^9.3.1          | Component library (community)                                                    | §43–§46     |
+| @mui/icons-material             | ^9.3.1          | Icons                                                                            | §46         |
+| @emotion/react                  | ^11.14.0        | CSS-in-JS engine (sx/styled)                                                     | §9.6, §44   |
+| @emotion/styled                 | ^11.14.1        | styled() helper                                                                  | §9.6, §44   |
+| @mui/x-data-grid                | ^9.11.0         | Data tables (lists)                                                              | §50, §56    |
+| @mui/x-date-pickers             | ^9.11.0         | Date & time pickers (with ethiopianDate)                                         | §52         |
+| @mui/x-charts                   | ^9.11.1         | Analytics charts                                                                 | §49         |
+| @mui/x-chat                     | ^9.0.0-alpha.16 | AI chat panel (alpha; §55 usage)                                                 | §55         |
+| @tiptap/react                   | ^3.30.1         | Rich-text editor core (ADR-038)                                                  | §46.16, §53 |
+| @tiptap/starter-kit             | ^3.30.1         | Editor bundle (ADR-038)                                                          | §46.16      |
+| @tiptap/extension-text-style    | ^3.30.1         | Font-size bucket select (round-7, §46.16)                                        | §46.16      |
+| @tiptap/extension-underline     | ^3.30.1         | Underline action (round-6, §46.16)                                               | §46.16      |
+| @tiptap/extension-text-align    | ^3.30.1         | Alignment actions (round-6, §46.16)                                              | §46.16      |
+| @tiptap/extension-placeholder   | ^3.30.1         | Editor placeholder                                                               | §53         |
+| dompurify                       | ^3.4.13         | Sanitizes rich-text HTML on save and on render                                   | §61         |
+| @fontsource/inter               | ^5.3.0          | Inter font (typography)                                                          | §43         |
+| @fontsource/noto-serif-ethiopic | ^5.3.0          | Ethiopic content face (Amharic body, §43.5)                                      | §43         |
+| prop-types                      | ^15.8.1         | Runtime prop validation (direct dep of the §46 belt)                             | §46         |
+| dayjs                           | ^1.11.21        | Date/time (DD-MM-YY display)                                                     | §6.3, §52   |
+| redux-persist                   | ^6.0.0          | Session hydration (auth slice; §28.3/§42.3 — installed Stage 5 Phase B, §69.3.4) | §41, §42    |
+| vite                            | ^8.2.0          | Build tool                                                                       | §9.7        |
+| @vitejs/plugin-react            | ^6.0.4          | Vite React transform                                                             | §9.7        |
+| eslint                          | ^10.8.0         | Linting (devDependency)                                                          | §9.7        |
+| @eslint/js                      | ^10.0.1         | ESLint core config                                                               | §9.7        |
+| eslint-plugin-react-hooks       | ^7.1.1          | React hooks linting                                                              | §9.7        |
+| eslint-plugin-react-refresh     | ^0.5.3          | Fast-refresh lint                                                                | §9.7        |
+| globals                         | ^17.7.0         | ESLint globals                                                                   | §9.7        |
+| @types/react                    | ^19.2.17        | Editor/lint typing (dev only)                                                    | §9.7        |
+| @types/react-dom                | ^19.2.3         | Same (dev only)                                                                  | §9.7        |
 
 Notes:
 
@@ -2757,10 +2757,10 @@ The following are approved additions that are not yet in the
 manifests; they are installed with their owning phase (§66) and then
 become manifest truth:
 
-| Package       | Purpose                                          | Manifest target | Entrance gate              |
-| ------------- | ------------------------------------------------ | --------------- | -------------------------- |
-| ~~addisai~~ (INSTALLED) | ~~The official Addis AI JS SDK (^0.2.0, MIT, zero runtime deps) — STT (`addis.speech.transcribe`) and text generation (`addis.chat.completions.create`) for provider `addis`; the SDK replaces any raw HTTP to Addis (ADR-008); the instance is built once in `config/env.js` (§16.7)~~ | backend dependencies | P6 transport phase in §66; the §16.4 contracts stay in force |
-| NVIDIA multipart transport helper (named at install) | Conditional (§16.4): only if the installed runtime lacks reliable multipart forwarding to NVIDIA | backend dependencies | transport phase in §66; §16.4 rules stay in force |
+| Package                                              | Purpose                                                                                                                                                                                                                                                                                 | Manifest target      | Entrance gate                                                |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- | ------------------------------------------------------------ |
+| ~~addisai~~ (INSTALLED)                              | ~~The official Addis AI JS SDK (^0.2.0, MIT, zero runtime deps) — STT (`addis.speech.transcribe`) and text generation (`addis.chat.completions.create`) for provider `addis`; the SDK replaces any raw HTTP to Addis (ADR-008); the instance is built once in `config/env.js` (§16.7)~~ | backend dependencies | P6 transport phase in §66; the §16.4 contracts stay in force |
+| NVIDIA multipart transport helper (named at install) | Conditional (§16.4): only if the installed runtime lacks reliable multipart forwarding to NVIDIA                                                                                                                                                                                        | backend dependencies | transport phase in §66; §16.4 rules stay in force            |
 
 **Installed at the §66 P4 backend domain-APIs phase (2026-08-20):
 `addisai@^0.2.0` is now manifest truth in `backend/package.json`
@@ -2899,46 +2899,46 @@ recorded (ADR-039 onward).
 
 ### 14.3 Index of decisions (ADR-001 … ADR-038)
 
-| ADR | Decision | Status | Owner |
-| --- | -------- | ------ | ----- |
-| 001 | Amharic-first stack: Addis AI (addisai SDK, ADR-008) is the exclusive STT provider (§12.11-5) and a user-selectable text-generation provider; Gemini and NVIDIA are text-generation providers only — amended 2026-08-18 (was: "Addis AI for STT only") | Approved | §6, §12.8, §16, §33 |
-| 002 | Backend-only proxy: the browser never calls a provider directly | Approved | §16 (proxy rule §12.2) |
-| 003 | Status machine: defined states, forward and explicit backward transitions only | Approved | §5.3, §31 |
-| 004 | Dual-token JWT (httpOnly): access 15 min + refresh 7 days, rotated | Approved | §28 |
-| 005 | Unified ReportVersion — one content record with version history, replacing separate GeneratedReport and ReportVersion | **Retired (2026-08-09)** — version history removed by decision; report content lives on the report's 1:1 Transcription row as `raw`/`latest` (BR-11); no version chain | §5.4, §21, §23 |
-| 006 | Client-side export only for PDF/TXT/CSV/XLSX; Google Docs export is backend-only | Approved | §37, §58 |
-| 007 | ffmpeg + wavSplitter chunking pipeline (accuracy-critical) | Approved | §33 |
-| 008 | Hybrid HTTP clients: the addisai SDK for Addis AI (STT + text generation); axios for Gemini and NVIDIA — **amended 2026-08-18** (was: native `fetch` for Addis) | Approved | §13.3, §16 |
-| 009 | Self-service registration (single user type; no admin-created accounts) | Approved | §3.2.2, §28 |
-| 010 | Multi-branch report support (Type-1/Type-2, one day, several branches) | Approved | §6.4, §21, §31 |
-| 011 | Ethiopian calendar display: numeric notation with English labels | Approved | §6.3, §43 |
-| 012 | MUI Community edition only (no licensed MUI X Pro) | Approved | §13.4, §43 |
-| 013 | Graceful shutdown protocol | Approved | §12.10, §26 |
-| 014 | Provider fallback chain: Addis AI → Gemini → NVIDIA | Approved | §16, §34 |
-| 015 | Two-path deletion lifecycle: archive, then permanent deletion | Approved | §18, §31, §62 |
-| 016 | Error-handling strategy: CustomError class, global handler, 422 for validation | Approved | §27, §29 |
-| 017 | Transform layer for API responses (DTO mapping) | Approved | §17, §27 |
-| 018 | Session-based transactions for every write operation | Approved | §12.2, §18, §27 |
-| 019 | Safe logging policy: Winston; no `console.log` in the backend | Approved | §9.5 |
-| 020 | Frozen configuration and constants objects | Approved | §10.3, §11.2 |
-| 021 | JSDoc as the documentation standard | Approved | §9.4 |
-| 022 | ES modules enforced throughout (no CommonJS) | Approved | §9.2, §13.2 |
-| 023 | MUI X Chat as the correction interface | Approved | §55 |
-| 024 | Google OAuth implemented as a stub; real integration remains an open question | Approved | §28, §37 — question open in §69 |
-| 025 | React Router data mode with route lazy loading | Approved | §41, §47 |
-| 026 | Redux Toolkit with the injectEndpoints pattern | Approved | §41, §42 |
-| 027 | Eight-phase implementation plan | Approved | §66 |
-| 028 | Feature-branch git strategy, one branch per phase | Approved | §9.8, §66 |
-| 029 | Rate limiting: global, auth, and AI tiers | Approved | §27 |
-| 030 | Re-transcription and AI-transcription-correction support | Approved | §23, §33 |
-| 031 | Provider-neutral OAuth service architecture | Approved | §28, §37 |
-| 032 | Ethiopian dates displayed in numeric notation only | Approved | §6.3, §43, §46 |
-| 033 | Per-component states: loading, empty, error, success | Approved | §60 |
-| 034 | Server-driven pagination on list endpoints; the DataGrid never holds a full client-side dataset (server-side via `mongoose-paginate-v2`) | Approved | §27, §50, §56 |
-| 035 | Fixed middleware stack order, never reordered | Approved | §12.2, §27 |
-| 036 | Single user account type — no roles, no RBAC | Approved | §3.2.1, §19, §28 |
-| 037 | Mock-data seeding strategy (metadata-only audio clips) | Approved | §40 |
-| 038 | Rich-text editor: TipTap + DOMPurify (installed at the editor phase) | Approved (temp; §14.4) | §13.5, §46, §51, §54, §61, §66 |
+| ADR | Decision                                                                                                                                                                                                                                               | Status                                                                                                                                                                 | Owner                           |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| 001 | Amharic-first stack: Addis AI (addisai SDK, ADR-008) is the exclusive STT provider (§12.11-5) and a user-selectable text-generation provider; Gemini and NVIDIA are text-generation providers only — amended 2026-08-18 (was: "Addis AI for STT only") | Approved                                                                                                                                                               | §6, §12.8, §16, §33             |
+| 002 | Backend-only proxy: the browser never calls a provider directly                                                                                                                                                                                        | Approved                                                                                                                                                               | §16 (proxy rule §12.2)          |
+| 003 | Status machine: defined states, forward and explicit backward transitions only                                                                                                                                                                         | Approved                                                                                                                                                               | §5.3, §31                       |
+| 004 | Dual-token JWT (httpOnly): access 15 min + refresh 7 days, rotated                                                                                                                                                                                     | Approved                                                                                                                                                               | §28                             |
+| 005 | Unified ReportVersion — one content record with version history, replacing separate GeneratedReport and ReportVersion                                                                                                                                  | **Retired (2026-08-09)** — version history removed by decision; report content lives on the report's 1:1 Transcription row as `raw`/`latest` (BR-11); no version chain | §5.4, §21, §23                  |
+| 006 | Client-side export only for PDF/TXT/CSV/XLSX; Google Docs export is backend-only                                                                                                                                                                       | Approved                                                                                                                                                               | §37, §58                        |
+| 007 | ffmpeg + wavSplitter chunking pipeline (accuracy-critical)                                                                                                                                                                                             | Approved                                                                                                                                                               | §33                             |
+| 008 | Hybrid HTTP clients: the addisai SDK for Addis AI (STT + text generation); axios for Gemini and NVIDIA — **amended 2026-08-18** (was: native `fetch` for Addis)                                                                                        | Approved                                                                                                                                                               | §13.3, §16                      |
+| 009 | Self-service registration (single user type; no admin-created accounts)                                                                                                                                                                                | Approved                                                                                                                                                               | §3.2.2, §28                     |
+| 010 | Multi-branch report support (Type-1/Type-2, one day, several branches)                                                                                                                                                                                 | Approved                                                                                                                                                               | §6.4, §21, §31                  |
+| 011 | Ethiopian calendar display: numeric notation with English labels                                                                                                                                                                                       | Approved                                                                                                                                                               | §6.3, §43                       |
+| 012 | MUI Community edition only (no licensed MUI X Pro)                                                                                                                                                                                                     | Approved                                                                                                                                                               | §13.4, §43                      |
+| 013 | Graceful shutdown protocol                                                                                                                                                                                                                             | Approved                                                                                                                                                               | §12.10, §26                     |
+| 014 | Provider fallback chain: Addis AI → Gemini → NVIDIA                                                                                                                                                                                                    | Approved                                                                                                                                                               | §16, §34                        |
+| 015 | Two-path deletion lifecycle: archive, then permanent deletion                                                                                                                                                                                          | Approved                                                                                                                                                               | §18, §31, §62                   |
+| 016 | Error-handling strategy: CustomError class, global handler, 422 for validation                                                                                                                                                                         | Approved                                                                                                                                                               | §27, §29                        |
+| 017 | Transform layer for API responses (DTO mapping)                                                                                                                                                                                                        | Approved                                                                                                                                                               | §17, §27                        |
+| 018 | Session-based transactions for every write operation                                                                                                                                                                                                   | Approved                                                                                                                                                               | §12.2, §18, §27                 |
+| 019 | Safe logging policy: Winston; no `console.log` in the backend                                                                                                                                                                                          | Approved                                                                                                                                                               | §9.5                            |
+| 020 | Frozen configuration and constants objects                                                                                                                                                                                                             | Approved                                                                                                                                                               | §10.3, §11.2                    |
+| 021 | JSDoc as the documentation standard                                                                                                                                                                                                                    | Approved                                                                                                                                                               | §9.4                            |
+| 022 | ES modules enforced throughout (no CommonJS)                                                                                                                                                                                                           | Approved                                                                                                                                                               | §9.2, §13.2                     |
+| 023 | MUI X Chat as the correction interface                                                                                                                                                                                                                 | Approved                                                                                                                                                               | §55                             |
+| 024 | Google OAuth implemented as a stub; real integration remains an open question                                                                                                                                                                          | Approved                                                                                                                                                               | §28, §37 — question open in §69 |
+| 025 | React Router data mode with route lazy loading                                                                                                                                                                                                         | Approved                                                                                                                                                               | §41, §47                        |
+| 026 | Redux Toolkit with the injectEndpoints pattern                                                                                                                                                                                                         | Approved                                                                                                                                                               | §41, §42                        |
+| 027 | Eight-phase implementation plan                                                                                                                                                                                                                        | Approved                                                                                                                                                               | §66                             |
+| 028 | Feature-branch git strategy, one branch per phase                                                                                                                                                                                                      | Approved                                                                                                                                                               | §9.8, §66                       |
+| 029 | Rate limiting: global, auth, and AI tiers                                                                                                                                                                                                              | Approved                                                                                                                                                               | §27                             |
+| 030 | Re-transcription and AI-transcription-correction support                                                                                                                                                                                               | Approved                                                                                                                                                               | §23, §33                        |
+| 031 | Provider-neutral OAuth service architecture                                                                                                                                                                                                            | Approved                                                                                                                                                               | §28, §37                        |
+| 032 | Ethiopian dates displayed in numeric notation only                                                                                                                                                                                                     | Approved                                                                                                                                                               | §6.3, §43, §46                  |
+| 033 | Per-component states: loading, empty, error, success                                                                                                                                                                                                   | Approved                                                                                                                                                               | §60                             |
+| 034 | Server-driven pagination on list endpoints; the DataGrid never holds a full client-side dataset (server-side via `mongoose-paginate-v2`)                                                                                                               | Approved                                                                                                                                                               | §27, §50, §56                   |
+| 035 | Fixed middleware stack order, never reordered                                                                                                                                                                                                          | Approved                                                                                                                                                               | §12.2, §27                      |
+| 036 | Single user account type — no roles, no RBAC                                                                                                                                                                                                           | Approved                                                                                                                                                               | §3.2.1, §19, §28                |
+| 037 | Mock-data seeding strategy (metadata-only audio clips)                                                                                                                                                                                                 | Approved                                                                                                                                                               | §40                             |
+| 038 | Rich-text editor: TipTap + DOMPurify (installed at the editor phase)                                                                                                                                                                                   | Approved (temp; §14.4)                                                                                                                                                 | §13.5, §46, §51, §54, §61, §66  |
 
 ### 14.4 Planned-install decision — ADR-038 (rich-text editor)
 
@@ -3348,7 +3348,7 @@ page-level composition (§12.6, §15.6).
 - `jobs/` — the sweeper; one timer, every `SWEEPER_INTERVAL_MS` (62).
 - `mock/` — seed + wipe; session-safe (§40).
 - `components/layout/` — layout shells only; `components/reusable/` —
-  Mui* UI library only (§46); `components/columns/` — MuiDataGrid
+  Mui\* UI library only (§46); `components/columns/` — MuiDataGrid
   column sets only (§50, §56); every other component lives at
   `components/<domain>/<Name>.jsx` — one folder per concern (e.g.
   `auth/`, `landing/`, `report/`) — and never outside `components/`.
@@ -3453,11 +3453,11 @@ body, conversation message, or log context that is not a member of
 this list is rejected at validation (422, §11.6) and violates the
 domain-constant rule of §11.4.
 
-| Provider | Role | Transport (ADR-008) | Authentication | Models (registry §11.4) | Reasoning | Notes |
-| -------- | ---- | ------------------- | -------------- | ----------------------- | --------- | ----- |
-| `addis`  | STT — exclusive (ADR-001, §12.11-5); text generation — default | addisai SDK v0.2.0 (ADR-008) — `addis.speech.transcribe` / `addis.chat.completions.create`; no raw HTTP to Addis anywhere in source (§16.8 SDK gate) | the SDK instance's `apiKey` — built once in `config/env.js` from `ADDIS_API_KEY` (§10.3, §16.7); key starts with `sk_` | `Addis-፩-አሌፍ` (default) — **display id only, never transmitted** (the SDK sends no model; §16.4) | none — no reasoning parameter exists; `reasoning` is never sent | Amharic-first; only provider used for STT; default text provider §34; pay-as-you-go ETB credits (the free-only policy does not apply — §16.2 paid policy) |
-| `gemini` | text generation only | axios (ADR-008) | query parameter `key=${GEMINI_API_KEY}` | `gemini-3.1-flash-lite` (default) | yes — `thinkingConfig.thinkingLevel` (`minimal`/`low`/`medium`/`high`); thinking cannot be fully disabled on this family, `off` maps to `minimal` | base `GEMINI_BASE_URL` (§11.3) |
-| `nvidia` | text generation only | axios (ADR-008) | `Authorization: Bearer ${NVIDIA_API_KEY}` | `deepseek flash 4` (default) | yes — OpenAI-compatible `reasoning_effort` via `chat_template_kwargs` (`off` → thinking off; `low`/`high`; `medium` maps to `high` per DeepSeek docs) | NVIDIA NIM OpenAI-compatible chat completions; base URL from env `NVIDIA_API_URL` (§10.4), official canonical value `https://integrate.api.nvidia.com/v1` |
+| Provider | Role                                                           | Transport (ADR-008)                                                                                                                                  | Authentication                                                                                                         | Models (registry §11.4)                                                                          | Reasoning                                                                                                                                             | Notes                                                                                                                                                     |
+| -------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `addis`  | STT — exclusive (ADR-001, §12.11-5); text generation — default | addisai SDK v0.2.0 (ADR-008) — `addis.speech.transcribe` / `addis.chat.completions.create`; no raw HTTP to Addis anywhere in source (§16.8 SDK gate) | the SDK instance's `apiKey` — built once in `config/env.js` from `ADDIS_API_KEY` (§10.3, §16.7); key starts with `sk_` | `Addis-፩-አሌፍ` (default) — **display id only, never transmitted** (the SDK sends no model; §16.4) | none — no reasoning parameter exists; `reasoning` is never sent                                                                                       | Amharic-first; only provider used for STT; default text provider §34; pay-as-you-go ETB credits (the free-only policy does not apply — §16.2 paid policy) |
+| `gemini` | text generation only                                           | axios (ADR-008)                                                                                                                                      | query parameter `key=${GEMINI_API_KEY}`                                                                                | `gemini-3.1-flash-lite` (default)                                                                | yes — `thinkingConfig.thinkingLevel` (`minimal`/`low`/`medium`/`high`); thinking cannot be fully disabled on this family, `off` maps to `minimal`     | base `GEMINI_BASE_URL` (§11.3)                                                                                                                            |
+| `nvidia` | text generation only                                           | axios (ADR-008)                                                                                                                                      | `Authorization: Bearer ${NVIDIA_API_KEY}`                                                                              | `deepseek flash 4` (default)                                                                     | yes — OpenAI-compatible `reasoning_effort` via `chat_template_kwargs` (`off` → thinking off; `low`/`high`; `medium` maps to `high` per DeepSeek docs) | NVIDIA NIM OpenAI-compatible chat completions; base URL from env `NVIDIA_API_URL` (§10.4), official canonical value `https://integrate.api.nvidia.com/v1` |
 
 The **model registry** (`AI_MODELS`, §11.4) is the single source of
 truth for selectable models:
@@ -3483,9 +3483,9 @@ truth for selectable models:
 - **Role enforcement.** STT is never sent to Gemini or NVIDIA
   (§12.11-5) — the STT pipeline §33 consumes exclusively provider
   `addis`. Text generation may use any of the three; the chosen
-provider id, model id, and reasoning effort are stored per
-conversation message (§36, ADR-014) so an initial generation and its
-corrections may differ (§34, §35).
+  provider id, model id, and reasoning effort are stored per
+  conversation message (§36, ADR-014) so an initial generation and its
+  corrections may differ (§34, §35).
 - **Paid policy (S12 re-derivation, 2026-08-18 — replaces the
   former free-only policy).** Gemini and NVIDIA accounts used by the
   app must be free tiers (NVIDIA ≈40 RPM free; Gemini free tier) —
@@ -3579,7 +3579,7 @@ SDK pins its official endpoint internally; the URL is SDK-internal
 knowledge, never a source literal, §16.8 SDK gate):
 
 - Call shape: `addis.chat.completions.create({ apiKey,
-  language: 'am', system, messages, temperature, max_tokens })` —
+language: 'am', system, messages, temperature, max_tokens })` —
   the SDK instance from `config/env.js` supplies `apiKey`
   (§16.3/§16.7). The SDK maps the call to `chat_generate` internally
   with `target_language`, `prompt` (= the last `messages` entry),
@@ -3588,10 +3588,10 @@ knowledge, never a source literal, §16.8 SDK gate):
 - **SDK response-surface fact (verified 2026-08-20 at the P4
   backend install):** the shipped addisai ^0.2.0 surfaces the
   **OpenAI-style `ChatCompletion`** — `{ id, object, created, model,
-  choices: [{ message: { role, content }, finish_reason }], usage }`
+choices: [{ message: { role, content }, finish_reason }], usage }`
   — not the `{ text, model?, finish_reason, usage? }` normalization
   this bullet originally described. The adapter (`services/addis-
-  provider.js`) maps `choices[0].message.content` → text and
+provider.js`) maps `choices[0].message.content` → text and
   `choices[0].finish_reason` at the boundary; the `model` echo is
   real (`addis-1-alef`). The normalization language below is
   historical — the mapping contract lives in the adapter.
@@ -3624,7 +3624,7 @@ knowledge, never a source literal, §16.8 SDK gate):
   Transcription-stage corrections bypass this entirely — plain
   prose, no JSON requested (the §16.4 carve-out).
 - Response — 200 (SDK-normalized): `{ text, model?, finish_reason,
-  usage? }`. The SDK maps the wire `response_text` → `text`,
+usage? }`. The SDK maps the wire `response_text` → `text`,
   `modelVersion` → `model` (absent when the provider omits it —
   null-if-unknown, §23.2), and `usage_metadata` → `usage`
   (optionally carried to §36).
@@ -3654,9 +3654,9 @@ knowledge, never a source literal, §16.8 SDK gate):
   `AUDIO_ALLOWED_MIME_TYPES` governs recordings at §32/§22 — never
   the chunk payload.
 - Response (200, SDK-normalized): `{ transcription, confidence,
-  usage }` from the wire `{ status: 'success', data: {
-  transcription, usage_metadata: { totalBilledDuration, requestId }
-  }, confidence }`. The `requestId` is logged (ADR-019) and the
+usage }` from the wire `{ status: 'success', data: {
+transcription, usage_metadata: { totalBilledDuration, requestId }
+}, confidence }`. The `requestId` is logged (ADR-019) and the
   caller (the §33 pipeline) may persist it per the Transcription
   docs §23. `confidence` and `totalBilledDuration` are call metadata
   — never persisted (§23.7). When the provider echoes the voice
@@ -3676,9 +3676,7 @@ knowledge, never a source literal, §16.8 SDK gate):
 
 ```json
 {
-  "contents": [
-    { "role": "user", "parts": [{ "text": "…" }] }
-  ],
+  "contents": [{ "role": "user", "parts": [{ "text": "…" }] }],
   "systemInstruction": { "parts": [{ "text": "…" }] },
   "generationConfig": {
     "temperature": "AI_TEMPERATURE",
@@ -3703,7 +3701,7 @@ knowledge, never a source literal, §16.8 SDK gate):
 - **Reasoning.** `thinkingConfig.thinkingLevel` is sent only when a
   registered model has `reasoning: true` (§16.2). Translation of the
   app-level effort to the provider level: `high → high`, `medium →
-  medium`, `low → low`, `off → minimal` — the Gemini 3 flash family
+medium`, `low → low`, `off → minimal` — the Gemini 3 flash family
   cannot fully disable thinking, `minimal` is its documented
   floor. Default when the user does not choose: the conversation's
   standing reasoning default (§24.2 — `AI_REASONING_DEFAULT`
@@ -3712,8 +3710,8 @@ knowledge, never a source literal, §16.8 SDK gate):
   2.5-family `thinkingBudget` is not used by any registered model
   and no legacy branch exists.
 - Response — 200: `{ candidates: [{ content: { parts: [{ text }] } }],
-  usageMetadata }`. Normalized: `{ text: <joined parts>,
-  usageMetadata }`. `stream:false`/no `alt_sse` — streaming is never
+usageMetadata }`. Normalized: `{ text: <joined parts>,
+usageMetadata }`. `stream:false`/no `alt_sse` — streaming is never
   requested (D2).
 
 **NVIDIA — `POST {NVIDIA_API_URL}/chat/completions`:**
@@ -3752,17 +3750,17 @@ knowledge, never a source literal, §16.8 SDK gate):
 - **Reasoning.** Sent only for models with `reasoning: true`. The
   adapter translates the app-level effort into the DeepSeek/NIM
   mechanism — `off → { "thinking": false }`; `low → { "thinking":
-  true, "reasoning_effort": "low" }`; `medium → { "thinking": true,
-  "reasoning_effort": "high" }` (DeepSeek documents no native
+true, "reasoning_effort": "low" }`; `medium → { "thinking": true,
+"reasoning_effort": "high" }` (DeepSeek documents no native
   `medium`; it maps to `high`); `high → { "thinking": true,
-  "reasoning_effort": "high" }`. The `reasoning_effort` passthrough is
+"reasoning_effort": "high" }`. The `reasoning_effort` passthrough is
   used only where the NIM deployment documents top-level support;
   the adapter prefers `chat_template_kwargs` as the reliable
   transport and switches to the passthrough form only for
   deployments that document it — a decision recorded at deployment
   time in §16.8, not per request.
 - Response — 200: `{ id, choices: [{ message: { role, content } }],
-  usage }`. Normalized: `{ text: choices[0].message.content, model }`;
+usage }`. Normalized: `{ text: choices[0].message.content, model }`;
   when reasoning is on, the model may also return
   `message.reasoning_content` — it is never surfaced to the client
   (§9.5, ADR-019) and never stored (§36). Sends no streaming header;
@@ -3879,8 +3877,8 @@ knowledge, never a source literal, §16.8 SDK gate):
   `AI_TIMEOUT_MS` (No, default 30000).
 - **SDK construction (S12).** The addisai SDK instance is built
   **exactly once** in `config/env.js`: `new AddisAI({ apiKey:
-  ADDIS_API_KEY, maxRetries: AI_PROVIDER_RETRIES, timeout:
-  AI_TIMEOUT_MS })` — the only module allowed to construct it
+ADDIS_API_KEY, maxRetries: AI_PROVIDER_RETRIES, timeout:
+AI_TIMEOUT_MS })` — the only module allowed to construct it
   (§16.3); the instance is exported for injection into the §33/§34/
   §35 adapters. No other module reads `ADDIS_API_KEY` or touches
   the SDK constructor (grep gate §16.8).
@@ -3965,7 +3963,6 @@ knowledge, never a source literal, §16.8 SDK gate):
   the contract carries a runtime value in the code — names resolve
   to constants or registry entries.
 
-
 ## 17. Data System Overview (ERD + relationships + cascade map)
 
 The data system is MongoDB (Mongoose) as the single system of record
@@ -3995,15 +3992,15 @@ no new path is introduced here; any future entity requires amending
 
 ### 17.2 Entity inventory & system of record
 
-| Entity | Model section | Owner scope (§3.2.3, BR-13) | Key (per §12.11-1, §12.11-3) | Notes |
-|---|---|---|---|---|
-| User | §19 | user-scoped | `_id` | single actor; no roles (ADR-036) |
-| Branch | §20 | user-scoped (`user`) | `_id` | created and owned by the registering user; two-path lifecycle (BR-14, BR-16); no TTL index (§18.3) |
-| Report | §21 | user-scoped (`user`) | `_id`, date field | four-status machine (`REPORT_STATUSES`, §11.4; BR-06); one branch, visits[] |
-| Audio | §22 | user-scoped (`user`) | `_id` | document carries metadata only; binary on local FS (§12.9); report-level, no visit key |
-| Transcription | §23 | user-scoped (`user`) | `_id` | 1:1 with report; `raw` + `latest` (F5, BR-11) |
-| Item | §24A | user-scoped (`user`) | `_id` | activities/issues/comment rows; per-type status (§6.10) |
-| ChatConversation | §24 | user-scoped (`user`) | `_id` | one per report; messages carry `{ provider, model, reasoning }` (§16.2, §36) |
+| Entity           | Model section | Owner scope (§3.2.3, BR-13) | Key (per §12.11-1, §12.11-3) | Notes                                                                                              |
+| ---------------- | ------------- | --------------------------- | ---------------------------- | -------------------------------------------------------------------------------------------------- |
+| User             | §19           | user-scoped                 | `_id`                        | single actor; no roles (ADR-036)                                                                   |
+| Branch           | §20           | user-scoped (`user`)        | `_id`                        | created and owned by the registering user; two-path lifecycle (BR-14, BR-16); no TTL index (§18.3) |
+| Report           | §21           | user-scoped (`user`)        | `_id`, date field            | four-status machine (`REPORT_STATUSES`, §11.4; BR-06); one branch, visits[]                        |
+| Audio            | §22           | user-scoped (`user`)        | `_id`                        | document carries metadata only; binary on local FS (§12.9); report-level, no visit key             |
+| Transcription    | §23           | user-scoped (`user`)        | `_id`                        | 1:1 with report; `raw` + `latest` (F5, BR-11)                                                      |
+| Item             | §24A          | user-scoped (`user`)        | `_id`                        | activities/issues/comment rows; per-type status (§6.10)                                            |
+| ChatConversation | §24           | user-scoped (`user`)        | `_id`                        | one per report; messages carry `{ provider, model, reasoning }` (§16.2, §36)                       |
 
 Ownership: every row of the seven collections is bound to the
 authenticated, server-assigned user (`req.user._id.toString()`,
@@ -4022,16 +4019,16 @@ entity (§17.3), not separate collections.
 Compact map (the §12.3 style is the rendered diagram; this table is
 the authoritative edge list):
 
-| Edge | Cardinality | Key fields | Authority |
-|---|---|---|---|
-| User — Branch | 1 — N | `user` on Branch | §3.2.3, §20 |
-| User — Report | 1 — N | `user` on Report | §3.2.3, §21 |
-| Branch — Report | 1 — N | `report.branch` (plain `ObjectId` join) | §20, §21, BR-14 |
-| Branch — Visit | 1 — N | `visits[].branch` (plain `ObjectId` join) | §20, §21, BR-14 |
-| Report — Audio | 1 — N clips | `report` on Audio | BR-01/BR-02, §22 |
-| Report — Transcription | 1 — 1 | `report` on Transcription (unique, sparse — a required ref, the sparse option is the null-safe choice there) + the report's `transcription` ref (**unique, partial `$type: objectId`** — corrected 2026-08-20, §21.3) | §23, §33, §21.3 |
-| Report — Item | 1 — N | `report` on Item | §24A, §34 |
-| Report — ChatConversation | 1 — 1 | `report` on ChatConversation (unique, sparse) | §24, §36 |
+| Edge                      | Cardinality | Key fields                                                                                                                                                                                                            | Authority        |
+| ------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| User — Branch             | 1 — N       | `user` on Branch                                                                                                                                                                                                      | §3.2.3, §20      |
+| User — Report             | 1 — N       | `user` on Report                                                                                                                                                                                                      | §3.2.3, §21      |
+| Branch — Report           | 1 — N       | `report.branch` (plain `ObjectId` join)                                                                                                                                                                               | §20, §21, BR-14  |
+| Branch — Visit            | 1 — N       | `visits[].branch` (plain `ObjectId` join)                                                                                                                                                                             | §20, §21, BR-14  |
+| Report — Audio            | 1 — N clips | `report` on Audio                                                                                                                                                                                                     | BR-01/BR-02, §22 |
+| Report — Transcription    | 1 — 1       | `report` on Transcription (unique, sparse — a required ref, the sparse option is the null-safe choice there) + the report's `transcription` ref (**unique, partial `$type: objectId`** — corrected 2026-08-20, §21.3) | §23, §33, §21.3  |
+| Report — Item             | 1 — N       | `report` on Item                                                                                                                                                                                                      | §24A, §34        |
+| Report — ChatConversation | 1 — 1       | `report` on ChatConversation (unique, sparse)                                                                                                                                                                         | §24, §36         |
 
 No collection reads another collection's private cells except through
 the edges above. Reports reference branches by **plain `ObjectId`**
@@ -4129,7 +4126,7 @@ clips' documents in the same write session (§17.4, §18.5).
 
 The statuses are `REPORT_STATUSES` (§11.4; BR-06). The table below
 states which persisted artifacts exist while a report sits in each
-state — the data presence requirement; the *transitions* and their
+state — the data presence requirement; the _transitions_ and their
 guards live exclusively in §30/§31, so this table is the mirror view,
 never the rule book. The only backward movement anywhere in the
 machine is the explicit material-removal rewind of §17.4 (last audio
@@ -4138,12 +4135,12 @@ to the highest state whose presence requirements still hold, the map
 below stays valid at every instant — including immediately after any
 audio addition, removal, or content edit (BR-10).
 
-| Status | Required persisted artifacts |
-|---|---|
-| `draft` | report row only (no audio required) |
-| `audio_attached` | report + at least one `Audio` row |
-| `transcribed` | report + audio rows + the 1:1 Transcription row with `raw` (and `latest`, both initialized equal), connected via the report's `transcription` ref (unique partial `$type: objectId`, §21.3 — corrected 2026-08-20) — the presence check is the ref/query, never a materialized field |
-| `generated` | the report's Transcription `latest` holds the generated content; the report's Item rows (activities, issues, comment — §24A) exist; report exported (§37) — the export is a deliverable, never a persisted artifact on any row (§58, §37) |
+| Status           | Required persisted artifacts                                                                                                                                                                                                                                                         |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `draft`          | report row only (no audio required)                                                                                                                                                                                                                                                  |
+| `audio_attached` | report + at least one `Audio` row                                                                                                                                                                                                                                                    |
+| `transcribed`    | report + audio rows + the 1:1 Transcription row with `raw` (and `latest`, both initialized equal), connected via the report's `transcription` ref (unique partial `$type: objectId`, §21.3 — corrected 2026-08-20) — the presence check is the ref/query, never a materialized field |
+| `generated`      | the report's Transcription `latest` holds the generated content; the report's Item rows (activities, issues, comment — §24A) exist; report exported (§37) — the export is a deliverable, never a persisted artifact on any row (§58, §37)                                            |
 
 An invariant across every status: the report's `user` equals the
 session owner and every artifact of §17.4/§17.6 is present — a row that
@@ -4258,18 +4255,18 @@ timestamps/transforms/indexes/TTL/sessions home promised by §12.9,
   index is declared here, for the Report lifecycle:
   - **Report** (§21): TTL index on `archivedAt` with
     `expireAfterSeconds` = `ARCHIVED_TTL_SECONDS` (§11.3).
-  Semantics belong to §17.4/§62 and BR-15, restated here only as
-  contract: the index fires only when the sweeper missed a deadline;
-  TTL deletion runs server-side, cannot cascade dependents, and
-  cannot use a session — the single documented exception to
-  transactional deletion (§12.2, §62); the orphan sweep cleans rows
-  the TTL left behind; when both mechanisms race, the sweeper wins
-  (§62). The Branch lifecycle declares **no TTL index** — TTL
-  deletion is unconditional and would dangle report/visit/item
-  references (§20/§24A); branch removal is reference-checked sweeper
-  logic only (§62). No other collection declares a TTL index; no
-  index exists on `deletedAt` — the 30-day countdown from `deletedAt`
-  (BR-15) is sweeper logic (§62), never an index.
+    Semantics belong to §17.4/§62 and BR-15, restated here only as
+    contract: the index fires only when the sweeper missed a deadline;
+    TTL deletion runs server-side, cannot cascade dependents, and
+    cannot use a session — the single documented exception to
+    transactional deletion (§12.2, §62); the orphan sweep cleans rows
+    the TTL left behind; when both mechanisms race, the sweeper wins
+    (§62). The Branch lifecycle declares **no TTL index** — TTL
+    deletion is unconditional and would dangle report/visit/item
+    references (§20/§24A); branch removal is reference-checked sweeper
+    logic only (§62). No other collection declares a TTL index; no
+    index exists on `deletedAt` — the 30-day countdown from `deletedAt`
+    (BR-15) is sweeper logic (§62), never an index.
 
 ### 18.4 Transforms & read conventions
 
@@ -4297,7 +4294,7 @@ timestamps/transforms/indexes/TTL/sessions home promised by §12.9,
 - **Canonical write pattern.** Every write flow that spans more than
   one document runs in one MongoDB session and transaction:
   `startSession → startTransaction → writes → commitTransaction →
-  catch → abortTransaction → finally → endSession` (ADR-018, §12.2,
+catch → abortTransaction → finally → endSession` (ADR-018, §12.2,
   §27; the §17.4 cascades are the prime users and also conform to
   §62).
 - **Model-side rule.** Mongoose hooks, instance methods, and static
@@ -4412,7 +4409,7 @@ timestamps/transforms/indexes/TTL/sessions home promised by §12.9,
   (retired with §6.11); content slots are exactly `raw` +
   `latest` on the 1:1 Transcription (§23); message metadata is
   exactly `{ provider, model,
-  reasoning }` (§16.2); the seven entities of §17.2 are the only
+reasoning }` (§16.2); the seven entities of §17.2 are the only
   entities.
 - Cross-section checks: §18 asserts no fieldset, no endpoint, no
   transition, and no retention arithmetic — the models own fields
@@ -4457,30 +4454,30 @@ contract and follows the §18 conventions exactly like every model.
 
 ### 19.2 Field registry & derived-name rule
 
-| Field | Type | Required | Rule |
-|---|---|---|---|
-| `_id` | ObjectId | auto | the only key; never `id` (§12.11-3) |
-| `email` | String | yes | unique (index §19.3); stored lowercase — normalized by the §29 validators (`normalizeEmail({ gmail_remove_dots: false })`), never composed in the schema |
-| `password` | String | no | bcrypt hash only; `select: false`; present only for email-created accounts — Google-created accounts have no password (F1) |
-| `firstName` | String | yes | set at creation from the derivation rule below; never collected on the register form (F1) |
-| `lastName` | String | yes | same as `firstName` |
-| `avatar` | String | no | optional profile picture — set later on the Profile page (§57) or provided by Google sign-in (F1); the picture is an uploaded file stored under `backend/uploads/avatar/` (gitignored, same binary discipline as `backend/uploads/audio/`, §12.9/§32) |
-| `position` | String | no | optional profile data — the workplace position/title of the user (e.g. Area Supervisor); free string, display-only, never a permission or role (ADR-036); Profile page only (F1) |
-| `createdAt` / `updatedAt` | Date | auto | §18.2 timestamps |
+| Field                     | Type     | Required | Rule                                                                                                                                                                                                                                                  |
+| ------------------------- | -------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `_id`                     | ObjectId | auto     | the only key; never `id` (§12.11-3)                                                                                                                                                                                                                   |
+| `email`                   | String   | yes      | unique (index §19.3); stored lowercase — normalized by the §29 validators (`normalizeEmail({ gmail_remove_dots: false })`), never composed in the schema                                                                                              |
+| `password`                | String   | no       | bcrypt hash only; `select: false`; present only for email-created accounts — Google-created accounts have no password (F1)                                                                                                                            |
+| `firstName`               | String   | yes      | set at creation from the derivation rule below; never collected on the register form (F1)                                                                                                                                                             |
+| `lastName`                | String   | yes      | same as `firstName`                                                                                                                                                                                                                                   |
+| `avatar`                  | String   | no       | optional profile picture — set later on the Profile page (§57) or provided by Google sign-in (F1); the picture is an uploaded file stored under `backend/uploads/avatar/` (gitignored, same binary discipline as `backend/uploads/audio/`, §12.9/§32) |
+| `position`                | String   | no       | optional profile data — the workplace position/title of the user (e.g. Area Supervisor); free string, display-only, never a permission or role (ADR-036); Profile page only (F1)                                                                      |
+| `createdAt` / `updatedAt` | Date     | auto     | §18.2 timestamps                                                                                                                                                                                                                                      |
 
 Derived-name rule (F1, §3.2.1): at creation the account's names are
 extracted from the email local part (the part before `@`); §19 stores
 the result, the §28 creation flow executes the extraction:
 
 | Email local part | `firstName` | `lastName` |
-|---|---|---|
-| `beza` | `beza` | `beza` |
-| `beza.ayalew` | `beza` | `ayalew` |
+| ---------------- | ----------- | ---------- |
+| `beza`           | `beza`      | `beza`     |
+| `beza.ayalew`    | `beza`      | `ayalew`   |
 
 ### 19.3 Keys, indexes & lifecycle
 
 - **Unique email.** Declared with `schema.index({ email: 1 },
-  { unique: true })` per §18.3 — no field-level `unique: true`
+{ unique: true })` per §18.3 — no field-level `unique: true`
   combined with a separate index (the §18.3 rule). The uniqueness
   is proven by the auth domain (§28, §12.7) and declared here.
 - **Auth read paths.** The lookups the auth flow uses are `_id`
@@ -4608,15 +4605,15 @@ the §18 conventions exactly like §19.
 
 ### 20.2 Field registry
 
-| Field | Type | Required | Rule |
-|---|---|---|---|
-| `_id` | ObjectId | auto | the only key; never `id` (§12.11-3) |
-| `user` | ObjectId | yes | creator-owner — branches are created and owned by the registering user (BR-13, §3.2.3); the key of the ERD User — Branch edge (§17.3) |
-| `name` | String | yes | free-form, Amharic-capable display identity; the single source of report headers, visits, and pickers (F2); no format or encoding constraint |
-| `location` | String | yes | free string — the name of the place where the branch exists; display/management only |
-| `isArchived` | Boolean | yes (default `false`) | lifecycle flag; archived rows are hidden from default reads and appear only under explicit filters (F2, §17.4) |
-| `archivedAt` | Date | no (null while active) | set when the branch is archived (the deletion-decision timestamp); cleared on restore; the retention-window anchor and the TTL index target (§20.3, §20.4) |
-| `createdAt` / `updatedAt` | Date | auto | §18.2 timestamps |
+| Field                     | Type     | Required               | Rule                                                                                                                                                       |
+| ------------------------- | -------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `_id`                     | ObjectId | auto                   | the only key; never `id` (§12.11-3)                                                                                                                        |
+| `user`                    | ObjectId | yes                    | creator-owner — branches are created and owned by the registering user (BR-13, §3.2.3); the key of the ERD User — Branch edge (§17.3)                      |
+| `name`                    | String   | yes                    | free-form, Amharic-capable display identity; the single source of report headers, visits, and pickers (F2); no format or encoding constraint               |
+| `location`                | String   | yes                    | free string — the name of the place where the branch exists; display/management only                                                                       |
+| `isArchived`              | Boolean  | yes (default `false`)  | lifecycle flag; archived rows are hidden from default reads and appear only under explicit filters (F2, §17.4)                                             |
+| `archivedAt`              | Date     | no (null while active) | set when the branch is archived (the deletion-decision timestamp); cleared on restore; the retention-window anchor and the TTL index target (§20.3, §20.4) |
+| `createdAt` / `updatedAt` | Date     | auto                   | §18.2 timestamps                                                                                                                                           |
 
 No `deletedAt` exists by design: the archive timestamp is the single
 retention anchor, so the "from `deletedAt` where applicable" clause of
@@ -4629,13 +4626,13 @@ outside this table is persisted.
 ### 20.3 Keys & indexes
 
 - **Owner-scoped list index.** `schema.index({ user: 1, isArchived: 1,
-  name: 1 })` serves the F2 read paths — branches listed active-only
+name: 1 })` serves the F2 read paths — branches listed active-only
   by default (`isArchived: false`), archived rows on explicit
   filter, ordered by `name`, always scoped to the owner (`user`,
   BR-13). Declared via `schema.index(..)` per §18.3.
 - **Branch-name uniqueness (owner directive 2026-08-22 — supersedes
   §69.3.1's fold-time correction).** `schema.index({ user: 1,
-  name: 1 }, { unique: true })` — a supervisor cannot hold two
+name: 1 }, { unique: true })` — a supervisor cannot hold two
   branches with the same trimmed name; different supervisors may
   (uniqueness is PER OWNER, BR-13). Both paths are required, so the
   plain unique compound index needs no partiality. The controller
@@ -4649,7 +4646,7 @@ outside this table is persisted.
   sweeper logic only (§62).
 - **The §39 text index (added 2026-08-20 — the §39.2 proof, exit
   gate "search index count = 1"):** `schema.index({ user: 1, name:
-  'text', location: 'text' })` — the backend's **one and only**
+'text', location: 'text' })` — the backend's **one and only**
   text index (initialSchema target §18.3; no wildcard `'$**'`): the
   §39 global search text-searches branches first and resolves
   reports through their live branch refs (§39.2). The list index
@@ -4666,11 +4663,11 @@ outside this table is persisted.
 The branch document has exactly three states; there is no
 "deleted-but-timed" state and no user-triggered hard delete:
 
-| State | `isArchived` | `archivedAt` | Behavior |
-|---|---|---|
-| active | `false` | `null` | the default for every read — pickers, Reports UI, global search (F2); create and update happen here (§30) |
-| archived (prepare-to-delete) | `true` | set at archive | hidden from default reads (F2); the 30-day window (`ARCHIVED_TTL_SECONDS`, §11.3) opens the moment the branch is archived; **restore** is possible inside the window and only from this state — it sets `isArchived: false` and clears `archivedAt` (§17.4, §30) |
-| permanently removed | — | — | window end: the row is physically removed by the sweeper (§62, BR-15) — **only after the reference check passes**: removal is refused while any report, visit, or item row references the branch (409, §30/§62); no document remains and no read path ever misses it (§20.5) |
+| State                        | `isArchived` | `archivedAt`   | Behavior                                                                                                                                                                                                                                                                     |
+| ---------------------------- | ------------ | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| active                       | `false`      | `null`         | the default for every read — pickers, Reports UI, global search (F2); create and update happen here (§30)                                                                                                                                                                    |
+| archived (prepare-to-delete) | `true`       | set at archive | hidden from default reads (F2); the 30-day window (`ARCHIVED_TTL_SECONDS`, §11.3) opens the moment the branch is archived; **restore** is possible inside the window and only from this state — it sets `isArchived: false` and clears `archivedAt` (§17.4, §30)             |
+| permanently removed          | —            | —              | window end: the row is physically removed by the sweeper (§62, BR-15) — **only after the reference check passes**: removal is refused while any report, visit, or item row references the branch (409, §30/§62); no document remains and no read path ever misses it (§20.5) |
 
 - Archive never breaks report history — removal is refused while
   references exist (BR-14, §17.4).
@@ -4704,7 +4701,7 @@ The branch document has exactly three states; there is no
 - **Write contract (§18.5, ADR-018).** Archive and restore are
   endpoint flows (§30) running inside a session transaction
   (`startSession → startTransaction → writes → commit/abort →
-  finally endSession`); write statics accept a `{ session }` option.
+finally endSession`); write statics accept a `{ session }` option.
 - **Read contract (§12.2).** Picker and search feeds load with
   `.lean()` and no session; the active-only filter is part of the
   query — the archive-state filter is never applied in a hook.
@@ -4805,19 +4802,19 @@ the §18 conventions exactly like §19 and §20.
 
 ### 21.2 Field registry & report identity
 
-| Field | Type | Required | Rule |
-|---|---|---|---|
-| `_id` | ObjectId | auto | the only key; never `id` (§12.11-3) |
-| `user` | ObjectId | yes | creator-owner — reports are private to the authenticated user (BR-13, §3.2.3); the key of the ERD User — Report edge (§17.3) |
-| `date` | Date | no (null while not captured) | the report date field of §17.2 — the `ቀን` metadata value (the form's report date, §6.3); captured at capture time, never derived from the system clock (BR-01, §6.1, §6.3); fallback from the reviewed transcription, missing stays blank, never invented (BR-19); stored as a UTC `Date` normalized to UTC midnight by the §29 validators (§18.2, §29) and displayed as Ethiopian `DD-MM-YY` at the boundary (§6.5, §7.6); range queries use the same UTC-midnight normalization |
-| `branch` | ObjectId (ref Branch) | yes | the report's branch — one report, one branch (BR-03, ADR-010); the live join key of the ERD Branch — Report edge (§17.3); drives branch filters, pickers, and analytics (no snapshot, no name copy — §18.7); removal of a referenced branch is refused (§20/§30/§62) |
-| `clockIn` / `clockOut` | String | yes | the day pair of the main visit — `HH:mm` zero-padded (§6.5); on a Type-1 day this pair is the whole working-time line; on a Type-2 day it renders as the main visit's time-range line like every `visits[]` entry (§6.4); times are display-only — no `out > in` enforcement (§6.1, owner-approval 2026-08-18); validated by the §29 validators, never composed in the schema |
-| `visits` | Array | yes (≥ 1 — the main visit is always the first entry) | the capture block — each entry is `{ branch: ObjectId (ref Branch, required), clockIn: String (required — `HH:mm`, §6.5), clockOut: String (required — `HH:mm`) }` with `_id: false`; entries are addressed **positionally by array index** (no `visitNo` key, §9.3) and stored in capture order; **`visits[0].branch === branch` — the report's own branch is always the first visit and is locked** (owner's visits model 2026-08-19, C1/C3 — the API enforces it: `visits` ≥ 1, `visits[0]` matches, index 0 undeletable, §31); `visits[]` may include the report's own `branch` as RETURN visits at later indexes (§6.4); the type derives from the count — **Type = visits.length** (§6.4); a branch visited twice appears as two entries (§6.4, Sample 4) |
-| `status` | String | yes (default `draft`) | member of `REPORT_STATUSES` (§11.4, BR-06, §17.2); the value always comes from the constants file, never a literal (§17.7 gates); reports enter the machine at `draft` because the wizard is the only creation path (BR-05) |
-| `transcription` | ObjectId (ref Transcription) | no (null until transcribed) | the **1:1** Transcription row reference — unique, **partial** (`partialFilterExpression { transcription: { $type: 'objectId' } }` — corrected 2026-08-20: MongoDB `sparse` still indexes a present-but-null field, so `unique + sparse` can never build once a second pre-transcription report exists; the partial filter keeps the invariant while excluding every null ref, §21.3, §23, §17.3); written in the same session as the Transcription row (§23.2); null until the first transcription completes |
-| `isArchived` | Boolean | yes (default `false`) | lifecycle flag (BR-16, F4); archived rows are hidden from default reads and appear only under explicit filters (§17.4) |
-| `archivedAt` | Date | no (null while active) | set when the report is archived; cleared on restore; the retention-window anchor and the TTL index target (§21.3, §21.6) |
-| `createdAt` / `updatedAt` | Date | auto | §18.2 timestamps |
+| Field                     | Type                         | Required                                             | Rule                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ------------------------- | ---------------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `_id`                     | ObjectId                     | auto                                                 | the only key; never `id` (§12.11-3)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `user`                    | ObjectId                     | yes                                                  | creator-owner — reports are private to the authenticated user (BR-13, §3.2.3); the key of the ERD User — Report edge (§17.3)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `date`                    | Date                         | no (null while not captured)                         | the report date field of §17.2 — the `ቀን` metadata value (the form's report date, §6.3); captured at capture time, never derived from the system clock (BR-01, §6.1, §6.3); fallback from the reviewed transcription, missing stays blank, never invented (BR-19); stored as a UTC `Date` normalized to UTC midnight by the §29 validators (§18.2, §29) and displayed as Ethiopian `DD-MM-YY` at the boundary (§6.5, §7.6); range queries use the same UTC-midnight normalization                                                                                                                                                                                                                                                                               |
+| `branch`                  | ObjectId (ref Branch)        | yes                                                  | the report's branch — one report, one branch (BR-03, ADR-010); the live join key of the ERD Branch — Report edge (§17.3); drives branch filters, pickers, and analytics (no snapshot, no name copy — §18.7); removal of a referenced branch is refused (§20/§30/§62)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `clockIn` / `clockOut`    | String                       | yes                                                  | the day pair of the main visit — `HH:mm` zero-padded (§6.5); on a Type-1 day this pair is the whole working-time line; on a Type-2 day it renders as the main visit's time-range line like every `visits[]` entry (§6.4); times are display-only — no `out > in` enforcement (§6.1, owner-approval 2026-08-18); validated by the §29 validators, never composed in the schema                                                                                                                                                                                                                                                                                                                                                                                   |
+| `visits`                  | Array                        | yes (≥ 1 — the main visit is always the first entry) | the capture block — each entry is `{ branch: ObjectId (ref Branch, required), clockIn: String (required — `HH:mm`, §6.5), clockOut: String (required — `HH:mm`) }` with `_id: false`; entries are addressed **positionally by array index** (no `visitNo` key, §9.3) and stored in capture order; **`visits[0].branch === branch` — the report's own branch is always the first visit and is locked** (owner's visits model 2026-08-19, C1/C3 — the API enforces it: `visits` ≥ 1, `visits[0]` matches, index 0 undeletable, §31); `visits[]` may include the report's own `branch` as RETURN visits at later indexes (§6.4); the type derives from the count — **Type = visits.length** (§6.4); a branch visited twice appears as two entries (§6.4, Sample 4) |
+| `status`                  | String                       | yes (default `draft`)                                | member of `REPORT_STATUSES` (§11.4, BR-06, §17.2); the value always comes from the constants file, never a literal (§17.7 gates); reports enter the machine at `draft` because the wizard is the only creation path (BR-05)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `transcription`           | ObjectId (ref Transcription) | no (null until transcribed)                          | the **1:1** Transcription row reference — unique, **partial** (`partialFilterExpression { transcription: { $type: 'objectId' } }` — corrected 2026-08-20: MongoDB `sparse` still indexes a present-but-null field, so `unique + sparse` can never build once a second pre-transcription report exists; the partial filter keeps the invariant while excluding every null ref, §21.3, §23, §17.3); written in the same session as the Transcription row (§23.2); null until the first transcription completes                                                                                                                                                                                                                                                    |
+| `isArchived`              | Boolean                      | yes (default `false`)                                | lifecycle flag (BR-16, F4); archived rows are hidden from default reads and appear only under explicit filters (§17.4)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `archivedAt`              | Date                         | no (null while active)                               | set when the report is archived; cleared on restore; the retention-window anchor and the TTL index target (§21.3, §21.6)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `createdAt` / `updatedAt` | Date                         | auto                                                 | §18.2 timestamps                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 
 No `deletedAt` exists by design: the archive timestamp is the single
 retention anchor, so the "from `deletedAt` where applicable" clause
@@ -4856,7 +4853,7 @@ exists: nothing outside this table is persisted.
 ### 21.3 Keys, indexes & TTL
 
 - **Owner-scoped list index.** `schema.index({ user: 1, isArchived:
-  1, date: -1, createdAt: -1 })` serves the reports list read
+1, date: -1, createdAt: -1 })` serves the reports list read
   paths (Reports UI, §50–§54): active rows by default, archived rows
   on explicit filter, most recent working day first, always scoped to
   the owner (`user`, BR-13); reports without a `date` yet
@@ -4868,16 +4865,16 @@ exists: nothing outside this table is persisted.
   branch reference (branch filters and pickers of §17.3, Reports UI
   §54), owner-scoped.
 - **Visits-filter index (multikey).** `schema.index({ user: 1,
-  'visits.branch': 1 })` serves the reports-by-visited-branch lists —
+'visits.branch': 1 })` serves the reports-by-visited-branch lists —
   a report matches when any visit's `branch` equals the filter
   branch (multikey on the embedded `visits[]`, owner-scoped).
 - **Date-range and status indexes.** `schema.index({ user: 1,
-  date: 1 })` serves the §38.5/§49 rollup windows and §50 range
+date: 1 })` serves the §38.5/§49 rollup windows and §50 range
   filters (UTC-midnight buckets, §29); `schema.index({ user: 1,
-  status: 1 })` serves the §50 status filters and §49/§56 rolls.
+status: 1 })` serves the §50 status filters and §49/§56 rolls.
 - **Transcription 1:1 index.** `schema.index({ transcription: 1 },
-  { unique: true, partialFilterExpression: { transcription:
-  { $type: 'objectId' } } })` enforces the one-transcription-per-
+{ unique: true, partialFilterExpression: { transcription:
+{ $type: 'objectId' } } })` enforces the one-transcription-per-
   report invariant (§17.3, §23) — **partial, not sparse (corrected
   2026-08-20):** MongoDB's `sparse` option still indexes a present-
   but-null field, so a `unique + sparse` declaration can never build
@@ -4904,12 +4901,12 @@ below is the mirror of the §17.6 presence map — it states which
 artifacts exist at each status; the transitions and their guards live
 exclusively in §30/§31, so this table is never the rule book:
 
-| Status | Required persisted artifacts (mirror of §17.6) |
-|---|---|
-| `draft` | report row only (no audio required); capture metadata holds whatever the wizard captured so far (BR-05) |
-| `audio_attached` | report + at least one `Audio` row |
-| `transcribed` | report + audio rows + the 1:1 Transcription row with `raw` (and `latest`, both initialized equal) |
-| `generated` | the Transcription row's `latest` holds the generated content; the report's Item rows (activities, issues, comment — §24A) exist |
+| Status           | Required persisted artifacts (mirror of §17.6)                                                                                  |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `draft`          | report row only (no audio required); capture metadata holds whatever the wizard captured so far (BR-05)                         |
+| `audio_attached` | report + at least one `Audio` row                                                                                               |
+| `transcribed`    | report + audio rows + the 1:1 Transcription row with `raw` (and `latest`, both initialized equal)                               |
+| `generated`      | the Transcription row's `latest` holds the generated content; the report's Item rows (activities, issues, comment — §24A) exist |
 
 - The report row itself carries **no content**: `raw` and `latest`
   live on the 1:1 Transcription row (§23), null until the first
@@ -4929,11 +4926,11 @@ exclusively in §30/§31, so this table is never the rule book:
 The report document has exactly three states; there is no
 "deleted-but-timed" state and no user-triggered hard delete (BR-16):
 
-| State | `isArchived` | `archivedAt` | Behavior |
-|---|---|---|---|
-| active | `false` | `null` | the default for every read — pickers and Reports UI (F4); create, edit, and status flows happen here (§31, §52) |
-| archived (prepare-to-delete) | `true` | set at archive | hidden from default reads (F4); the 30-day window (`ARCHIVED_TTL_SECONDS`, §11.3) opens the moment the report is archived; **restore** is possible inside the window and only from this state — it sets `isArchived: false` and clears `archivedAt` (§17.4, BR-16, §31) |
-| permanently removed | — | — | window end: the row and its artifacts (audio documents, the transcription row, item rows, conversations — §17.4) are physically removed by the sweeper (§62, BR-15) or, if the app missed the deadline, by the TTL safety net (§18.3) |
+| State                        | `isArchived` | `archivedAt`   | Behavior                                                                                                                                                                                                                                                                |
+| ---------------------------- | ------------ | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| active                       | `false`      | `null`         | the default for every read — pickers and Reports UI (F4); create, edit, and status flows happen here (§31, §52)                                                                                                                                                         |
+| archived (prepare-to-delete) | `true`       | set at archive | hidden from default reads (F4); the 30-day window (`ARCHIVED_TTL_SECONDS`, §11.3) opens the moment the report is archived; **restore** is possible inside the window and only from this state — it sets `isArchived: false` and clears `archivedAt` (§17.4, BR-16, §31) |
+| permanently removed          | —            | —              | window end: the row and its artifacts (audio documents, the transcription row, item rows, conversations — §17.4) are physically removed by the sweeper (§62, BR-15) or, if the app missed the deadline, by the TTL safety net (§18.3)                                   |
 
 - Archiving never breaks branch history — removal is refused while
   any report/visit/item references the branch (BR-14, §17.4).
@@ -4955,7 +4952,7 @@ The report document has exactly three states; there is no
   time-range lines, the day start/exit, and the type are derived per
   the locked §6.4 rules (Type = visits.length — the main visit is
   always `visits[0]`; chronological
-  visit-start order; Type-2 names joined with ` / ` where a branch
+  visit-start order; Type-2 names joined with `/` where a branch
   visited more than once is listed once in the header while its
   visits keep separate time-range lines; day start = earliest
   `clockIn`, day exit = the latest `clockOut`).
@@ -4963,7 +4960,7 @@ The report document has exactly three states; there is no
   main visit) and `visits[]` are written from the capture form at
   the same capture moment; the main visit is the day pair and
   **is always the first `visits[]` entry** (`visits[0].branch ===
-  branch` — owner's visits model 2026-08-19, §31.2-1), and every
+branch` — owner's visits model 2026-08-19, §31.2-1), and every
   `visits[]` entry is a full visit with its own required pair
   (OQ-002 closed by amendment below). Capture edits (wizard flow,
   §52) update the block inside a single write — the coupling is
@@ -4998,7 +4995,7 @@ The report document has exactly three states; there is no
   and restore (§31), the report delete cascade (§17.4, §31) — runs
   inside a session transaction
   (`startSession → startTransaction → writes → commit/abort →
-  finally endSession`); write statics accept a `{ session }` option.
+finally endSession`); write statics accept a `{ session }` option.
 - **Read contract (§12.2, §18.4).** List, detail, and export reads
   follow the §18.4 read paths (lean, or document reads where the DTO
   needs declared virtuals) with no session; the
@@ -5149,16 +5146,16 @@ only binary contact point (§12.9, §12.10).
 
 ### 22.2 Field registry
 
-| Field | Type | Required | Rule |
-|---|---|---|---|
-| `_id` | ObjectId | auto | the only key; never `id` (§12.11-3) |
-| `user` | ObjectId | yes | owner-scoping (BR-13, §3.2.3, §18.7); all queries throughout §30–§39 resolve the owning user server-side |
-| `report` | ObjectId | yes | the owning report — child-side join key of the Report—Audio edge (§17.3); document reference fields carry the plain model name — no `Id` suffix (§9.3); set once at upload inside the §32 session, never moved between reports; clips bind to the report, never to a visit (§6.10) |
-| `filePath` | String | yes | server-internal absolute-ish path under `backend/uploads/audio/` (§12.9, §15.4) — gitignored (§12.9, §32); never exposed by any transform (§22.7) and never logged (§9.5); the physical file is unlinked after commit, non-transactionally, with failures retried by the orphan sweep (§17.4, §31, §62) |
-| `mimeType` | String | yes | member of `AUDIO_ALLOWED_MIME_TYPES` (§11.3) — the recorded browser MIME per the client recording priority (§53); schema enum constrained to the constant (§18.2); never `audio/webm` for STT chunks (chunk MIME is the §33 pipeline's own rule) |
-| `sizeBytes` | Number | yes | the uploaded byte size; the `AUDIO_MAX_SIZE_BYTES` (50 MB) cap is enforced by the §29/§32 validators — schema validation is shape-only (§18.8) |
-| `durationSec` | Number | yes | recorded duration in seconds — informational metadata only, never used in pipeline math; validated server-side via ffprobe by §32 |
-| `createdAt` / `updatedAt` | Date | auto | §18.2 timestamps |
+| Field                     | Type     | Required | Rule                                                                                                                                                                                                                                                                                                    |
+| ------------------------- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `_id`                     | ObjectId | auto     | the only key; never `id` (§12.11-3)                                                                                                                                                                                                                                                                     |
+| `user`                    | ObjectId | yes      | owner-scoping (BR-13, §3.2.3, §18.7); all queries throughout §30–§39 resolve the owning user server-side                                                                                                                                                                                                |
+| `report`                  | ObjectId | yes      | the owning report — child-side join key of the Report—Audio edge (§17.3); document reference fields carry the plain model name — no `Id` suffix (§9.3); set once at upload inside the §32 session, never moved between reports; clips bind to the report, never to a visit (§6.10)                      |
+| `filePath`                | String   | yes      | server-internal absolute-ish path under `backend/uploads/audio/` (§12.9, §15.4) — gitignored (§12.9, §32); never exposed by any transform (§22.7) and never logged (§9.5); the physical file is unlinked after commit, non-transactionally, with failures retried by the orphan sweep (§17.4, §31, §62) |
+| `mimeType`                | String   | yes      | member of `AUDIO_ALLOWED_MIME_TYPES` (§11.3) — the recorded browser MIME per the client recording priority (§53); schema enum constrained to the constant (§18.2); never `audio/webm` for STT chunks (chunk MIME is the §33 pipeline's own rule)                                                        |
+| `sizeBytes`               | Number   | yes      | the uploaded byte size; the `AUDIO_MAX_SIZE_BYTES` (50 MB) cap is enforced by the §29/§32 validators — schema validation is shape-only (§18.8)                                                                                                                                                          |
+| `durationSec`             | Number   | yes      | recorded duration in seconds — informational metadata only, never used in pipeline math; validated server-side via ffprobe by §32                                                                                                                                                                       |
+| `createdAt` / `updatedAt` | Date     | auto     | §18.2 timestamps                                                                                                                                                                                                                                                                                        |
 
 No `status` field exists: audio presence is expressed exclusively
 through the report machine (`audio_attached`, §17.6) — a clip is
@@ -5168,7 +5165,7 @@ archivable (§20.4, §21.6); no archivable model may evade the §20/§21
 rule list. No `deletedAt` exists (BR-15, §18.3). No ordering field
 exists: within a report the clips' chronological order is
 `createdAt`, and the §17.3 contract forbids any array-position or
-ordering assumption as a *binding* — `Audio.where({ report })`
+ordering assumption as a _binding_ — `Audio.where({ report })`
 is the resolution query.
 
 ### 22.3 Keys, indexes & TTL
@@ -5326,7 +5323,7 @@ validation (§29); the Item rows and their status vocabulary
 as UI/capture state in §54, and never a field in this model.
 
 Transcription rows are user-scoped (BR-13, §3.2.3). The transcription
-is *raw material*: it is the Amharic text version of the recorded
+is _raw material_: it is the Amharic text version of the recorded
 conversation — informal, possibly unordered — and is never treated as
 the final report (§8.2, §8.4); the report's body content is generated
 from the **reviewed** transcription (§6.1 rule 4, §8.5.1). This model
@@ -5337,18 +5334,18 @@ pre-generation, the generated report content from generation onward.
 
 ### 23.2 Field registry & content contract
 
-| Field | Type | Required | Rule |
-|---|---|---|---|
-| `_id` | ObjectId | auto | the only key; never `id` (§12.11-3) |
-| `user` | ObjectId | yes | owner-scoping (BR-13, §3.2.3, §18.7) |
-| `report` | ObjectId | yes | the owning report — plain-model-name reference field (§9.3); unique + sparse: the proven 1:1 edge (§17.3, §21.3); written together with the report's `transcription` ref in one session (§23.4) |
-| `raw` | String | yes (null until transcription completes) | the **merged STT result** of all the report's clips, written at transcription completion; rewritten **only by STT re-runs** (new takes, re-transcription — §23.4); never by content edits (BR-11, §18.7); the §16.4 `data.transcription` values merged here (§12.4 stage 3) |
-| `latest` | String | yes (null until transcription completes) | the single current-content slot, initialized equal to `raw` at creation (§18.7); **dual-phase**: the editable story pre-generation, the generated report content from generation onward; review edits overwrite it (§54), generation overwrites it with the report body (§34.4), re-transcription rewrites both (§23.4), and one-click restore copies `raw` into it — single-undo, no version chain (ADR-005 retired, §14.3) |
-| `language` | String | yes (default `am`) | the STT language of the transcription — member of `LANGUAGE_CODES` (§11.4); `am` active, `om`/`ti` reserved and not activated (§7.7); the §16.4 `request_data.language_code` echoed here |
-| `stt.requestId` | String | no (null if unknown) | the Addis AI request correlation id from `usage_metadata.requestId` (§16.4) — persisted per the §16.4 permission (ADR-019 audit); provider request ids may be logged (never secrets) |
-| `stt.model` | String | no (null if unknown) | the Addis voice model actually used (e.g. `አሌፍ-Audio-AM`) — a free provider-native string: the `AI_MODELS` registry (§11.4, §16.2) is the **text-generation** registry only; STT model choice is the §33 pipeline's own, stored here as audit metadata |
-| `stt.audios` | ObjectId[] | no (default `[]`) | the **D8 merge ledger** (added 2026-08-20) — the `_id`s of the Audio rows whose clips the current `raw` merge covers; the §33.6 cross-call skip source; server-internal — **excluded from the DTO** (§23.7, D21) |
-| `createdAt` / `updatedAt` | Date | auto | §18.2 timestamps |
+| Field                     | Type       | Required                                 | Rule                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ------------------------- | ---------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `_id`                     | ObjectId   | auto                                     | the only key; never `id` (§12.11-3)                                                                                                                                                                                                                                                                                                                                                                                          |
+| `user`                    | ObjectId   | yes                                      | owner-scoping (BR-13, §3.2.3, §18.7)                                                                                                                                                                                                                                                                                                                                                                                         |
+| `report`                  | ObjectId   | yes                                      | the owning report — plain-model-name reference field (§9.3); unique + sparse: the proven 1:1 edge (§17.3, §21.3); written together with the report's `transcription` ref in one session (§23.4)                                                                                                                                                                                                                              |
+| `raw`                     | String     | yes (null until transcription completes) | the **merged STT result** of all the report's clips, written at transcription completion; rewritten **only by STT re-runs** (new takes, re-transcription — §23.4); never by content edits (BR-11, §18.7); the §16.4 `data.transcription` values merged here (§12.4 stage 3)                                                                                                                                                  |
+| `latest`                  | String     | yes (null until transcription completes) | the single current-content slot, initialized equal to `raw` at creation (§18.7); **dual-phase**: the editable story pre-generation, the generated report content from generation onward; review edits overwrite it (§54), generation overwrites it with the report body (§34.4), re-transcription rewrites both (§23.4), and one-click restore copies `raw` into it — single-undo, no version chain (ADR-005 retired, §14.3) |
+| `language`                | String     | yes (default `am`)                       | the STT language of the transcription — member of `LANGUAGE_CODES` (§11.4); `am` active, `om`/`ti` reserved and not activated (§7.7); the §16.4 `request_data.language_code` echoed here                                                                                                                                                                                                                                     |
+| `stt.requestId`           | String     | no (null if unknown)                     | the Addis AI request correlation id from `usage_metadata.requestId` (§16.4) — persisted per the §16.4 permission (ADR-019 audit); provider request ids may be logged (never secrets)                                                                                                                                                                                                                                         |
+| `stt.model`               | String     | no (null if unknown)                     | the Addis voice model actually used (e.g. `አሌፍ-Audio-AM`) — a free provider-native string: the `AI_MODELS` registry (§11.4, §16.2) is the **text-generation** registry only; STT model choice is the §33 pipeline's own, stored here as audit metadata                                                                                                                                                                       |
+| `stt.audios`              | ObjectId[] | no (default `[]`)                        | the **D8 merge ledger** (added 2026-08-20) — the `_id`s of the Audio rows whose clips the current `raw` merge covers; the §33.6 cross-call skip source; server-internal — **excluded from the DTO** (§23.7, D21)                                                                                                                                                                                                             |
+| `createdAt` / `updatedAt` | Date       | auto                                     | §18.2 timestamps                                                                                                                                                                                                                                                                                                                                                                                                             |
 
 No `status` field exists, by design: transcription presence and the
 review lock are expressed exclusively through `REPORT_STATUSES`
@@ -5368,7 +5365,7 @@ domain (§16.1).
 
 - **Owner scope.** `schema.index({ user: 1 })` (§18.3, BR-13).
 - **1:1 edge.** `schema.index({ report: 1 }, { unique: true,
-  sparse: true })` — one transcription per report (§17.3, ADR-030,
+sparse: true })` — one transcription per report (§17.3, ADR-030,
   §21.3).
 - **No TTL.** Exactly one TTL index exists in the spec — Report on
   `archivedAt` (§18.3). Transcription declares none; its
@@ -5530,20 +5527,20 @@ never invoked by any chat path (§7.7).
 
 ### 24.2 Field registry & message contract
 
-| Field | Type | Required | Rule |
-|---|---|---|---|
-| `_id` | ObjectId | auto | the only key; never `id` (§12.11-3) |
-| `user` | ObjectId | yes | owner-scoping (BR-13, §3.2.3, §18.7) |
-| `report` | ObjectId | yes | the owning report — plain-model-name reference field (§9.3); **unique + sparse: one conversation per report** (§17.2) |
-| `reasoning` | String | yes (default `'off'`) | the **standing reasoning effort for every TTT request of this conversation** (S12, 2026-08-18): member of `AI_REASONING_EFFORTS` — the default value is `AI_REASONING_DEFAULT` `'off'` (§11.4); set through the §54/§46.17 reasoning select; consumed by every §34/§35 call (§16.2/§16.6); the per-message `messages[].reasoning` records the effort actually used per turn (§36.4) |
-| `messages` | Array | yes (default `[]`) | the embedded message-document list — each entry is `{ role, content, provider, model, reasoning, createdAt }` (§18.7); empty until the first saved turn (§36) |
-| `messages[].role` | String | yes | member of `MESSAGE_ROLES` (`system` \| `user` \| `assistant`, §11.4) — schema enum constrained to the constant (§18.2); the §16.4 `conversation_history` projection passes only `user`/`assistant` entries (§16.4) |
-| `messages[].content` | String | yes | the message text — Amharic, English, or mixed (content surface, §7.6); never logged verbatim (§9.5) |
-| `messages[].provider` | String | yes | member of `AI_PROVIDERS` (§11.4) — the provider that produced this turn (§16.2); different providers may serve different turns (initial generation vs corrections, ADR-014, §16.2) |
-| `messages[].model` | String | yes | a registry member id of `AI_MODELS` for the text-generation provider in use (§11.4, §16.2); validated against the registry by §36/§29 — a non-member is rejected 422, never stored |
-| `messages[].reasoning` | String | yes | member of `AI_REASONING_EFFORTS` (§11.4, §16.2, §16.4) — the effort governing this turn; the Gemini/NVIDIA mapping and the Addis ignore-rule are §16.4's |
-| `messages[].createdAt` | Date | auto (subdoc) | per-message timestamp; reads re-merge chronologically (§18.7, §16.4) |
-| `createdAt` / `updatedAt` | Date | auto | §18.2 timestamps |
+| Field                     | Type     | Required              | Rule                                                                                                                                                                                                                                                                                                                                                                                |
+| ------------------------- | -------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `_id`                     | ObjectId | auto                  | the only key; never `id` (§12.11-3)                                                                                                                                                                                                                                                                                                                                                 |
+| `user`                    | ObjectId | yes                   | owner-scoping (BR-13, §3.2.3, §18.7)                                                                                                                                                                                                                                                                                                                                                |
+| `report`                  | ObjectId | yes                   | the owning report — plain-model-name reference field (§9.3); **unique + sparse: one conversation per report** (§17.2)                                                                                                                                                                                                                                                               |
+| `reasoning`               | String   | yes (default `'off'`) | the **standing reasoning effort for every TTT request of this conversation** (S12, 2026-08-18): member of `AI_REASONING_EFFORTS` — the default value is `AI_REASONING_DEFAULT` `'off'` (§11.4); set through the §54/§46.17 reasoning select; consumed by every §34/§35 call (§16.2/§16.6); the per-message `messages[].reasoning` records the effort actually used per turn (§36.4) |
+| `messages`                | Array    | yes (default `[]`)    | the embedded message-document list — each entry is `{ role, content, provider, model, reasoning, createdAt }` (§18.7); empty until the first saved turn (§36)                                                                                                                                                                                                                       |
+| `messages[].role`         | String   | yes                   | member of `MESSAGE_ROLES` (`system` \| `user` \| `assistant`, §11.4) — schema enum constrained to the constant (§18.2); the §16.4 `conversation_history` projection passes only `user`/`assistant` entries (§16.4)                                                                                                                                                                  |
+| `messages[].content`      | String   | yes                   | the message text — Amharic, English, or mixed (content surface, §7.6); never logged verbatim (§9.5)                                                                                                                                                                                                                                                                                 |
+| `messages[].provider`     | String   | yes                   | member of `AI_PROVIDERS` (§11.4) — the provider that produced this turn (§16.2); different providers may serve different turns (initial generation vs corrections, ADR-014, §16.2)                                                                                                                                                                                                  |
+| `messages[].model`        | String   | yes                   | a registry member id of `AI_MODELS` for the text-generation provider in use (§11.4, §16.2); validated against the registry by §36/§29 — a non-member is rejected 422, never stored                                                                                                                                                                                                  |
+| `messages[].reasoning`    | String   | yes                   | member of `AI_REASONING_EFFORTS` (§11.4, §16.2, §16.4) — the effort governing this turn; the Gemini/NVIDIA mapping and the Addis ignore-rule are §16.4's                                                                                                                                                                                                                            |
+| `messages[].createdAt`    | Date     | auto (subdoc)         | per-message timestamp; reads re-merge chronologically (§18.7, §16.4)                                                                                                                                                                                                                                                                                                                |
+| `createdAt` / `updatedAt` | Date     | auto                  | §18.2 timestamps                                                                                                                                                                                                                                                                                                                                                                    |
 
 Explicitly absent: `reasoning_content` (or any reasoning text) is
 **never stored** (§16.4 — provider reasoning output is not surfaced to
@@ -5558,11 +5555,11 @@ from first turn to cascade.
 
 - **Owner scope.** `schema.index({ user: 1 })` (§18.3, BR-13).
 - **One-per-report edge.** `schema.index({ report: 1 },
-  { unique: true, sparse: true })` — the proven §17.2/§17.3
+{ unique: true, sparse: true })` — the proven §17.2/§17.3
   one-conversation-per-report key. The same index serves the
   per-report conversation read used by §36/§55.
 - **Chronology.** `schema.index({ report: 1,
-  'messages.createdAt': 1 })` covers ordered message reads; the
+'messages.createdAt': 1 })` covers ordered message reads; the
   chronological re-merge rule is a read convention (§18.7), not a
   stored order field.
 - **No TTL.** Exactly one TTL index exists in the spec (§18.3);
@@ -5686,18 +5683,18 @@ the captured values can never go stale).
 
 ### 24A.2 Field registry & per-type contract
 
-| Field | Type | Required | Rule |
-|---|---|---|---|
-| `_id` | ObjectId | auto | the only key; never `id` (§12.11-3) |
-| `user` | ObjectId | yes | owner-scoping (BR-13, §3.2.3, §18.7) |
-| `report` | ObjectId | yes | the owning report — plain-model-name reference field (§9.3); set at generation, never moved (§34.6) |
-| `branch` | ObjectId (ref Branch) | yes | the report's branch, **captured at generation** (§21.7) — the item-level branch key of the §38 filtering contract; branch removal is refused while items reference it (§20/§30/§62) |
-| `date` | Date | yes | the report's `date`, **captured at generation** — UTC midnight (§21.2/§29); the item-level date key of the §38 rollups |
-| `type` | String | yes | member of `ITEM_TYPES` (§11.4) — `activity`, `issue`, or `comment`; written at generation, never changed |
-| `text` | String | no (null only for `comment`) | the item's report wording (§8.4 — the rewritten line); required unless `type === 'comment'` (a comment may be `null` when no opinion was voiced, §6.10 edge 6); never edited per-row — text changes flow through the editor/corrections (Modes 1–3), which never touch item rows (§35) |
-| `status` | String | no (null only for `comment`) | per-type member of `ITEM_STATUSES` (§11.4) validated by `ITEM_STATUSES_BY_TYPE` (§29): `activity` → `completed` (default) or `in_progress`; `issue` → `reported` (default), `in_progress`, or `completed`; `comment` → **null only** (no status exists for comments, §6.10); schema-level validator enforces the per-type set at write time (§24A.3, §29) |
-| `rating` | Number | no (null) | `null` OR an integer 0–5 **and** `type === 'comment'` (schema-level validator; §6.10); no rating voiced = `null` |
-| `createdAt` / `updatedAt` | Date | auto | §18.2 timestamps |
+| Field                     | Type                  | Required                     | Rule                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------------- | --------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `_id`                     | ObjectId              | auto                         | the only key; never `id` (§12.11-3)                                                                                                                                                                                                                                                                                                                       |
+| `user`                    | ObjectId              | yes                          | owner-scoping (BR-13, §3.2.3, §18.7)                                                                                                                                                                                                                                                                                                                      |
+| `report`                  | ObjectId              | yes                          | the owning report — plain-model-name reference field (§9.3); set at generation, never moved (§34.6)                                                                                                                                                                                                                                                       |
+| `branch`                  | ObjectId (ref Branch) | yes                          | the report's branch, **captured at generation** (§21.7) — the item-level branch key of the §38 filtering contract; branch removal is refused while items reference it (§20/§30/§62)                                                                                                                                                                       |
+| `date`                    | Date                  | yes                          | the report's `date`, **captured at generation** — UTC midnight (§21.2/§29); the item-level date key of the §38 rollups                                                                                                                                                                                                                                    |
+| `type`                    | String                | yes                          | member of `ITEM_TYPES` (§11.4) — `activity`, `issue`, or `comment`; written at generation, never changed                                                                                                                                                                                                                                                  |
+| `text`                    | String                | no (null only for `comment`) | the item's report wording (§8.4 — the rewritten line); required unless `type === 'comment'` (a comment may be `null` when no opinion was voiced, §6.10 edge 6); never edited per-row — text changes flow through the editor/corrections (Modes 1–3), which never touch item rows (§35)                                                                    |
+| `status`                  | String                | no (null only for `comment`) | per-type member of `ITEM_STATUSES` (§11.4) validated by `ITEM_STATUSES_BY_TYPE` (§29): `activity` → `completed` (default) or `in_progress`; `issue` → `reported` (default), `in_progress`, or `completed`; `comment` → **null only** (no status exists for comments, §6.10); schema-level validator enforces the per-type set at write time (§24A.3, §29) |
+| `rating`                  | Number                | no (null)                    | `null` OR an integer 0–5 **and** `type === 'comment'` (schema-level validator; §6.10); no rating voiced = `null`                                                                                                                                                                                                                                          |
+| `createdAt` / `updatedAt` | Date                  | auto                         | §18.2 timestamps                                                                                                                                                                                                                                                                                                                                          |
 
 Defaults (`completed` for activities, `reported` for issues) are
 written by **generation**, never by the schema (§6.10). The status is
@@ -5719,15 +5716,15 @@ this table is persisted.
 - **Report join.** `schema.index({ user: 1, report: 1 })` — serves
   the report-detail DTO join (§31.6/§50, `withContent`).
 - **Branch–date–type–status.** `schema.index({ user: 1, branch: 1,
-  date: 1, type: 1, status: 1 })` — serves the §38 filtering contract
+date: 1, type: 1, status: 1 })` — serves the §38 filtering contract
   (`GET /analytics/items?branch&type&status&date…` — canonical
   path, §38.2) and the §49/§56
   rolls.
 - **Type–status–date.** `schema.index({ user: 1, type: 1, status: 1,
-  date: 1 })` — serves the §49 dashboard counts (status distribution
+date: 1 })` — serves the §49 dashboard counts (status distribution
   per item type) and the §38 export queries.
 - **One comment per report.** `schema.index({ report: 1 }, { unique:
-  true, partialFilterExpression: { type: 'comment' } })` — at most one
+true, partialFilterExpression: { type: 'comment' } })` — at most one
   comment row per report (§6.10); uniqueness proven by the format
   itself (§6.3 field 7).
 - **Validation contract (§18.8, §29).** Schema-level validators are
@@ -6124,11 +6121,11 @@ amendment (this list is closed).
 Three tiers from `RATE_LIMIT_*` constants (§11.3); every endpoint
 belongs to exactly one tier; the health endpoint is exempt:
 
-| Tier | Window | Max | Applied to |
-|---|---|---|---|
-| global | `RATE_LIMIT_GLOBAL_WINDOW_MIN` (15 min) | `RATE_LIMIT_GLOBAL_MAX` (100) | all non-auth, non-AI endpoints — branches, reports read/write, audio metadata, exports, analytics, search, mock |
-| auth | `RATE_LIMIT_AUTH_WINDOW_MIN` (15 min) | `RATE_LIMIT_AUTH_MAX` (20) | `auth/*` endpoints (§28) |
-| ai | `RATE_LIMIT_AI_WINDOW_MIN` (1 min) | `RATE_LIMIT_AI_MAX` (10) | generation (§34), correction (§35), chat append (§36), the STT write `PUT …/transcription` (§33.8) — the provider-calling endpoints; **method-aware**: the conversation READ `GET /reports/:reportId/chat` is global (§36.3), and only `POST …/chat/messages` is ai — the `isTieredPath` rule (middleware/rateLimit.js) keys the §33.8 PUT and the §36.7 POST on their methods |
+| Tier   | Window                                  | Max                           | Applied to                                                                                                                                                                                                                                                                                                                                                                     |
+| ------ | --------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| global | `RATE_LIMIT_GLOBAL_WINDOW_MIN` (15 min) | `RATE_LIMIT_GLOBAL_MAX` (100) | all non-auth, non-AI endpoints — branches, reports read/write, audio metadata, exports, analytics, search, mock                                                                                                                                                                                                                                                                |
+| auth   | `RATE_LIMIT_AUTH_WINDOW_MIN` (15 min)   | `RATE_LIMIT_AUTH_MAX` (20)    | `auth/*` endpoints (§28)                                                                                                                                                                                                                                                                                                                                                       |
+| ai     | `RATE_LIMIT_AI_WINDOW_MIN` (1 min)      | `RATE_LIMIT_AI_MAX` (10)      | generation (§34), correction (§35), chat append (§36), the STT write `PUT …/transcription` (§33.8) — the provider-calling endpoints; **method-aware**: the conversation READ `GET /reports/:reportId/chat` is global (§36.3), and only `POST …/chat/messages` is ai — the `isTieredPath` rule (middleware/rateLimit.js) keys the §33.8 PUT and the §36.7 POST on their methods |
 
 Violation → 429 `TOO_MANY_REQUESTS` through the standard error
 envelope (ADR-016 shape, §27.5). The AI tier caps provider
@@ -6143,7 +6140,7 @@ tier).
   `data` = the DTO (§27.4) or `null`. Errors: `success: false`,
   `message` = user-facing text, `data: null` (§27.5).
 - **Paginated list data** (ADR-034): `data: { docs, page, limit,
-  totalDocs, totalPages }` via `mongoose-paginate-v2` — `docs`
+totalDocs, totalPages }` via `mongoose-paginate-v2` — `docs`
   is a `docs` array **not** named `data` (the transform layer
   maps the plugin output), defaults `PAGINATION_DEFAULT_PAGE` (1)
   / `PAGINATION_DEFAULT_LIMIT` (10), max `PAGINATION_MAX_LIMIT`
@@ -6297,14 +6294,14 @@ BR-13 require one authoritative identity contract.
 
 ### 28.3 Endpoints (all under `/api/v1/auth`, auth tier §27.3)
 
-| Method+Path | Auth | Request | Success | Errors |
-|---|---|---|---|---|
-| `POST /auth/register` | none | `{ email, password }` | 201 `{ data: { user: UserDto } }` — **no cookies set, no auto-login** (locked decision 9, §41.2): the client redirects to `/login` with the "Account created" toast (§60.6) | 409 duplicate email; 422 validation |
-| `POST /auth/login` | none | `{ email, password }` | 200 `{ data: { user: UserDto } }` + cookies | 401 invalid credentials (identical message for unknown email/ wrong password — no user enumeration) |
-| `POST /auth/refresh` | refresh cookie | — | 200 `{ data: { user: UserDto } }` + rotated refresh cookie | 401 expired/absent/unusable refresh token |
-| `POST /auth/logout` | optional | — | 200 `{ success: true, message, data: null }`; clears both cookies | — |
-| `PATCH /auth/profile` | access | `{ position?, firstName?, lastName? }` or multipart (`avatar`) | 200 `{ data: { user: UserDto } }` (fresh DTO) | 422 validation; 401 |
-| `GET /auth/avatar` | access | — | 200 — the avatar image stream (`Content-Type` from `AVATAR_ALLOWED_MIME_TYPES`) | 401; 404 no avatar |
+| Method+Path           | Auth           | Request                                                        | Success                                                                                                                                                                     | Errors                                                                                              |
+| --------------------- | -------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `POST /auth/register` | none           | `{ email, password }`                                          | 201 `{ data: { user: UserDto } }` — **no cookies set, no auto-login** (locked decision 9, §41.2): the client redirects to `/login` with the "Account created" toast (§60.6) | 409 duplicate email; 422 validation                                                                 |
+| `POST /auth/login`    | none           | `{ email, password }`                                          | 200 `{ data: { user: UserDto } }` + cookies                                                                                                                                 | 401 invalid credentials (identical message for unknown email/ wrong password — no user enumeration) |
+| `POST /auth/refresh`  | refresh cookie | —                                                              | 200 `{ data: { user: UserDto } }` + rotated refresh cookie                                                                                                                  | 401 expired/absent/unusable refresh token                                                           |
+| `POST /auth/logout`   | optional       | —                                                              | 200 `{ success: true, message, data: null }`; clears both cookies                                                                                                           | —                                                                                                   |
+| `PATCH /auth/profile` | access         | `{ position?, firstName?, lastName? }` or multipart (`avatar`) | 200 `{ data: { user: UserDto } }` (fresh DTO)                                                                                                                               | 422 validation; 401                                                                                 |
+| `GET /auth/avatar`    | access         | —                                                              | 200 — the avatar image stream (`Content-Type` from `AVATAR_ALLOWED_MIME_TYPES`)                                                                                             | 401; 404 no avatar                                                                                  |
 
 No `GET /auth/me` (client hydration comes from redux-persist —
 owner directive 2026-08-19; there is no boot-probe, §42) and no
@@ -6509,7 +6506,7 @@ field messages in the details).
 - One chain per domain: `validators/<domain>.validator.js`
   (kebab-case), imported by the §30–§39 route modules, mounted
   **before** the domain controller (`router.post('/', chain,
-  validate(), controller)`).
+validate(), controller)`).
 - Rules reference `<entity>Id` params (`:reportId` etc.,
   §12.11-1), sanitize inputs (escape HTML in text fields per
   §61 policy — validators are also the sanitization gate), and
@@ -6591,14 +6588,15 @@ the reference discipline (BR-14) starts here.
 
 `GET /branches` (access, global tier §27.3) — paginated
 (§27.6). Filters:
+
 - `isArchived` **absent or `false`** → **active only** (default,
   BR-14 semantic: archived hidden unless explicitly asked);
   `isArchived=true` → archived only. Query items: `page`,
   `limit`, `sort` (`name` asc default), `isArchived`.
 - Response: §27.4 envelope with `data: { docs, page, limit,
-  totalDocs, totalPages }`; each `docs` item is the BranchDto:
+totalDocs, totalPages }`; each `docs` item is the BranchDto:
   `{ _id, user, name, location, isArchived, archivedAt,
-  createdAt, updatedAt }` — the model's serialized surface
+createdAt, updatedAt }` — the model's serialized surface
   (§27.4), no additions.
 - Errors: 422 invalid filter values; 401 unauthenticated.
 
@@ -6632,7 +6630,13 @@ found for this user).
   "message": "Branch details",
   "data": {
     "branch": { "…": "BranchDto" },
-    "reports": { "docs": [ { "…": "ReportListDto" } ], "page": 1, "limit": 10, "totalDocs": 3, "totalPages": 1 },
+    "reports": {
+      "docs": [{ "…": "ReportListDto" }],
+      "page": 1,
+      "limit": 10,
+      "totalDocs": 3,
+      "totalPages": 1
+    },
     "analytics": {
       "reportsTotal": 3,
       "reportsThisMonth": 2,
@@ -6645,11 +6649,11 @@ found for this user).
       "openIssues": 1,
       "activitiesCompleted": 4,
       "commentCount": 1,
-      "issuesTrend": [ { "date": "2026-08-19", "count": 1 } ]
+      "issuesTrend": [{ "date": "2026-08-19", "count": 1 }]
     },
     "items": {
-      "activities": [ { "…": "ItemDto" } ],
-      "issues": [ { "…": "ItemDto" } ],
+      "activities": [{ "…": "ItemDto" }],
+      "issues": [{ "…": "ItemDto" }],
       "comments": []
     }
   }
@@ -6730,16 +6734,16 @@ row removal happens only in the sweeper after
 
 ### 30.8 Endpoints matrix
 
-| Method+Path | Auth | Request | Success | Errors |
-|---|---|---|---|---|
-| `GET /branches` | access | query `{ page, limit, sort, isArchived }` | 200 paginated BranchDtos | 401, 422 |
-| `GET /branches/:branchId` | access | — | 200 BranchDto | 401, 404 |
-| `GET /branches/:branchId/detail` | access | query `{ page, limit }` | 200 aggregate (§30.2.1) | 401, 404 |
-| `POST /branches` | access | `{ name, location }` | 201 BranchDto | 400/422 |
-| `PATCH /branches/:branchId` | access | `{ name?, location? }` | 200 BranchDto | 400/422, 404 |
-| `POST /branches/:branchId/archive` | access | — | 200 BranchDto | 401, 404, 409 |
-| `POST /branches/:branchId/restore` | access | — | 200 BranchDto | 401, 404, 409 |
-| `DELETE /branches/:branchId` | access | — | 200 (archived→retention) | 401, 404, 409 |
+| Method+Path                        | Auth   | Request                                   | Success                  | Errors        |
+| ---------------------------------- | ------ | ----------------------------------------- | ------------------------ | ------------- |
+| `GET /branches`                    | access | query `{ page, limit, sort, isArchived }` | 200 paginated BranchDtos | 401, 422      |
+| `GET /branches/:branchId`          | access | —                                         | 200 BranchDto            | 401, 404      |
+| `GET /branches/:branchId/detail`   | access | query `{ page, limit }`                   | 200 aggregate (§30.2.1)  | 401, 404      |
+| `POST /branches`                   | access | `{ name, location }`                      | 201 BranchDto            | 400/422       |
+| `PATCH /branches/:branchId`        | access | `{ name?, location? }`                    | 200 BranchDto            | 400/422, 404  |
+| `POST /branches/:branchId/archive` | access | —                                         | 200 BranchDto            | 401, 404, 409 |
+| `POST /branches/:branchId/restore` | access | —                                         | 200 BranchDto            | 401, 404, 409 |
+| `DELETE /branches/:branchId`       | access | —                                         | 200 (archived→retention) | 401, 404, 409 |
 
 **Contract JSON** (folded from the route-contract review,
 2026-08-19): BranchDto is `{ _id, user, name, location,
@@ -6757,7 +6761,7 @@ isArchived, archivedAt, createdAt, updatedAt }`.
 201: `{ "success": true, "message": "Branch created", "data":
 BranchDto }`. Validation: `name` 1..100 trimmed, `location`
 1..200 (§30.3); **duplicate names are allowed** (no unique
- index, §20 — there is no 409 on create; the draft contract's
+index, §20 — there is no 409 on create; the draft contract's
 409 was folded away against §30.3/§30.7).
 
 `PATCH /branches/:branchId` — 200: `{ "success": true, "message":
@@ -6909,14 +6913,14 @@ States = `REPORT_STATUSES` order. The table below **is the only
 transition authority** — §51/§52 UI actions reuse it identically
 (BR-06 note); services and validators never hold their own copy.
 
-| From | To | Guard / trigger | Owner |
-|---|---|---|---|
-| `draft` | `audio_attached` | first clip uploaded (§32) | §32 |
-| `audio_attached` | `transcribed` | the report's Transcription row exists with `raw` set (§33) | §33 |
-| `transcribed` | `generated` | generation completed: transcription `latest` written, Item rows persisted (§34.6) — **terminal**; regeneration keeps the status | §34 |
-| `generated` | *(none)* | forward-locked; content stays editable via §35/§31.6 (BR-10); re-transcription, audio add/remove, and capture edits are frozen at `generated` (BR-12 end, §21.7, §31.8) — corrections are the §35/§54 Modes 1–3 path | §31/§35 |
-| `audio_attached` | `draft` | **last audio deleted** (single explicit backward transition, ADR-003) | §32/§31 |
-| `transcribed` | `audio_attached` | **any audio deleted** — the merged transcription row cascades and the report's `transcription` ref clears (§22.4/§23.4); draft if it was the last audio | §32/§31 |
+| From             | To               | Guard / trigger                                                                                                                                                                                                      | Owner   |
+| ---------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `draft`          | `audio_attached` | first clip uploaded (§32)                                                                                                                                                                                            | §32     |
+| `audio_attached` | `transcribed`    | the report's Transcription row exists with `raw` set (§33)                                                                                                                                                           | §33     |
+| `transcribed`    | `generated`      | generation completed: transcription `latest` written, Item rows persisted (§34.6) — **terminal**; regeneration keeps the status                                                                                      | §34     |
+| `generated`      | _(none)_         | forward-locked; content stays editable via §35/§31.6 (BR-10); re-transcription, audio add/remove, and capture edits are frozen at `generated` (BR-12 end, §21.7, §31.8) — corrections are the §35/§54 Modes 1–3 path | §31/§35 |
+| `audio_attached` | `draft`          | **last audio deleted** (single explicit backward transition, ADR-003)                                                                                                                                                | §32/§31 |
+| `transcribed`    | `audio_attached` | **any audio deleted** — the merged transcription row cascades and the report's `transcription` ref clears (§22.4/§23.4); draft if it was the last audio                                                              | §32/§31 |
 
 **Guard principles:** never skip states forward except the listed
 steps; no implicit rewind on edits (BR-10 — edits never rewind);
@@ -7000,7 +7004,7 @@ content-changing actions; read-only views still open).
     response `data: { items: [ItemDto, …] }` (C7 — distinct from
     §38.2's paginated `docs` shape).
   - `PATCH /reports/:reportId/items/:itemId` — `{ status?,
-    rating? }`: per-type validation via `ITEM_STATUSES_BY_TYPE`
+rating? }`: per-type validation via `ITEM_STATUSES_BY_TYPE`
     (§29 — fetch row, validate manually: `status` must be a
     member of the type's set, any direction; `rating` only for
     `comment`, integer 0–5 or `null`); 200 ItemDto; 404 unknown/
@@ -7054,23 +7058,23 @@ content-changing actions; read-only views still open).
 
 ### 31.9 Endpoints matrix (Report domain)
 
-| Method+Path | Auth | Request | Success | Errors |
-|---|---|---|---|---|
-| `POST /reports` | access | `{ branch, date?, clockIn, clockOut, visits }` (visits ≥ 1, main-locked at [0]) | 201 ReportDto | 401, 422 |
-| `GET /reports` | access | query filters + pagination | 200 list | 401, 422 |
-| `GET /reports/:reportId` | access | `?withContent` | 200 ReportDto | 401, 404 |
-| `PATCH /reports/:reportId` | access | `{ date?, clockIn?, clockOut?, branch? }` | 200 | 404, 422, 403 (generated) |
-| `PUT /reports/:reportId/visits` | access | visits block (main-locked at [0], day clock pairs, OQ-002 §6.3) | 200 | 404, 422, 403 (generated) |
-| `PUT /reports/:reportId/visits/:visitIndex` | access | visit fields | 200 | 404, 422, 403 (generated / index 0 locked) |
-| `DELETE /reports/:reportId/visits/:visitIndex` | access | — | 200 | 404, 403 (generated / index 0 locked) |
-| `GET /reports/:reportId/items` | access | — | 200 `{ items: [...] }` | 401, 404 |
-| `PATCH /reports/:reportId/items/:itemId` | access | `{ status?, rating? }` | 200 ItemDto | 404, 422 |
-| `POST /reports/:reportId/generations` | access (ai tier §27.3) | — | 200 ReportDetailDto with generated `latest` + `items` | 404, 403 (regen gate), 502 (providers) |
-| `PATCH /reports/:reportId/content` | access | content replaced | 200 `{ content }` | 404, 422 |
-| `PUT /reports/:reportId/content` | access | — (revert: replace `latest` with `raw`) | 200 `{ content }` | 404 |
-| `POST /reports/:reportId/corrections` | access | instruction or multipart clip (optional provider, §35.2) | 200 corrected snapshot (ephemeral candidate) | 404, 502 (providers) |
-| `POST /reports/:reportId/archive` / `restore` | access | — | 200 | 404, 409 |
-| `DELETE /reports/:reportId` | access | — | 200 (archived→retention) | 404, 409 |
+| Method+Path                                    | Auth                   | Request                                                                         | Success                                               | Errors                                     |
+| ---------------------------------------------- | ---------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------ |
+| `POST /reports`                                | access                 | `{ branch, date?, clockIn, clockOut, visits }` (visits ≥ 1, main-locked at [0]) | 201 ReportDto                                         | 401, 422                                   |
+| `GET /reports`                                 | access                 | query filters + pagination                                                      | 200 list                                              | 401, 422                                   |
+| `GET /reports/:reportId`                       | access                 | `?withContent`                                                                  | 200 ReportDto                                         | 401, 404                                   |
+| `PATCH /reports/:reportId`                     | access                 | `{ date?, clockIn?, clockOut?, branch? }`                                       | 200                                                   | 404, 422, 403 (generated)                  |
+| `PUT /reports/:reportId/visits`                | access                 | visits block (main-locked at [0], day clock pairs, OQ-002 §6.3)                 | 200                                                   | 404, 422, 403 (generated)                  |
+| `PUT /reports/:reportId/visits/:visitIndex`    | access                 | visit fields                                                                    | 200                                                   | 404, 422, 403 (generated / index 0 locked) |
+| `DELETE /reports/:reportId/visits/:visitIndex` | access                 | —                                                                               | 200                                                   | 404, 403 (generated / index 0 locked)      |
+| `GET /reports/:reportId/items`                 | access                 | —                                                                               | 200 `{ items: [...] }`                                | 401, 404                                   |
+| `PATCH /reports/:reportId/items/:itemId`       | access                 | `{ status?, rating? }`                                                          | 200 ItemDto                                           | 404, 422                                   |
+| `POST /reports/:reportId/generations`          | access (ai tier §27.3) | —                                                                               | 200 ReportDetailDto with generated `latest` + `items` | 404, 403 (regen gate), 502 (providers)     |
+| `PATCH /reports/:reportId/content`             | access                 | content replaced                                                                | 200 `{ content }`                                     | 404, 422                                   |
+| `PUT /reports/:reportId/content`               | access                 | — (revert: replace `latest` with `raw`)                                         | 200 `{ content }`                                     | 404                                        |
+| `POST /reports/:reportId/corrections`          | access                 | instruction or multipart clip (optional provider, §35.2)                        | 200 corrected snapshot (ephemeral candidate)          | 404, 502 (providers)                       |
+| `POST /reports/:reportId/archive` / `restore`  | access                 | —                                                                               | 200                                                   | 404, 409                                   |
+| `DELETE /reports/:reportId`                    | access                 | —                                                                               | 200 (archived→retention)                              | 404, 409                                   |
 
 **Contract JSON** (folded from the route-contract review,
 2026-08-19; ReportDto is §31.3's serialized surface; report
@@ -7085,8 +7089,16 @@ statuses are the four `REPORT_STATUSES` members).
   "clockIn": "08:30",
   "clockOut": "17:30",
   "visits": [
-    { "branch": "64f1a2b3c4d5e6f7a8b9c0d3", "clockIn": "08:30", "clockOut": "17:30" },
-    { "branch": "64f1a2b3c4d5e6f7a8b9c0d4", "clockIn": "10:00", "clockOut": "12:00" }
+    {
+      "branch": "64f1a2b3c4d5e6f7a8b9c0d3",
+      "clockIn": "08:30",
+      "clockOut": "17:30"
+    },
+    {
+      "branch": "64f1a2b3c4d5e6f7a8b9c0d4",
+      "clockIn": "10:00",
+      "clockOut": "12:00"
+    }
   ]
 }
 ```
@@ -7105,8 +7117,16 @@ statuses are the four `REPORT_STATUSES` members).
     "clockIn": "08:30",
     "clockOut": "17:30",
     "visits": [
-      { "branch": "64f1a2b3c4d5e6f7a8b9c0d3", "clockIn": "08:30", "clockOut": "17:30" },
-      { "branch": "64f1a2b3c4d5e6f7a8b9c0d4", "clockIn": "10:00", "clockOut": "12:00" }
+      {
+        "branch": "64f1a2b3c4d5e6f7a8b9c0d3",
+        "clockIn": "08:30",
+        "clockOut": "17:30"
+      },
+      {
+        "branch": "64f1a2b3c4d5e6f7a8b9c0d4",
+        "clockIn": "10:00",
+        "clockOut": "12:00"
+      }
     ],
     "status": "draft",
     "transcription": null,
@@ -7126,7 +7146,10 @@ statuses are the four `REPORT_STATUSES` members).
   "message": "Check the highlighted fields",
   "data": null,
   "details": [
-    { "field": "visits[0].branch", "message": "The main branch must be the first visit" }
+    {
+      "field": "visits[0].branch",
+      "message": "The main branch must be the first visit"
+    }
   ]
 }
 ```
@@ -7136,8 +7159,16 @@ statuses are the four `REPORT_STATUSES` members).
 ```json
 {
   "visits": [
-    { "branch": "64f1a2b3c4d5e6f7a8b9c0d3", "clockIn": "08:30", "clockOut": "17:30" },
-    { "branch": "64f1a2b3c4d5e6f7a8b9c0d5", "clockIn": "14:00", "clockOut": "15:30" }
+    {
+      "branch": "64f1a2b3c4d5e6f7a8b9c0d3",
+      "clockIn": "08:30",
+      "clockOut": "17:30"
+    },
+    {
+      "branch": "64f1a2b3c4d5e6f7a8b9c0d5",
+      "clockIn": "14:00",
+      "clockOut": "15:30"
+    }
   ]
 }
 ```
@@ -7164,13 +7195,14 @@ the main lock (§31.5).
 {
   "success": true,
   "message": "Report items",
-  "data": { "items": [ { "…": "ItemDto" } ] }
+  "data": { "items": [{ "…": "ItemDto" }] }
 }
 ```
 
 `PATCH /reports/:reportId/content` — request `{ "content":
 "<html>…corrected full content…</html>" }`; 200: `{ "success":
 true, "message": "Content saved", "data": { "content": "<html>…
+
 </html>" } }` (allowed at every status incl. `generated`, §31.6
 BR-10); 422 empty/over cap.
 
@@ -7275,7 +7307,7 @@ member). Rules:
   report sits at `generated` (BR-12, §31.4) — audio addition is
   not a post-generation path.
 - Response 201: AudioDto — `{ _id, report, mimeType,
-  sizeBytes, durationSec, createdAt, updatedAt }` (all fields,
+sizeBytes, durationSec, createdAt, updatedAt }` (all fields,
   no `filePath`). First clip of the report triggers
   `draft → audio_attached` (§31.4, §32 session).
 - `video` clips rejected; silent `audio/webm` uploads accepted
@@ -7342,13 +7374,13 @@ the §51.4 confirm dialog).
 
 ### 32.7 Endpoints matrix
 
-| Method+Path | Auth | Request | Success | Errors |
-|---|---|---|---|---|
+| Method+Path                     | Auth   | Request                       | Success      | Errors                                                                                     |
+| ------------------------------- | ------ | ----------------------------- | ------------ | ------------------------------------------------------------------------------------------ |
 | `POST /reports/:reportId/clips` | access | multipart `clip` + `language` | 201 AudioDto | 401, 404 (report), 403 (generated), 422 (MIME/size/duration), 413 via multer → 422 mapping |
-| `GET /reports/:reportId/clips` | access | — | 200 list | 401, 404 (report) |
-| `GET /audios/:audioId` | access | — | 200 AudioDto | 401, 404 |
-| `GET /audios/:audioId/play` | access | — | 200 stream | 401, 403, 404 |
-| `DELETE /audios/:audioId` | access | — | 200 | 401, 403 (generated), 404 |
+| `GET /reports/:reportId/clips`  | access | —                             | 200 list     | 401, 404 (report)                                                                          |
+| `GET /audios/:audioId`          | access | —                             | 200 AudioDto | 401, 404                                                                                   |
+| `GET /audios/:audioId/play`     | access | —                             | 200 stream   | 401, 403, 404                                                                              |
+| `DELETE /audios/:audioId`       | access | —                             | 200          | 401, 403 (generated), 404                                                                  |
 
 **Contract JSON** (folded from the route-contract review,
 2026-08-19): AudioDto is `{ _id, report, mimeType, sizeBytes,
@@ -7525,7 +7557,7 @@ fresh TranscriptionDto.
 - Chunk-level failure: report still moves to `transcribed` only
   when all chunks succeeded; otherwise the report stays pending
   and the response returns `data: { completed, failed:
-  [{ audioId, reason }] }`; the client's §51.4/§54 surface
+[{ audioId, reason }] }`; the client's §51.4/§54 surface
   shows the retry affordance (the endpoint can be re-called —
   only failed/pending audios re-run; spans are idempotent).
 - **Granularity is per-audio:** `completed` counts the audios
@@ -7543,11 +7575,11 @@ fresh TranscriptionDto.
 
 ### 33.8 Endpoints matrix
 
-| Method+Path | Auth | Tier | Request | Success | Errors |
-|---|---|---|---|---|---|
-| `PUT /reports/:reportId/transcription` | access | ai | — (create-or-replace; idempotent) | 200 TranscriptionDto — on partial chunk failure the response carries `completed`/`failed` progress and the status advances per §31.4 only when all chunks succeeded | 401, 404, 403 (archived/`generated`), 422 (no audios or all already transcribed), 502, 429 |
-| `GET /reports/:reportId/transcription` | access | global | — | 200 TranscriptionDto (`report` ref, `language`, `raw`, `latest`, `stt.*`) | 401, 404 |
-| `POST /reports/:reportId/corrections/transcripts` | access | ai | multipart `clip` + `durationSec` (the round-7 correction-dialog STT, §31.6) | 200 `{ text }` — the transcribed instruction text; the clip is ephemeral, nothing persisted | 401, 404, 403 (archived), 422 (missing clip / MIME / size cap), 502, 429 |
+| Method+Path                                       | Auth   | Tier   | Request                                                                     | Success                                                                                                                                                             | Errors                                                                                     |
+| ------------------------------------------------- | ------ | ------ | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `PUT /reports/:reportId/transcription`            | access | ai     | — (create-or-replace; idempotent)                                           | 200 TranscriptionDto — on partial chunk failure the response carries `completed`/`failed` progress and the status advances per §31.4 only when all chunks succeeded | 401, 404, 403 (archived/`generated`), 422 (no audios or all already transcribed), 502, 429 |
+| `GET /reports/:reportId/transcription`            | access | global | —                                                                           | 200 TranscriptionDto (`report` ref, `language`, `raw`, `latest`, `stt.*`)                                                                                           | 401, 404                                                                                   |
+| `POST /reports/:reportId/corrections/transcripts` | access | ai     | multipart `clip` + `durationSec` (the round-7 correction-dialog STT, §31.6) | 200 `{ text }` — the transcribed instruction text; the clip is ephemeral, nothing persisted                                                                         | 401, 404, 403 (archived), 422 (missing clip / MIME / size cap), 502, 429                   |
 
 **Contract JSON** (folded from the route-contract review,
 2026-08-19): TranscriptionDto is `{ _id, user, report, raw,
@@ -7582,7 +7614,10 @@ advance:
 {
   "success": true,
   "message": "Partial transcription",
-  "data": { "completed": 2, "failed": [ { "audioId": "64f1…", "reason": "provider timeout" } ] }
+  "data": {
+    "completed": 2,
+    "failed": [{ "audioId": "64f1…", "reason": "provider timeout" }]
+  }
 }
 ```
 
@@ -7685,15 +7720,27 @@ Every provider call demands structured JSON (Gemini
 — §16.4). Schema (owned here):
 
 ```json
-{ "report": { "header": "string", "branchSections":
-  [{ "branchName": "string", "activities": ["string"],
-  "unresolvedIssues": ["string"], "generalOpinion": "string" }],
-  "daySummary": "string", "exitTime": "string",
-  "overallAssessment": "string" },
+{
+  "report": {
+    "header": "string",
+    "branchSections": [
+      {
+        "branchName": "string",
+        "activities": ["string"],
+        "unresolvedIssues": ["string"],
+        "generalOpinion": "string"
+      }
+    ],
+    "daySummary": "string",
+    "exitTime": "string",
+    "overallAssessment": "string"
+  },
   "items": {
     "activities": [{ "text": "string" }],
     "issues": [{ "text": "string" }],
-    "comment": { "text": "string|null", "rating": 0 } } }
+    "comment": { "text": "string|null", "rating": 0 }
+  }
+}
 ```
 
 All keys render in the §6 vocabulary; the field semantics follow
@@ -7822,11 +7869,11 @@ behind the §54 components and the §51.5 actions.
 
 ### 35.2 Mode contracts
 
-| Mode | Endpoint (§31.6) | Input | Engine behavior |
-|---|---|---|---|
-| Mode-1 | `PATCH /reports/:reportId/content` | edited full content | no AI — the client's corrected text replaces the transcription's `latest` directly (sanitized §61), allowed at every status incl. `generated` (BR-10) |
-| Mode-2 | `POST /reports/:reportId/corrections` | typed instruction (registry-guided; may name the exact §6.3 field/§6.7 content class) + **optional `provider`** (one of `AI_PROVIDERS`, §11.4 — the chosen §16 provider drives the call; defaults to `addis`) | **target-split contract (S12, 2026-08-18 — "no correction schema"):** against a `transcribed` report (`latest` is plain Amharic prose) the engine returns the **full corrected prose** — no schema, no diff structure (§16.4 carve-out); against a `generated` report it prompts for a **partial edit**: returns only the changed `branchSections[]` slots with the reason (server vocabulary), merged into the candidate the client fills as an editable draft |
-| Mode-3 | the correction dialog records the instruction (round-7: the dialog owns the recorder; the clip rides the STT-only endpoint `POST /reports/:reportId/corrections/transcripts` (§31.6), the transcribed TEXT fills the dialog's instruction field for review, then Apply sends it as a typed instruction — `POST /reports/:reportId/corrections` may still carry a `mode` field for the direct-voice path) | voice-correction clip → §33 STT → instruction text; the multipart may carry the same optional `provider` field | same engine as Mode-2 fed from the transcription; the STT step is shared code with §33 (no second pipeline) |
+| Mode   | Endpoint (§31.6)                                                                                                                                                                                                                                                                                                                                                                                         | Input                                                                                                                                                                                                         | Engine behavior                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mode-1 | `PATCH /reports/:reportId/content`                                                                                                                                                                                                                                                                                                                                                                       | edited full content                                                                                                                                                                                           | no AI — the client's corrected text replaces the transcription's `latest` directly (sanitized §61), allowed at every status incl. `generated` (BR-10)                                                                                                                                                                                                                                                                                                           |
+| Mode-2 | `POST /reports/:reportId/corrections`                                                                                                                                                                                                                                                                                                                                                                    | typed instruction (registry-guided; may name the exact §6.3 field/§6.7 content class) + **optional `provider`** (one of `AI_PROVIDERS`, §11.4 — the chosen §16 provider drives the call; defaults to `addis`) | **target-split contract (S12, 2026-08-18 — "no correction schema"):** against a `transcribed` report (`latest` is plain Amharic prose) the engine returns the **full corrected prose** — no schema, no diff structure (§16.4 carve-out); against a `generated` report it prompts for a **partial edit**: returns only the changed `branchSections[]` slots with the reason (server vocabulary), merged into the candidate the client fills as an editable draft |
+| Mode-3 | the correction dialog records the instruction (round-7: the dialog owns the recorder; the clip rides the STT-only endpoint `POST /reports/:reportId/corrections/transcripts` (§31.6), the transcribed TEXT fills the dialog's instruction field for review, then Apply sends it as a typed instruction — `POST /reports/:reportId/corrections` may still carry a `mode` field for the direct-voice path) | voice-correction clip → §33 STT → instruction text; the multipart may carry the same optional `provider` field                                                                                                | same engine as Mode-2 fed from the transcription; the STT step is shared code with §33 (no second pipeline)                                                                                                                                                                                                                                                                                                                                                     |
 
 ### 35.3 Partial-edit rule (BR-09) & `±`-token protocol
 
@@ -7985,7 +8032,7 @@ responds 200 with `data: { messages: [] }` (empty, not 404).
 - `GET /reports/:reportId/chat` (access, global tier): the
   conversation DTO — `{ _id, user, report, messages }`;
   messages surface exactly `role, content, provider, model,
-  reasoning, createdAt` (§24.2 serialized surface), ordered by
+reasoning, createdAt` (§24.2 serialized surface), ordered by
   `messages.createdAt` (index §24), never by array index. `user`
   and `report` may be included; `content` is rendered sanitized
   client-side (§61).
@@ -8063,10 +8110,10 @@ to the client in prompt form.
 
 ### 36.7 Endpoints matrix
 
-| Method+Path | Auth | Tier | Request | Success | Errors |
-|---|---|---|---|---|---|
-| `GET /reports/:reportId/chat` | access | global | — | 200 `{ data: { _id, user, report, messages } }` (empty allowed) | 401, 404 |
-| `POST /reports/:reportId/chat/messages` | access | ai | `{ content, provider, model, reasoning? }` — `reasoning` optional; absent → the conversation default (§24.2/§36.4) | 201 conversation DTO with appended message | 401, 404, 422, 409 (row race) |
+| Method+Path                             | Auth   | Tier   | Request                                                                                                            | Success                                                         | Errors                        |
+| --------------------------------------- | ------ | ------ | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- | ----------------------------- |
+| `GET /reports/:reportId/chat`           | access | global | —                                                                                                                  | 200 `{ data: { _id, user, report, messages } }` (empty allowed) | 401, 404                      |
+| `POST /reports/:reportId/chat/messages` | access | ai     | `{ content, provider, model, reasoning? }` — `reasoning` optional; absent → the conversation default (§24.2/§36.4) | 201 conversation DTO with appended message                      | 401, 404, 422, 409 (row race) |
 
 **Contract JSON** (folded from the route-contract review,
 2026-08-19): the message surface is exactly `role, content,
@@ -8241,8 +8288,16 @@ PDF formats from the markup; TXT/CSV/XLSX strip it client-side).
     "date": "2026-08-19T00:00:00.000Z",
     "branchName": "Addis — 6 Kilo",
     "visits": [
-      { "branchName": "Addis — 6 Kilo", "clockIn": "08:30", "clockOut": "17:30" },
-      { "branchName": "Addis — Mexico", "clockIn": "10:00", "clockOut": "12:00" }
+      {
+        "branchName": "Addis — 6 Kilo",
+        "clockIn": "08:30",
+        "clockOut": "17:30"
+      },
+      {
+        "branchName": "Addis — Mexico",
+        "clockIn": "10:00",
+        "clockOut": "12:00"
+      }
     ]
   }
 }
@@ -8319,14 +8374,14 @@ the analytics data owner.
 `200 { data: { kpis, charts } }`:
 
 - **kpis** — `{ reportsThisMonth, inProgress, generated,
-  activeBranches, trends? }` where trends (optional object,
+activeBranches, trends? }` where trends (optional object,
   `reportsThisMonthDelta`, `generatedDelta` etc.) may be present
   or absent — §49.3 renders no caption when absent (no invented
   numbers).
 - **charts** — `{ statusDistribution: [{ status: <member of
-  REPORT_STATUSES>, count }], activityByBranch: [{ name, count }
-  ] (top N = 8, ordered desc), issuesTrend: [{ date,
-  count }] }` — issuesTrend counts the user's **issue Item rows**
+REPORT_STATUSES>, count }], activityByBranch: [{ name, count }
+] (top N = 8, ordered desc), issuesTrend: [{ date,
+count }] }` — issuesTrend counts the user's **issue Item rows**
   (§24A) bucketed by `date` for the recent 30 days.
 
 All counts are **personally scoped** (BR-13: `user:
@@ -8369,8 +8424,8 @@ fold, owner directive 2026-08-19.)
         { "status": "transcribed", "count": 3 },
         { "status": "generated", "count": 4 }
       ],
-      "activityByBranch": [ { "name": "Addis — 6 Kilo", "count": 8 } ],
-      "issuesTrend": [ { "date": "2026-08-19", "count": 1 } ]
+      "activityByBranch": [{ "name": "Addis — 6 Kilo", "count": 8 }],
+      "issuesTrend": [{ "date": "2026-08-19", "count": 1 }]
     }
   }
 }
@@ -8417,7 +8472,7 @@ fold, owner directive 2026-08-19.)
   (BR-14: deletion is refused while references exist, §20) — no
   snapshot needed.
 - **issuesTrend** — counting over Item rows with `type:
-  'issue'` (§24A) by `date` for each of
+'issue'` (§24A) by `date` for each of
   the last 30 days; zero-count days are emitted as 0 (the
   series never drops a day, §49.4).
 
@@ -8503,7 +8558,7 @@ the §38.4/§31.3 usage patterns and the endpoint below):
   `visits[].branch` matches a text-matched branch row: the
   service text-searches branches first, then matches reports by
   `$in` on the resolved ObjectIds (`{ user, isArchived: false,
-  $or: [{ branch: { $in } }, { 'visits.branch': { $in } }] }`).
+$or: [{ branch: { $in } }, { 'visits.branch': { $in } }] }`).
 - `date` (§21.2) is a Date and MongoDB `$text` indexes
   string fields only — Date fields are never text-indexed; date
   search is out of scope (chronological access flows through
@@ -8658,8 +8713,8 @@ hard-coded into models (§18.8/§25).
   a 1:1 transcription per transcribed/generated report, Item rows
   on generated fixtures, and a mock conversation.
   Returns `{ data: { seeded: { users,
-  branches, reports, audios, transcriptions, items,
-  conversations } } }`.
+branches, reports, audios, transcriptions, items,
+conversations } } }`.
 - `POST /mock/wipe` (access; development only): deletes the
   caller's own mock rows (session-safe, per user — never other
   users'). Returns counts.
@@ -8826,20 +8881,20 @@ The decisions below are stated once here and applied by the sections
 that reference them. They extend the §12.11 table — those rows stay
 in force (§12.11 rows 1–3, 6–7 bind every Part D section).
 
-| # | Decision | Applied in |
-| - | --- | --- |
-| 1 | The client is a Vite SPA with one entry (`main.jsx`): React 19, MUI 9 community, no SSR, no TypeScript, no Tailwind — per §12.2, §13.6 | §41.3, §42–§59 |
-| 2 | Routes are a **flat array** owned by `main.jsx` via `createBrowserRouter` (ADR-025); every route uses the lazy `Component` form — `element` is never used; no separate routes file unless `main.jsx` becomes unmanageable (§15.5) | §41.3 |
-| 3 | `App.jsx` is the root layout: `AppTheme` + `CssBaseline` + error boundary + toast container + `<Outlet/>` — components render only inside it, never beside it | §41.4 |
-| 4 | Guards: `ProtectedRoute` shows a spinner while auth is initializing, redirects unauthenticated users to `/login` with `state={{ from: location }}`; `PublicRoute` is the inverse and redirects authenticated users to `/dashboard` | §41.5 |
-| 5 | The store lives at `redux/app/store.js`; one slice per domain under `redux/features/`; `features/apiSlice.js` is the single RTK Query descriptor using `injectEndpoints` (ADR-026) | §41.6, §42 |
-| 6 | Cached entities are keyed by `_id` (`selectId: (entity) => entity._id`) — the §9.3/§12.11-3 doctrine | §41.6, §42 |
-| 7 | All server calls carry `credentials: 'include'` (cookie sessions, §28); the browser never holds provider keys or credentials (SC-7, §12.8) | §42 |
-| 8 | Backend errors — including 422 field errors — are surfaced through **toasts**; `setError` is used for client-side rule failures only (react-hook-form), never for server errors (ADR-033, §9.6, §60) | §42, §48–§59 |
-| 9 | Successful registration redirects to `/login` with a success toast ("Account created — please log in"); a created account never auto-enters the app | §48.4 |
-| 10 | Post-login navigation goes to `state.from` when present, else `/dashboard`; the logo navigates to `/dashboard` when authenticated, else `/` | §41.5, §47 |
-| 11 | The registration form collects only `email` and `password`; no name field — `firstName`/`lastName` are extracted by the backend (§19.2, §28) | §48.4 |
-| 12 | Every input element carries a start adornment (§46); submit buttons are `size="small"`, use the MUI `loading` state, and never shrink on flex (§9.6) | §46, §48–§57 |
+| #   | Decision                                                                                                                                                                                                                           | Applied in     |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| 1   | The client is a Vite SPA with one entry (`main.jsx`): React 19, MUI 9 community, no SSR, no TypeScript, no Tailwind — per §12.2, §13.6                                                                                             | §41.3, §42–§59 |
+| 2   | Routes are a **flat array** owned by `main.jsx` via `createBrowserRouter` (ADR-025); every route uses the lazy `Component` form — `element` is never used; no separate routes file unless `main.jsx` becomes unmanageable (§15.5)  | §41.3          |
+| 3   | `App.jsx` is the root layout: `AppTheme` + `CssBaseline` + error boundary + toast container + `<Outlet/>` — components render only inside it, never beside it                                                                      | §41.4          |
+| 4   | Guards: `ProtectedRoute` shows a spinner while auth is initializing, redirects unauthenticated users to `/login` with `state={{ from: location }}`; `PublicRoute` is the inverse and redirects authenticated users to `/dashboard` | §41.5          |
+| 5   | The store lives at `redux/app/store.js`; one slice per domain under `redux/features/`; `features/apiSlice.js` is the single RTK Query descriptor using `injectEndpoints` (ADR-026)                                                 | §41.6, §42     |
+| 6   | Cached entities are keyed by `_id` (`selectId: (entity) => entity._id`) — the §9.3/§12.11-3 doctrine                                                                                                                               | §41.6, §42     |
+| 7   | All server calls carry `credentials: 'include'` (cookie sessions, §28); the browser never holds provider keys or credentials (SC-7, §12.8)                                                                                         | §42            |
+| 8   | Backend errors — including 422 field errors — are surfaced through **toasts**; `setError` is used for client-side rule failures only (react-hook-form), never for server errors (ADR-033, §9.6, §60)                               | §42, §48–§59   |
+| 9   | Successful registration redirects to `/login` with a success toast ("Account created — please log in"); a created account never auto-enters the app                                                                                | §48.4          |
+| 10  | Post-login navigation goes to `state.from` when present, else `/dashboard`; the logo navigates to `/dashboard` when authenticated, else `/`                                                                                        | §41.5, §47     |
+| 11  | The registration form collects only `email` and `password`; no name field — `firstName`/`lastName` are extracted by the backend (§19.2, §28)                                                                                       | §48.4          |
+| 12  | Every input element carries a start adornment (§46); submit buttons are `size="small"`, use the MUI `loading` state, and never shrink on flex (§9.6)                                                                               | §46, §48–§57   |
 
 ### 41.3 Entry composition (`main.jsx`)
 
@@ -8874,20 +8929,20 @@ leaf renders `null` and only bare layout chrome would show).
 
 The route set is decided here and detailed by the page sections:
 
-| Path | Component | Guard | Section |
-| --- | --- | --- | --- |
-| `/` | Landing page | Public (browsable by all; authed sessions see the Logout bar, §41.5) | §48.2 |
-| `/login` | Login page | Public | §48.3 |
-| `/register` | Register page | Public | §48.4 |
-| `/dashboard` | Dashboard page | Protected | §49 |
-| `/reports` | Reports page (list/grid toggle) | Protected | §50 |
-| `/reports/new` | Report Creation Wizard | Protected | §52 |
-| `/reports/:reportId/wizard` | Report Creation Wizard (Edit mode, round-report-step C2) | Protected | §52.3 |
-| `/reports/:reportId` | Report Details page | Protected | §51 |
-| `/branches` | Branches page | Protected | §56 |
-| `/branches/:branchId` | Branch Details page | Protected | §56.5 |
-| `/profile` | Profile page | Protected | §57 |
-| `*` | 404 page | Public | §59 |
+| Path                        | Component                                                | Guard                                                                | Section |
+| --------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------- | ------- |
+| `/`                         | Landing page                                             | Public (browsable by all; authed sessions see the Logout bar, §41.5) | §48.2   |
+| `/login`                    | Login page                                               | Public                                                               | §48.3   |
+| `/register`                 | Register page                                            | Public                                                               | §48.4   |
+| `/dashboard`                | Dashboard page                                           | Protected                                                            | §49     |
+| `/reports`                  | Reports page (list/grid toggle)                          | Protected                                                            | §50     |
+| `/reports/new`              | Report Creation Wizard                                   | Protected                                                            | §52     |
+| `/reports/:reportId/wizard` | Report Creation Wizard (Edit mode, round-report-step C2) | Protected                                                            | §52.3   |
+| `/reports/:reportId`        | Report Details page                                      | Protected                                                            | §51     |
+| `/branches`                 | Branches page                                            | Protected                                                            | §56     |
+| `/branches/:branchId`       | Branch Details page                                      | Protected                                                            | §56.5   |
+| `/profile`                  | Profile page                                             | Protected                                                            | §57     |
+| `*`                         | 404 page                                                 | Public                                                               | §59     |
 
 Routes are kebab-case (§9.3); the only route parameters are
 `:reportId` and `:branchId` (§9.3 — a bare `:id` is never used).
@@ -8929,17 +8984,17 @@ route branches. Their contract:
   `initializing | authenticated | guest`; "guest" is the resolved
   unauthenticated value (the §41.5 enum lock, first enforced at
   P3) — renders `<Navigate to="/login" replace
-  state={{ from: location }} />` (locked decision 4) — the login
+state={{ from: location }} />` (locked decision 4) — the login
   page reads `state.from` for post-login navigation (§48.3). When
   authenticated, renders `<Outlet/>`.
 - **`PublicRoute`.** The inverse — but it gates **Login and
   Register only**: authenticated → `<Navigate to="/dashboard"
-  replace />`; unauthenticated → `<Outlet/>`. Landing (`/`) sits
+replace />`; unauthenticated → `<Outlet/>`. Landing (`/`) sits
   **outside** this guard (its own `PublicLayout` route): it is
   browsable by both guests and authenticated sessions — the
   auth-aware bar then shows the Logout action (§47.2). The
   redirect targets are fixed strings (`/login`, `/dashboard`) —
-  never recomposed by callers; the 401 expiry path that *lands* on
+  never recomposed by callers; the 401 expiry path that _lands_ on
   login is the §42 reauth chain's responsibility, not a guard's.
   Login, and Register are public by lock (decision 4).
 
@@ -9037,7 +9092,7 @@ toast discipline are enforced in exactly one place.
 `features/apiSlice.js` defines exactly one `createApi`:
 
 - `baseQuery` = a wrapper over `fetchBaseQuery({ baseUrl:
-  VITE_API_BASE_URL, credentials: 'include' })` that adds the reauth
+VITE_API_BASE_URL, credentials: 'include' })` that adds the reauth
   chain (§42.3) and the normalization pass (§42.4).
 - `credentials: 'include'` on every call — including public pages —
   because the session lives in httpOnly cookies (§28, §12.7).
@@ -9072,15 +9127,15 @@ The chain is the single owner of session expiry on the client
    redirect** (clearing the slice makes `ProtectedRoute` navigate;
    no full-page reload, so the dev adapter's auto-auth never
    double-hops) — and fail the original request without a toast.
-The expiry landing applies
-    to an **authenticated** session whose credentials just died
-    (authenticated → request → 401 → one retry → on failure,
-    session cleared, landing on `/login`); anonymous and
-    `initializing` requests fail through silently — guests are
-    already gated by §41.5 and never bounce, so public pages do
-    not reload-loop. There is no boot probe (the `GET /auth/me`
-    probe was removed with the endpoint — hydration comes from
-    redux-persist; owner directive 2026-08-19).
+   The expiry landing applies
+   to an **authenticated** session whose credentials just died
+   (authenticated → request → 401 → one retry → on failure,
+   session cleared, landing on `/login`); anonymous and
+   `initializing` requests fail through silently — guests are
+   already gated by §41.5 and never bounce, so public pages do
+   not reload-loop. There is no boot probe (the `GET /auth/me`
+   probe was removed with the endpoint — hydration comes from
+   redux-persist; owner directive 2026-08-19).
 6. **401s are never toasted** — expiry is a silent redirect flow
    (§12.11-2, §9.6). Only non-401 errors surface as toasts (§42.4).
 
@@ -9236,7 +9291,7 @@ mirrors the report's own line structure without imitating its
 Amharic labels (§7.6 — chrome copy is English).
 
 **Signature element (normative).** The Landing page hero (§48.2)
-renders the *ruled dictation desk*: a cardless, hairline-ruled
+renders the _ruled dictation desk_: a cardless, hairline-ruled
 expanse — the paper for the day's report, waiting — with a single
 restrained animation: a low-opacity waveform line traced once across
 the rules ("the spoken report") that obeys `prefers-reduced-motion`
@@ -9281,15 +9336,14 @@ conversation** (chat, §55.2), and the **ruled index** (search,
 over an empty dependency array) and exports the provider component:
 
 - `createTheme` with `cssVariables: { colorSchemeSelector:
-  'data-mui-color-scheme', cssVarPrefix: 'template' }` — the CSS
+'data-mui-color-scheme', cssVarPrefix: 'template' }` — the CSS
   variable identity of the scaffold; the `--template-*` variables
   are the only CSS variables consumed in `sx` overrides (§44).
 - `colorSchemes` — the light and dark schemes of §43.4, switched at
   runtime via `data-mui-color-scheme` (the theme toggle, §47).
 - `typography` — the committed Inter scale (h1 48/600, letterSpacing
   −0.5; h2 36/600; h3 30/600; h4 24/600; h5 20/600; h6 18/600;
-  subtitle1 18; subtitle2 14/500; body1 14; body2 14/400; caption
-  12) plus the content-stack addition of §43.5; customizations may
+  subtitle1 18; subtitle2 14/500; body1 14; body2 14/400; caption 12) plus the content-stack addition of §43.5; customizations may
   refine weights, never the roles.
 - `shape: { borderRadius: 8 }` and the shadow ramp (baseShadow at
   index 1, §44.6) — the committed geometry.
@@ -9307,16 +9361,16 @@ imports `themePrimitives.js` directly (§44.1, §9.6).
 Both schemes are authored by the color roles of §43.2 and the
 scaffold scales; the page sections reference roles only.
 
-| Role | Light | Dark |
-|---|---|---|
-| `primary.main` | brand[400] `hsl(210, 98%, 48%)` | brand[400] |
-| `background.default` | `hsl(0, 0%, 99%)` | gray[900] |
-| `background.paper` | `hsl(220, 35%, 97%)` | `hsl(220, 30%, 7%)` |
-| `text.primary` | gray[800] | `hsl(0, 0%, 100%)` |
-| `text.secondary` | gray[600] | gray[400] |
-| `divider` | alpha(gray[300], 0.4) | alpha(gray[700], 0.6) |
-| `error`/`warning`/`success` | red/orange/green scales (§13.4→§44.4) | dark variants per §44.4 |
-| shadows/baseShadow | `hsla(220, 30%, 5%, 0.07) 0px 4px 16px 0px` + `hsla(220, 25%, 10%, 0.07) 0px 8px 16px -5px` | gray-based equivalent |
+| Role                        | Light                                                                                       | Dark                    |
+| --------------------------- | ------------------------------------------------------------------------------------------- | ----------------------- |
+| `primary.main`              | brand[400] `hsl(210, 98%, 48%)`                                                             | brand[400]              |
+| `background.default`        | `hsl(0, 0%, 99%)`                                                                           | gray[900]               |
+| `background.paper`          | `hsl(220, 35%, 97%)`                                                                        | `hsl(220, 30%, 7%)`     |
+| `text.primary`              | gray[800]                                                                                   | `hsl(0, 0%, 100%)`      |
+| `text.secondary`            | gray[600]                                                                                   | gray[400]               |
+| `divider`                   | alpha(gray[300], 0.4)                                                                       | alpha(gray[700], 0.6)   |
+| `error`/`warning`/`success` | red/orange/green scales (§13.4→§44.4)                                                       | dark variants per §44.4 |
+| shadows/baseShadow          | `hsla(220, 30%, 5%, 0.07) 0px 4px 16px 0px` + `hsla(220, 25%, 10%, 0.07) 0px 8px 16px -5px` | gray-based equivalent   |
 
 - The toggle between schemes is the §47 theme toggle; the browser's
   `prefers-color-scheme` seeds the initial scheme through MUI's
@@ -9330,7 +9384,7 @@ scaffold scales; the page sections reference roles only.
 - **Chrome stack.** `fontFamily: "Inter, sans-serif"`; Inter weights
   300/400/500/600/700 loaded by `@fontsource/inter` in `main.jsx`
   (§41.3). Counters, times, and dates render in Inter with `font-
-  variant-numeric: tabular-nums` where the surface aligns figures
+variant-numeric: tabular-nums` where the surface aligns figures
   (tables, §50; visits grid, §51; times, §52/§53).
 - **Content stack (normative).** Content surfaces (report body
   §51, transcription review §54, chat §55) set the family
@@ -9456,7 +9510,7 @@ inline overrides.
   `minWidth: 0`; `ListSubheader` per section grouping; selected
   states per the §47 sidebar contract.
 - `MuiChip`: default `size="small"`, 999px pill radius, `maxHeight:
-  20`; color variants through the status roles (§46.13 status badge
+20`; color variants through the status roles (§46.13 status badge
   and the §54 Item status chips use the same chip contract).
 - `MuiTablePagination`: the pagination footer contract, consumed by
   MuiPagination/MuiDataGrid (§46.7/§46.8).
@@ -9574,13 +9628,13 @@ Every page matrix, component rule, and responsive statement uses
 exactly these five buckets — the MUI theme breakpoints with the
 1200–1535 range split into two authoring buckets:
 
-| Bucket | Width | MUI semantics |
-|---|---|---|
-| xs | < 600px | `theme.breakpoints.down('sm')` |
-| sm | 600–899px | `up('sm')` below `up('md')` |
-| md | 900–1199px | `up('md')` below `up('lg')` |
-| lg | 1200–1535px | `up('lg')` below `up('xl')` |
-| lg+ | ≥ 1536px | `up('xl')` |
+| Bucket | Width       | MUI semantics                  |
+| ------ | ----------- | ------------------------------ |
+| xs     | < 600px     | `theme.breakpoints.down('sm')` |
+| sm     | 600–899px   | `up('sm')` below `up('md')`    |
+| md     | 900–1199px  | `up('md')` below `up('lg')`    |
+| lg     | 1200–1535px | `up('lg')` below `up('xl')`    |
+| lg+    | ≥ 1536px    | `up('xl')`                     |
 
 Responsive logic uses MUI breakpoint props in `sx` (`xs`/`sm`/`md`/
 `lg`/`xl` Grid sizes, `display: { xs: 'none', md: 'flex' }`, …) and
@@ -9631,7 +9685,7 @@ The page matrices state which controls hide labels when.
 - All text must ellipsize after the owning surface's cap: page
   titles, report titles, branch names, grid cells, and list rows
   use `text-overflow: ellipsis; white-space: nowrap; overflow:
-  hidden` (single-line) or `-webkit-line-clamp` (multi-line, cap 2)
+hidden` (single-line) or `-webkit-line-clamp` (multi-line, cap 2)
   at their responsive widths.
 - Text never overlaps or wraps mid-word in stacked layouts; a field
   or cell that cannot fit at its bucket renders the ellipsized form
@@ -9711,16 +9765,16 @@ in bold), states, and responsive behavior. Forms bind through the
   (20px `CircularProgress`), `loadingPosition`, disabled while
   loading — never a local spinner state (§9.6).
 - **Icons.** Icon colors via `sx` (`sx={{ color: 'primary.main'
-  }}`), never the `color` prop on icon-bearing action controls
+}}`), never the `color` prop on icon-bearing action controls
   (§44.2).
 - **Imports.** Tree-shaken single imports (`import TextField from
-  '@mui/material/TextField'`) — never the `@mui/material` barrel
+'@mui/material/TextField'`) — never the `@mui/material` barrel
   (§9.6); `Grid` uses the `size` prop, never
   `item`; deprecated props are never used (`margin="normal"` →
   `sx={{ mb: 2 }}`; `InputProps` → `slotProps.input`; `Link
-  component="button"` → `Link slots={{ root: 'button' }}`).
+component="button"` → `Link slots={{ root: 'button' }}`).
 - **Forms (react-hook-form).** All forms use `useForm({
-  mode: 'onBlur' })` with `register` by default; `Controller` is
+mode: 'onBlur' })` with `register` by default; `Controller` is
   used only for pickers whose value arrives via custom `onChange`
   (MuiDatePicker, MuiTimePicker) with a justification comment;
   cross-field validation uses `validate` with `getValues`
@@ -9793,7 +9847,7 @@ in bold), states, and responsive behavior. Forms bind through the
   `other` spread onto the OutlinedInput),
   `fullWidth`, `disabled`, `error`/`helperText`;
   `MenuProps={{ slotProps: { paper: { sx: { maxHeight: 300 } } }
-  }}` — the fixed dropdown height; `forwardRef` exports the input
+}}` — the fixed dropdown height; `forwardRef` exports the input
   ref.
 - **States:** empty (label + placeholder), focused, error,
   disabled, open; empty-option behavior is the owning form's
@@ -9820,7 +9874,7 @@ in bold), states, and responsive behavior. Forms bind through the
 - **Field display** (`utils/ethiopianDateAdapter.js`, §15.5): the
   app runs a **single** `LocalizationProvider` at the entry
   (`main.jsx`, §41.4) with `EthiopianDateAdapter extends
-  AdapterDayjs` — the pickers render no provider of their own
+AdapterDayjs` — the pickers render no provider of their own
   (amended 2026-08-14). The adapter re-maps the
   `DD`/`MM`/`YY`/`YYYY` section tokens to the Ethiopian parts
   (v9 formats each field section per token —
@@ -9946,7 +10000,7 @@ in bold), states, and responsive behavior. Forms bind through the
   `slots`, `slotProps` (the v9 built-in toolbar's options —
   `csvOptions`, `printOptions.disableToolbarButton`), `sx`
   (default height 400, overridable); `pageSizeOptions={[10, 25, 50,
-  100]}` — the §11.5 `PAGINATION_*` mirrors.
+100]}` — the §11.5 `PAGINATION_*` mirrors.
 - **Toolbar:** the v9 built-in toolbar via `showToolbar` (columns
   toggle, filter, density, CSV export of the **selected rows**) —
   the legacy `GridToolbar*` component imports are deprecated
@@ -9955,7 +10009,7 @@ in bold), states, and responsive behavior. Forms bind through the
 - **Action column:** per domain — View (`VisibilityIcon`,
   `sx={{ color: 'primary.main' }}`, tooltip "View", navigates to
   `/${resource}/${_id}`), Edit (`EditIcon`, `sx={{ color:
-  'warning.main' }}`, tooltip "Edit"), and Archive/Restore/Delete
+'warning.main' }}`, tooltip "Edit"), and Archive/Restore/Delete
   rendered conditionally by row state (§50, §56); icon colors via
   `sx` only (§44.2).
 - **States:** loading (custom overlay), empty (custom
@@ -10086,7 +10140,7 @@ in bold), states, and responsive behavior. Forms bind through the
   are unwrapped `IconButton`s — no `InputAdornment` element — so
   the rule targets the clear button itself as the later sibling of
   the input inside `.MuiInputBase-root`: `input:placeholder-shown ~
-  .search-clear-btn` → empty input →
+.search-clear-btn` → empty input →
   `visibility: hidden` on the reserved slot, no re-render, no
   layout shift); search fires on Enter or on click of the action —
   **no debounce** (§9.6); results grouped by entity
@@ -10149,7 +10203,7 @@ in bold), states, and responsive behavior. Forms bind through the
   COMPRESSES its controls to the viewport instead of overflowing —
   the reported xs/sm squish); the font-size onChange prefers the
   text-style commands and falls back to the core `setMark("textStyle",
-  { fontSize })`/`unsetMark("textStyle")` when they are missing (the
+{ fontSize })`/`unsetMark("textStyle")` when they are missing (the
   extension's command is literally the core `setMark` — identical
   markup, and the select can never crash on a missing command,
   §54.2/§53.3). Round-8.2 (paragraph scope, §53.3 doctrine): on a
@@ -10182,7 +10236,7 @@ in bold), states, and responsive behavior. Forms bind through the
   on the text" instead of changing the font). The size now applies
   through a RAW transaction that never touches the selection:
   `tr.addMark($from.start(), $from.end(), schema.mark("textStyle",
-  { fontSize }))` / `removeMark` for Default — the caret stays put,
+{ fontSize }))` / `removeMark` for Default — the caret stays put,
   the paragraph text resizes, and the select reads the size at the
   caret (`$head.marks()` on the collapsed selection). An EMPTY
   paragraph (start === end) has no text range: the size rides the
@@ -10242,7 +10296,7 @@ in bold), states, and responsive behavior. Forms bind through the
   unpersisted correction candidate and marks it dirty),
   `readOnly`, `minHeight` (a MUI responsive object is accepted —
   the hosts pass bucket measures, e.g. `{ xs: 200, sm: 220, md:
-  260, lg: 320 }`), `id` (editor instance id for the form
+260, lg: 320 }`), `id` (editor instance id for the form
   integration), `borderless` (round-7: the content box drops its
   border and focus ring — used by the transcription step's story
   card, where the Card outline is the surface frame). The content
@@ -10334,7 +10388,7 @@ Justified by their sections; the same contract discipline applies:
   `activeStep`, `onStepClick` (only to visited steps), completed
   check; responsive: step labels collapse to dots below 600px.
 - **MuiRegistrationValue** (`components/reusable/
-  MuiRegistrationValue.jsx`) — the single renderer for
+MuiRegistrationValue.jsx`) — the single renderer for
   registration-bearing values (the §21.2 capture-field surfaces):
   renders the **registration text/label exactly as stored in
   the registry** — never reformatted, never translated (the
@@ -10428,7 +10482,7 @@ header-strip treatment (§46.12, used per page), the guards
   composition contract (NotFound selects this layout by auth and
   hands it the 404 card as children). Outer wrapper:
   `height: 100vh;
-  overflow: hidden` (§45.4).
+overflow: hidden` (§45.4).
 - **Responsive:** the content column resizes to the sidebar mode
   (§47.4); on xs/sm the sidebar is an overlay (§47.4).
 
@@ -10450,12 +10504,12 @@ header-strip treatment (§46.12, used per page), the guards
   **Logout** (`MuiListItemButton`, icon + label; resting state
   neutral; hover styled via `error.main` tint, §44.2/§47.6).
 - **Theming (normative, §44):** default `backgroundColor:
-  transparent`, `color: text.secondary`; hover `backgroundColor:
-  action.hover`, radius 8; **selected**: `backgroundColor: primary.main
-  + 0.08`, `color: primary.main`, `fontWeight: 600`, `borderLeft:
-  3px solid primary.main`; icon selected `color: primary.main`,
-  otherwise `color: action.active`; Logout hover:
-  `backgroundColor: error.main + 0.08`, `color: error.main`.
+transparent`, `color: text.secondary`; hover `backgroundColor:
+action.hover`, radius 8; **selected**: `backgroundColor: primary.main
+  - 0.08`, `color: primary.main`, `fontWeight: 600`, `borderLeft:
+    3px solid primary.main`; icon selected `color: primary.main`,
+otherwise `color: action.active`; Logout hover:
+`backgroundColor: error.main + 0.08`, `color: error.main`.
 - **Responsive (normative):**
   - xs (< 600px) and sm (600–899px): **temporary overlay** drawer
     (240px) — opened by the app-bar hamburger (§47.3), closes on
@@ -10580,13 +10634,13 @@ auth/report surfaces, never in the hero).
 
 **Breakpoint matrix (regions × buckets):**
 
-| Region | xs <600 | sm | md | lg | lg+ |
-|---|---|---|---|---|---|
-| Hero block | stacked full-width, headline + CTAs above the desk | same, max-width 560px centered | two-column: copy left, ruled desk right | same | same, max-width 1100px |
-| Ruled desk | ~130px tall, full-width lines | same | ~170px tall | same | same |
-| Branches strip | icon row wraps | icon row | one row, between hairlines | one row | one row |
-| How-it-works | vertical stack | vertical stack | 3 columns | 3 columns | 3 columns |
-| CTA band | full-width buttons | full-width | contained center | contained | contained |
+| Region         | xs <600                                            | sm                             | md                                      | lg        | lg+                    |
+| -------------- | -------------------------------------------------- | ------------------------------ | --------------------------------------- | --------- | ---------------------- |
+| Hero block     | stacked full-width, headline + CTAs above the desk | same, max-width 560px centered | two-column: copy left, ruled desk right | same      | same, max-width 1100px |
+| Ruled desk     | ~130px tall, full-width lines                      | same                           | ~170px tall                             | same      | same                   |
+| Branches strip | icon row wraps                                     | icon row                       | one row, between hairlines              | one row   | one row                |
+| How-it-works   | vertical stack                                     | vertical stack                 | 3 columns                               | 3 columns | 3 columns              |
+| CTA band       | full-width buttons                                 | full-width                     | contained center                        | contained | contained              |
 
 **States.** Public page — no loading/empty data states beyond the
 fixed sections; the CTAs render statically; navigation failure
@@ -10614,10 +10668,10 @@ sign-up link (§48.5). The lg brand panel stays **static** (the
 
 **`LoginForm` (full specification — the §46.2 form pattern):**
 
-| Field | Input (§46) | Start adornment | Placeholder | Required | Manual-resolver rule | Error copy |
-|---|---|---|---|---|---|---|
-| `email` | MuiTextField `type="email"` | Email icon | `you@example.com` | yes | empty → required; `^[^@\s]+@[^@\s]+\.[^@\s]+$` → format | "Email is required" / "Enter a valid email address" |
-| `password` | MuiTextField `type="password"` (internal eye toggle, §46.4) | Lock icon | — | yes | empty → required | "Password is required" |
+| Field      | Input (§46)                                                 | Start adornment | Placeholder       | Required | Manual-resolver rule                                    | Error copy                                          |
+| ---------- | ----------------------------------------------------------- | --------------- | ----------------- | -------- | ------------------------------------------------------- | --------------------------------------------------- |
+| `email`    | MuiTextField `type="email"`                                 | Email icon      | `you@example.com` | yes      | empty → required; `^[^@\s]+@[^@\s]+\.[^@\s]+$` → format | "Email is required" / "Enter a valid email address" |
+| `password` | MuiTextField `type="password"` (internal eye toggle, §46.4) | Lock icon       | —                 | yes      | empty → required                                        | "Password is required"                              |
 
 - **Submit:** MuiButton "Log in", `size="small"`, full-width, MUI
   `loading` ("Logging in…") while `isSubmitting`; `flexShrink: 0`
@@ -10646,13 +10700,13 @@ copy only (§7.6).
 
 **Breakpoint matrix:**
 
-| Region | xs | sm | md | lg | lg+ |
-|---|---|---|---|---|---|
-| Card | full-width, p2, rounded, centered | 420px centered | 420px centered | 480px centered, right of a brand panel | 480px centered |
-| Brand panel (hero motif, static) | hidden | hidden | hidden | visible left column | visible left column |
-| Field labels | above fields | above | above | above | above |
-| Submit + OAuth | stacked, full-width | stacked, full-width | stacked | stacked | stacked |
-| Sign-up link | below OAuth | below | below | below | below |
+| Region                           | xs                                | sm                  | md             | lg                                     | lg+                 |
+| -------------------------------- | --------------------------------- | ------------------- | -------------- | -------------------------------------- | ------------------- |
+| Card                             | full-width, p2, rounded, centered | 420px centered      | 420px centered | 480px centered, right of a brand panel | 480px centered      |
+| Brand panel (hero motif, static) | hidden                            | hidden              | hidden         | visible left column                    | visible left column |
+| Field labels                     | above fields                      | above               | above          | above                                  | above               |
+| Submit + OAuth                   | stacked, full-width               | stacked, full-width | stacked        | stacked                                | stacked             |
+| Sign-up link                     | below OAuth                       | below               | below          | below                                  | below               |
 
 **States & edge cases.** Public page: no reported data states;
 submit loading; OAuth loading; form errors inline; empty-/repeated-
@@ -10682,11 +10736,11 @@ creation (OQ-014).
 
 **`RegisterForm`:**
 
-| Field | Input (§46) | Start adornment | Placeholder | Required | Manual-resolver rule | Error copy |
-|---|---|---|---|---|---|---|
-| `email` | MuiTextField `type="email"` | Email icon | `you@example.com` | yes | empty → required; format regex | "Email is required" / "Enter a valid email address" |
-| `password` | MuiTextField `type="password"` | Lock icon | — | yes | empty → required; min 8 chars | "Password is required" / "Password must be at least 8 characters" |
-| `confirmPassword` | MuiTextField `type="password"` | Lock icon | — | yes | empty → required; `validate: (value) => value === getValues('password')` | "Please confirm your password" / "Passwords must match" |
+| Field             | Input (§46)                    | Start adornment | Placeholder       | Required | Manual-resolver rule                                                     | Error copy                                                        |
+| ----------------- | ------------------------------ | --------------- | ----------------- | -------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| `email`           | MuiTextField `type="email"`    | Email icon      | `you@example.com` | yes      | empty → required; format regex                                           | "Email is required" / "Enter a valid email address"               |
+| `password`        | MuiTextField `type="password"` | Lock icon       | —                 | yes      | empty → required; min 8 chars                                            | "Password is required" / "Password must be at least 8 characters" |
+| `confirmPassword` | MuiTextField `type="password"` | Lock icon       | —                 | yes      | empty → required; `validate: (value) => value === getValues('password')` | "Please confirm your password" / "Passwords must match"           |
 
 - Helper text under `email`: the §19.2 auto-extraction
   explanation renders through the **name-reveal line** (§48.4
@@ -10793,27 +10847,28 @@ the band (§43.2 data-presentation rule); trend captions render
 only when the §38 payload provides the delta (else the cell is
 bare — no invented numbers, §69). Cell counts per bucket: **xs**
 date cell full-width + 2×2 data cells; **sm** date cell full row
-+ four cells; **md+** one row, date cell 1.4× the data cells.
-**Charts** — the §49.4 chart trio in a
-responsive Grid (`size` prop, §46.2); **Latest reports** — a
-compact read-only list (date, branch name via live join,
-`MuiStatusBadge`, updatedAt) of the five most recent reports,
-each row linking to `/reports/:reportId` (§51); the query passes
-`isArchived=false` so the band is always **active-only** (archived
-rows never surface here); when a row set is
-empty the section shows the §60 empty state.
+
+- four cells; **md+** one row, date cell 1.4× the data cells.
+  **Charts** — the §49.4 chart trio in a
+  responsive Grid (`size` prop, §46.2); **Latest reports** — a
+  compact read-only list (date, branch name via live join,
+  `MuiStatusBadge`, updatedAt) of the five most recent reports,
+  each row linking to `/reports/:reportId` (§51); the query passes
+  `isArchived=false` so the band is always **active-only** (archived
+  rows never surface here); when a row set is
+  empty the section shows the §60 empty state.
 
 ### 49.3 KPI set (normative — closure of OQ-005)
 
 OQ-005 (open in §69) is closed here by decision. The four data
 cells of the §49.2 ledger band:
 
-| Card label (chrome copy) | Value (from the §38 analytics payload) |
-|---|---|
-| Reports this month | report count for the current Ethiopian month |
-| In progress | count of `draft` + `audio_attached` + `transcribed` (+ any §31 open-state set the §38 contract exposes) |
-| Generated | count of `generated` reports (the §31 terminal state) |
-| Active branches | count of active branches (the §20/§38 branch surface) |
+| Card label (chrome copy) | Value (from the §38 analytics payload)                                                                  |
+| ------------------------ | ------------------------------------------------------------------------------------------------------- |
+| Reports this month       | report count for the current Ethiopian month                                                            |
+| In progress              | count of `draft` + `audio_attached` + `transcribed` (+ any §31 open-state set the §38 contract exposes) |
+| Generated                | count of `generated` reports (the §31 terminal state)                                                   |
+| Active branches          | count of active branches (the §20/§38 branch surface)                                                   |
 
 Every value is served by the §38 analytics endpoint via the §42
 layer — no client-side aggregation over full lists (ADR-034). Cell
@@ -10860,12 +10915,12 @@ and show a compact loading skeleton while pending (§49.6).
   success — full render.
 - **Breakpoint matrix:**
 
-| Region | xs | sm | md | lg | lg+ |
-|---|---|---|---|---|---|
-| Page header | title + actions inline (no subtitle) | title + subtitle + actions inline right | actions inline right | inline right | inline right |
-| Ledger band | date cell full-width + 2×2 data cells | date cell full row + four cells | one row, date cell 1.4× | same | same |
-| Charts | stacked (1 column each) | 1 column | status donut + bars side by side, trend below full-width | 3 per grid row, equal thirds | equal thirds |
-| Latest reports | list rows (compact) | list rows | list rows | list rows | list rows |
+| Region         | xs                                    | sm                                      | md                                                       | lg                           | lg+          |
+| -------------- | ------------------------------------- | --------------------------------------- | -------------------------------------------------------- | ---------------------------- | ------------ |
+| Page header    | title + actions inline (no subtitle)  | title + subtitle + actions inline right | actions inline right                                     | inline right                 | inline right |
+| Ledger band    | date cell full-width + 2×2 data cells | date cell full row + four cells         | one row, date cell 1.4×                                  | same                         | same         |
+| Charts         | stacked (1 column each)               | 1 column                                | status donut + bars side by side, trend below full-width | 3 per grid row, equal thirds | equal thirds |
+| Latest reports | list rows (compact)                   | list rows                               | list rows                                                | list rows                    | list rows    |
 
 Icons-only below 600px for header chrome actions (§45.3); charts
 keep fixed minimum heights to avoid reflow (§45.5).
@@ -10908,7 +10963,7 @@ there is no separate list page (§15.8).
   queries and pagination contract = §31/§27 (Part C); transitions
   and guards = §31; retention = §62; status presentation =
   §46.13; grid mechanics = §46.8; columns = `components/columns/
-  reports.jsx` (§15.6); exports of the selection = §58; toasts and
+reports.jsx` (§15.6); exports of the selection = §58; toasts and
   empty/error/success = §60; the wizard entry = §52.
 - **Explicitly out of scope §50.** No endpoint shapes (§31), no
   transition rules (§31), no new constant (§11 unchanged — the
@@ -10957,13 +11012,13 @@ view below md, 1/2/3 columns).
 Contract §46.8 with `components/columns/reports.jsx` (per-domain
 column set, §15.6, ADR-034):
 
-| Column | Content | Notes |
-|---|---|---|
-| Date | `date` as `DD-MM-YY` (§43.6) | falls back to `—` while uncaptured; renders as the **date stub** (pass-3 UI/UX amendment, §43.2): the content serif stack at weight 600 with tabular numerals — the day's face, the index stub of §43.2 |
-| Branch | the report's branch name via live join (§17.4/§20) | archived branches still resolve read-only |
-| Status | `MuiStatusBadge` (§46.13) | from `status` |
-| Updated | `updatedAt`, `DD-MM-YY` | |
-| Actions | View / Edit / Archive / Restore / Delete (§46.8) | per §50.6 |
+| Column  | Content                                            | Notes                                                                                                                                                                                                   |
+| ------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Date    | `date` as `DD-MM-YY` (§43.6)                       | falls back to `—` while uncaptured; renders as the **date stub** (pass-3 UI/UX amendment, §43.2): the content serif stack at weight 600 with tabular numerals — the day's face, the index stub of §43.2 |
+| Branch  | the report's branch name via live join (§17.4/§20) | archived branches still resolve read-only                                                                                                                                                               |
+| Status  | `MuiStatusBadge` (§46.13)                          | from `status`                                                                                                                                                                                           |
+| Updated | `updatedAt`, `DD-MM-YY`                            |                                                                                                                                                                                                         |
+| Actions | View / Edit / Archive / Restore / Delete (§46.8)   | per §50.6                                                                                                                                                                                               |
 
 **No owner/supervisor column exists** (per-user model §9 — the
 user only ever sees and acts on their own resources; the
@@ -10996,9 +11051,9 @@ caption, and the same action icon row as
 tab projecting past the card's top-left edge (a file-divider
 stub, border/pseudo-element treatment — no DOM hack, no new
 component), styled from the committed shape tokens. The Updated caption sits on its own line,
-  and the action icon row renders on the line below it,
-  right-aligned — the two never share a row, so no overlap is
-  possible. Grid: responsive
+and the action icon row renders on the line below it,
+right-aligned — the two never share a row, so no overlap is
+possible. Grid: responsive
 Grid (`size` prop,
 §46.2) — 1 column xs, 2 columns sm, 3 columns md, 4 columns
 lg; cards are not selectable (selection is a grid-mode feature,
@@ -11007,7 +11062,7 @@ lg; cards are not selectable (selection is a grid-mode feature,
 ### 50.6 Row actions & confirm dialogs
 
 - **View** — icon `VisibilityIcon` (`sx={{ color: 'primary.main'
-  }}`), tooltip "View", navigates to `/reports/:reportId`.
+}}`), tooltip "View", navigates to `/reports/:reportId`.
 - **Edit** — `EditIcon` (`warning.main`), tooltip "Edit",
   re-enters the wizard (§52).
 - **Archive / Restore** — toggling `isArchived` (§21.6);
@@ -11046,7 +11101,7 @@ lg; cards are not selectable (selection is a grid-mode feature,
   §51).
 - Pagination per §46.7/§46.8: server-driven (`page`, `limit`
   from the §11.5 `PAGINATION_*` mirrors; `pageSizeOptions
-  [10, 25, 50, 100]`).
+[10, 25, 50, 100]`).
 
 ### 50.8 States & edge cases
 
@@ -11203,14 +11258,14 @@ copy, §7.6). Then the body sections
 Header `actions` (right-aligned, §46.12), enabled per the §31
 transition-guard table — the page never codes its own guard:
 
-| Action | Trigger | Flow |
-|---|---|---|
-| **Edit** | always (per §31 guard) | → `/reports/:reportId` wizard re-entry at the status-matched step (§52.3) |
-| **Correct** | when content exists | opens the report-body correction panel (§51.3/§54) |
-| **Chat** | always | opens the §55 conversation panel |
-| **Export** | when `latest` exists | the §58 export menu |
-| **Archive / Restore** | per §31/§21.6 | MuiConfirmDialog per §50.6 copy; restores re-appear as active (Edit/Correct/Export reappear) |
-| **Delete** | per §31 | MuiConfirmDialog `confirmColor="error"`, "Delete this report? It will be permanently removed after the retention period." (§17.4, BR-15 — restore stays possible inside the §11.3 window; no instantaneous permanent delete); on success → toast → navigate to `/reports` (§50) |
+| Action                | Trigger                | Flow                                                                                                                                                                                                                                                                            |
+| --------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Edit**              | always (per §31 guard) | → `/reports/:reportId` wizard re-entry at the status-matched step (§52.3)                                                                                                                                                                                                       |
+| **Correct**           | when content exists    | opens the report-body correction panel (§51.3/§54)                                                                                                                                                                                                                              |
+| **Chat**              | always                 | opens the §55 conversation panel                                                                                                                                                                                                                                                |
+| **Export**            | when `latest` exists   | the §58 export menu                                                                                                                                                                                                                                                             |
+| **Archive / Restore** | per §31/§21.6          | MuiConfirmDialog per §50.6 copy; restores re-appear as active (Edit/Correct/Export reappear)                                                                                                                                                                                    |
+| **Delete**            | per §31                | MuiConfirmDialog `confirmColor="error"`, "Delete this report? It will be permanently removed after the retention period." (§17.4, BR-15 — restore stays possible inside the §11.3 window; no instantaneous permanent delete); on success → toast → navigate to `/reports` (§50) |
 
 **Generated-report posture (§21.6/§17.4):** at `generated` the
 report remains editable via Mode-1 Save and corrections (BR-10),
@@ -11632,7 +11687,7 @@ review segment (the Mode-1 hosts, §54), renders in this order:
     `value` whenever it re-runs and the live HTML diverges — so
     the effect must NEVER re-run on mere host re-renders.
     `applyExternal` is a `useCallback` over `[editor,
-    onDirtyChange]`, which makes the host's `onDirtyChange`
+onDirtyChange]`, which makes the host's `onDirtyChange`
     identity the churn valve: a recreated callback (a plain arrow
     in the host body) recreated `applyExternal` on EVERY host
     render, re-running the seed effect and re-seeding the stale
@@ -11641,7 +11696,7 @@ review segment (the Mode-1 hosts, §54), renders in this order:
     rounds 8.2/8.3 merely left the visible paragraph highlight
     behind), and deleting all text then blurring REFILLED the
     deleted text (the `value !== getHTML()` guard saw the empty
-    doc diverge).     Rule: hosts must pass a STABLE
+    doc diverge). Rule: hosts must pass a STABLE
     `onDirtyChange` (`useCallback`); formatting marks survive and
     emptied documents stay emptied while the editor is live.
     NOTE (round-8.5 close-out): this mechanism fix did NOT close
@@ -11714,38 +11769,38 @@ review segment (the Mode-1 hosts, §54), renders in this order:
   (error.main border + caption line, §46.16 — "check the highlighted
   fields" becomes true), cleared on any edit, save, revert,
   transcribe, or candidate apply. Round-8.3 (boundary-read
-   wiring): the step's `surfaceRef` must reach the editor — it
-   passes through TranscriptionCard as a plain `ref` prop to
-   MuiEditor (React 19); the card owns NO ref of its own. Before
-   the fix the step's ref was never attached, so every boundary
-   read returned `undefined` (pre-8.2: an eternal 422 with
-   "Check the highlighted fields" and nothing highlighted — the
-   ORIGINAL reported defect; post-8.2: the eternal local "Write
-   the story before saving" despite visible text). Round-8.4
-   (text-based emptiness): an empty TipTap document serializes as
-   `<p></p>` — a TRUTHY string that sailed past every `.trim()`
-   guard, so empty saves persisted with a success toast. The
-   boundary read now TEXT-empties (§53.3) — `getContent()` returns
-   `""` when the document has no text — and the save read is `??`
-   (the round-8 `||` amendment is superseded: `||` would silently
-   resurrect the stale draft after a full delete; the nullish
-   fallback exists only for the never-mounted editor). Round-8.5
-   (the draft-resurrection fix): the save read is `?? ""` — even
-   the nullish fallback is gone from the save path, because
-   `storyDraft` is SET on every successful save and an undefined
-   read (never-mounted editor) must not resurrect it either;
-   "remove the text → save → the removed text comes back" (the
-   reported defect) was that resurrection plus the refetch
-   re-seeding the old `latest`. The draft remains the edit seed
-   only, never a save source. The mock's
-   content guard mirrors the P6 validator the same way (§66.10:
-   stripped-text emptiness). Success
-   toasts use the §11.5 `TOAST_CATALOGUE.transcription.saved`/
-   `reverted` constants — never `result?.message`, because the
-   §42.4 normalization unwraps the envelope and drops its
-   `message` (a `?.message` read fell back to the generic error
-   copy on a SUCCESS toast — the reported "success icon with
-   'Something went wrong'" pair).
+  wiring): the step's `surfaceRef` must reach the editor — it
+  passes through TranscriptionCard as a plain `ref` prop to
+  MuiEditor (React 19); the card owns NO ref of its own. Before
+  the fix the step's ref was never attached, so every boundary
+  read returned `undefined` (pre-8.2: an eternal 422 with
+  "Check the highlighted fields" and nothing highlighted — the
+  ORIGINAL reported defect; post-8.2: the eternal local "Write
+  the story before saving" despite visible text). Round-8.4
+  (text-based emptiness): an empty TipTap document serializes as
+  `<p></p>` — a TRUTHY string that sailed past every `.trim()`
+  guard, so empty saves persisted with a success toast. The
+  boundary read now TEXT-empties (§53.3) — `getContent()` returns
+  `""` when the document has no text — and the save read is `??`
+  (the round-8 `||` amendment is superseded: `||` would silently
+  resurrect the stale draft after a full delete; the nullish
+  fallback exists only for the never-mounted editor). Round-8.5
+  (the draft-resurrection fix): the save read is `?? ""` — even
+  the nullish fallback is gone from the save path, because
+  `storyDraft` is SET on every successful save and an undefined
+  read (never-mounted editor) must not resurrect it either;
+  "remove the text → save → the removed text comes back" (the
+  reported defect) was that resurrection plus the refetch
+  re-seeding the old `latest`. The draft remains the edit seed
+  only, never a save source. The mock's
+  content guard mirrors the P6 validator the same way (§66.10:
+  stripped-text emptiness). Success
+  toasts use the §11.5 `TOAST_CATALOGUE.transcription.saved`/
+  `reverted` constants — never `result?.message`, because the
+  §42.4 normalization unwraps the envelope and drops its
+  `message` (a `?.message` read fell back to the generic error
+  copy on a SUCCESS toast — the reported "success icon with
+  'Something went wrong'" pair).
 - **Revert to original** — enabled while `latest` exists (single
   undo, BR-11) OR the document is dirty (discarding the
   unpersisted draft/candidate); restores `raw` through the
@@ -11819,14 +11874,14 @@ correction action (§52.7).
 
 ### 54.2 Surface components & reuse map
 
-| Component | Purpose | Reused by |
-|---|---|---|
-| **Persistent editor + footer (round-6)** | composed by the host — the §53 MuiEditor as ONE persistent instance across every correction, plus the §53.5 persistent footer (save-state line + Revert/Save). The round-5 `reports/edit-content/` surface dissolved into its hosts (round-6 amendment); round 7 deleted the whole `reports/` folder | §52.7 (transcription step — TranscriptionCard), §51.3 (report body), §52.8 (final-report step) |
-| **CorrectionDialog (round-7, round-8 amendment)** | `components/report/CorrectionDialog.jsx` — the single Mode-2/3 surface: a dialog (fullscreen below sm) holding the instruction field as the EDITOR-LIKE BORDERLESS surface (§46.4; round-8: standard variant with the underline removed, the §43.5 content font stack/size, a paper-tinted rounded input, the placeholder kept), the §46.17 provider select right-aligned below the field (round-8: label-less, width buckets xs 100% / sm+ 180px, min 140px), and the mic act (idle Mic → recording Stop + red pulse → STT spinner; round-8: 36px compact). Stop → `POST .../corrections/transcripts` (round-7 §31.6) → the transcribed text fills the field; **Apply** → `POST .../corrections` with the provider → success: `onApply` resolves true, the candidate lands in the live editor, the dialog closes; error: toast + the dialog stays open. Apply is disabled while the field is empty or a call is in flight; Cancel closes. Round-8: the dialog is `memo`-ized and its recorder callback stable (parent churn never re-renders it; the recorder `start` identity never changes mid-session); the STT/apply reads target the envelope-unwrapped result (`result.text`, `result.content` — the §42.4 normalization returns the payload directly; the old `.data.` reads silently no-oped the field fill and the candidate). Round-8.1 (the zero-lag field): the instruction input is the `InstructionField` local component — it owns its value INSIDE itself, so typing re-renders only that subtree (the dialog/provider/mic/actions never see a keystroke; the §53.3 doctrine); the dialog learns only emptiness flips (the Apply disabled state) and reads the live text at Apply through the imperative `getValue()`; the STT transcription lands through `seed(text)`; closing the dialog discards the field draft (a FAILED apply keeps the dialog open — the text is never lost mid-attempt). Round-8.2 (the highlighted field): the apply contract RETHROWS on failure — the step toasts, then the dialog cat... (line truncated to 2000 chars) | §52.7, §51.3 |
-| `components/branches/` | The §56 domain family: BranchFormDialog, BranchFilterDialog, BranchCard (Stage 5 Phase C) |
-| **Provider selector** | `reusable/MuiProviderSelect` (§46.17) — the `AI_PROVIDERS` select for Modes 2/3; rides inside the CorrectionDialog (round-7) | Modes 2/3 surfaces |
-| **Reasoning selector (S12)** | `reusable/MuiReasoningSelect` (§46.17) — the `AI_REASONING_EFFORTS` select composed beside the provider select on the CorrectionDialog and the §52.8 generation desk; enabled only for reasoning-capable providers (addis → disabled, never sent); writes the conversation's standing TTT default (§24.2/§36.4) | §52.8, Modes 2/3 surfaces |
-| **Item status chips** | the §24A row surfaces — per-item `status` chips (`reported` / `in_progress` / `completed` per type, §6.10) and the comment `rating` 0–5; edits persist through the single-row PATCH of §31.6 | §51.3, §52.8 |
+| Component                                         | Purpose                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Reused by                                                                                      |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| **Persistent editor + footer (round-6)**          | composed by the host — the §53 MuiEditor as ONE persistent instance across every correction, plus the §53.5 persistent footer (save-state line + Revert/Save). The round-5 `reports/edit-content/` surface dissolved into its hosts (round-6 amendment); round 7 deleted the whole `reports/` folder                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | §52.7 (transcription step — TranscriptionCard), §51.3 (report body), §52.8 (final-report step) |
+| **CorrectionDialog (round-7, round-8 amendment)** | `components/report/CorrectionDialog.jsx` — the single Mode-2/3 surface: a dialog (fullscreen below sm) holding the instruction field as the EDITOR-LIKE BORDERLESS surface (§46.4; round-8: standard variant with the underline removed, the §43.5 content font stack/size, a paper-tinted rounded input, the placeholder kept), the §46.17 provider select right-aligned below the field (round-8: label-less, width buckets xs 100% / sm+ 180px, min 140px), and the mic act (idle Mic → recording Stop + red pulse → STT spinner; round-8: 36px compact). Stop → `POST .../corrections/transcripts` (round-7 §31.6) → the transcribed text fills the field; **Apply** → `POST .../corrections` with the provider → success: `onApply` resolves true, the candidate lands in the live editor, the dialog closes; error: toast + the dialog stays open. Apply is disabled while the field is empty or a call is in flight; Cancel closes. Round-8: the dialog is `memo`-ized and its recorder callback stable (parent churn never re-renders it; the recorder `start` identity never changes mid-session); the STT/apply reads target the envelope-unwrapped result (`result.text`, `result.content` — the §42.4 normalization returns the payload directly; the old `.data.` reads silently no-oped the field fill and the candidate). Round-8.1 (the zero-lag field): the instruction input is the `InstructionField` local component — it owns its value INSIDE itself, so typing re-renders only that subtree (the dialog/provider/mic/actions never see a keystroke; the §53.3 doctrine); the dialog learns only emptiness flips (the Apply disabled state) and reads the live text at Apply through the imperative `getValue()`; the STT transcription lands through `seed(text)`; closing the dialog discards the field draft (a FAILED apply keeps the dialog open — the text is never lost mid-attempt). Round-8.2 (the highlighted field): the apply contract RETHROWS on failure — the step toasts, then the dialog cat... (line truncated to 2000 chars) | §52.7, §51.3                                                                                   |
+| `components/branches/`                            | The §56 domain family: BranchFormDialog, BranchFilterDialog, BranchCard (Stage 5 Phase C)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| **Provider selector**                             | `reusable/MuiProviderSelect` (§46.17) — the `AI_PROVIDERS` select for Modes 2/3; rides inside the CorrectionDialog (round-7)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Modes 2/3 surfaces                                                                             |
+| **Reasoning selector (S12)**                      | `reusable/MuiReasoningSelect` (§46.17) — the `AI_REASONING_EFFORTS` select composed beside the provider select on the CorrectionDialog and the §52.8 generation desk; enabled only for reasoning-capable providers (addis → disabled, never sent); writes the conversation's standing TTT default (§24.2/§36.4)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | §52.8, Modes 2/3 surfaces                                                                      |
+| **Item status chips**                             | the §24A row surfaces — per-item `status` chips (`reported` / `in_progress` / `completed` per type, §6.10) and the comment `rating` 0–5; edits persist through the single-row PATCH of §31.6                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | §51.3, §52.8                                                                                   |
 
 Each is its own component; **no implementation is duplicated in
 reviewers/editors/wizards/chats** (ADR-033); the same component/
@@ -12163,13 +12218,13 @@ band and the `MuiDataGrid` (§56.3).
 (§15.6 — .jsx for its renderCell content, 2026-08-22; ADR-034 —
 server-driven data):
 
-| Column | Content | Notes |
-|---|---|---|
-| Name | `name`, truncation per §45.4 | the live join source for report displays (§20/§21.2); rendered in the content serif stack at weight 600 (the signboard face, §43.2). **Owner review 2026-08-22:** Location is its own column — never combined into or under the Name cell |
-| Location | `location`, truncation per §45.4 | body2, text.secondary |
-| Status | `MuiStatusBadge` (`branchActive` variant — "Active" / "Archived", §46.13) | from `isArchived` — chrome copy, §7.6; no separate Archived column (owner review 2026-08-22) |
-| Created | `createdAt` as `DD-MM-YY` | |
-| Actions | View / Edit / Archive-or-Restore / Delete (§46.8 icon row) | View opens §56.5; per §56.6 |
+| Column   | Content                                                                   | Notes                                                                                                                                                                                                                                     |
+| -------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Name     | `name`, truncation per §45.4                                              | the live join source for report displays (§20/§21.2); rendered in the content serif stack at weight 600 (the signboard face, §43.2). **Owner review 2026-08-22:** Location is its own column — never combined into or under the Name cell |
+| Location | `location`, truncation per §45.4                                          | body2, text.secondary                                                                                                                                                                                                                     |
+| Status   | `MuiStatusBadge` (`branchActive` variant — "Active" / "Archived", §46.13) | from `isArchived` — chrome copy, §7.6; no separate Archived column (owner review 2026-08-22)                                                                                                                                              |
+| Created  | `createdAt` as `DD-MM-YY`                                                 |                                                                                                                                                                                                                                           |
+| Actions  | View / Edit / Archive-or-Restore / Delete (§46.8 icon row)                | View opens §56.5; per §56.6                                                                                                                                                                                                               |
 
 Responsive: below **md** (900px, §45.2) the page renders the
 **Branch cards** instead of the grid (xs 1 / sm 2 columns — the
@@ -12294,12 +12349,12 @@ the route + placeholder only.
   copy, §7.6).
 - Breakpoint matrix (the §45.2 five buckets):
 
-| Region | xs | sm | md | lg | lg+ |
-|---|---|---|---|---|---|
-| Page header | stacked + ButtonGroup own row | stacked | inline right (ButtonGroup) | inline right (ButtonGroup) | inline right (ButtonGroup) |
-| Presentation | Branch cards (1 col) | Branch cards (2 col) | MuiDataGrid full | MuiDataGrid full | MuiDataGrid full |
-| Filter dialog | full-width-ish (maxWidth sm) | sm | sm | sm | sm |
-| Create dialog | full-width (maxWidth sm) | sm | sm | sm | sm |
+| Region        | xs                            | sm                   | md                         | lg                         | lg+                        |
+| ------------- | ----------------------------- | -------------------- | -------------------------- | -------------------------- | -------------------------- |
+| Page header   | stacked + ButtonGroup own row | stacked              | inline right (ButtonGroup) | inline right (ButtonGroup) | inline right (ButtonGroup) |
+| Presentation  | Branch cards (1 col)          | Branch cards (2 col) | MuiDataGrid full           | MuiDataGrid full           | MuiDataGrid full           |
+| Filter dialog | full-width-ish (maxWidth sm)  | sm                   | sm                         | sm                         | sm                         |
+| Create dialog | full-width (maxWidth sm)      | sm                   | sm                         | sm                         | sm                         |
 
 ### 56.8 Verification usage
 
@@ -12410,8 +12465,8 @@ plain).
 - Breakpoint matrix (the §45.2 five buckets, single-column
   profile layouts):
 
-| Region | xs | sm | md | lg | lg+ |
-|---|---|---|---|---|---|
+| Region          | xs                     | sm      | md                                 | lg         | lg+        |
+| --------------- | ---------------------- | ------- | ---------------------------------- | ---------- | ---------- |
 | Identity + form | stacked, single column | stacked | profile card (centered, max-width) | same as md | same as md |
 
 ### 57.7 Verification usage
@@ -12516,7 +12571,7 @@ sanitized (§61) `latest` content of the report with print styling:
 
 - The grid's export serializes the **visible/selected rows** from
   the current grid state (columns per `components/columns/
-  reports.jsx`, English headers), with `\r\n` line endings and the
+reports.jsx`, English headers), with `\r\n` line endings and the
   standard RFC 4180 quoting for the branch text (the ellipsized
   branch is **not** exported truncated — the full resolved name
   is). Download is a client-side Blob; filename `reports.csv`
@@ -12726,17 +12781,17 @@ surface.
   §44.5/§44.4. **Wrapping rule:** both the title and the message
   lines break long strings (`overflowWrap: anywhere`) — a long
   server message passed as the title (e.g. `showToast("error",
-  result.error.message)`) never overflows on one line.
+result.error.message)`) never overflows on one line.
 
 ### 60.4 Variant model
 
-| Variant | Copy/tones | Icon/sx |
-|---|---|---|
-| success | green check — message from the §60.6 catalogue | `CheckCircleOutlined`, `success.main` |
-| error | red — message from §60.6 | `ErrorOutlined`, `error.main` |
-| info | neutral — message from §60.6 | `InfoOutlined`, `info.main` |
-| warning | amber — message from §60.6 | `WarningAmberOutlined`, `warning.main` |
-| loading | spinner icon + message; auto-dismisses on completion; never duplicated on retry | spinner |
+| Variant | Copy/tones                                                                      | Icon/sx                                |
+| ------- | ------------------------------------------------------------------------------- | -------------------------------------- |
+| success | green check — message from the §60.6 catalogue                                  | `CheckCircleOutlined`, `success.main`  |
+| error   | red — message from §60.6                                                        | `ErrorOutlined`, `error.main`          |
+| info    | neutral — message from §60.6                                                    | `InfoOutlined`, `info.main`            |
+| warning | amber — message from §60.6                                                      | `WarningAmberOutlined`, `warning.main` |
+| loading | spinner icon + message; auto-dismisses on completion; never duplicated on retry | spinner                                |
 
 ### 60.5 Placement, stacking & semantics
 
@@ -12759,29 +12814,29 @@ Every message string below is a single-sourced constant (one
 occurrence in the code); chrome copy in English per §7.6. Samples (the complete set is the catalogue
 file's content, verified by greps):
 
-| Key | Copy |
-|---|---|
-| `toast.report.created` | "Report created" |
-| `toast.report.generated` | "Report generated" |
-| `toast.report.archived` | "Report archived" / "Report restored" |
-| `toast.report.deleted` | "Report deleted" |
-| `toast.branch.created` | "Branch created" / "Branch updated" |
-| `toast.branch.archived` | "Branch archived — reports keep their data" / "Branch restored" |
-| `toast.branch.deleted` | "Branch deleted — it will be removed after the retention period" |
-| `toast.clip.deleted` | "Clip deleted" (+ the rewind sentence when the last clip, §51.4) |
-| `toast.transcription.ready` | "Transcription ready" |
-| `toast.transcription.saved` | "Transcription saved" |
-| `toast.transcription.reverted` | "Reverted to the original" |
-| `toast.generation.ready` | "Report generated — please review" |
-| `toast.correction.generated` | "Correction generated — review and save" |
-| `toast.export.ready` | "Export ready" |
-| `toast.auth.loggedOut` | "You have been logged out" |
-| `toast.auth.loggedIn` | "Welcome back" |
-| `toast.auth.accountCreated` | "Account created — please log in" |
-| `toast.session.ended` | "Session ended" |
-| `toast.error.generic` | "Something went wrong — please try again" |
-| `toast.error.offline` | "You appear to be offline" |
-| `toast.search.noResults` | "No results for \"{query}\"" |
+| Key                            | Copy                                                             |
+| ------------------------------ | ---------------------------------------------------------------- |
+| `toast.report.created`         | "Report created"                                                 |
+| `toast.report.generated`       | "Report generated"                                               |
+| `toast.report.archived`        | "Report archived" / "Report restored"                            |
+| `toast.report.deleted`         | "Report deleted"                                                 |
+| `toast.branch.created`         | "Branch created" / "Branch updated"                              |
+| `toast.branch.archived`        | "Branch archived — reports keep their data" / "Branch restored"  |
+| `toast.branch.deleted`         | "Branch deleted — it will be removed after the retention period" |
+| `toast.clip.deleted`           | "Clip deleted" (+ the rewind sentence when the last clip, §51.4) |
+| `toast.transcription.ready`    | "Transcription ready"                                            |
+| `toast.transcription.saved`    | "Transcription saved"                                            |
+| `toast.transcription.reverted` | "Reverted to the original"                                       |
+| `toast.generation.ready`       | "Report generated — please review"                               |
+| `toast.correction.generated`   | "Correction generated — review and save"                         |
+| `toast.export.ready`           | "Export ready"                                                   |
+| `toast.auth.loggedOut`         | "You have been logged out"                                       |
+| `toast.auth.loggedIn`          | "Welcome back"                                                   |
+| `toast.auth.accountCreated`    | "Account created — please log in"                                |
+| `toast.session.ended`          | "Session ended"                                                  |
+| `toast.error.generic`          | "Something went wrong — please try again"                        |
+| `toast.error.offline`          | "You appear to be offline"                                       |
+| `toast.search.noResults`       | "No results for \"{query}\""                                     |
 
 Server messages (422 details, §27.5/§29) render in the toast
 body after "Please check the highlighted fields" — the field
@@ -12861,17 +12916,17 @@ HTML in several surfaces (§46.16 MuiEditor read-only, §51 details,
 
 ### 61.2 Threat model & controls map
 
-| Threat | Control | Owner |
-|---|---|---|
-| Stored XSS — server-authored HTML rendered in client surfaces | §61.3 double-gate sanitization (sanitize-on-write + sanitize-on-render); `dangerouslySetInnerHTML` only on already-sanitized input; toasts are never HTML | §46.16, §53, §54, §55, §58 |
-| Session hijacking / CSRF | httpOnly + `SameSite` cookies; dual-token JWT with rotation (access 15 min, refresh 7 days); no bearer material in localStorage, Redux, or client logs | §28, §27 (CORS `CLIENT_ORIGIN`, `credentials`) |
-| Operator/query injection | `express-mongo-sanitize` in the fixed chain (ADR-035), applied to every user input before query building; §29 validators as the field-level enforcement gate | §27.2, §29 |
-| Secret exposure | Keys only in `backend/.env` (§10.2); frozen env object (§10.3); backend-only proxy (§16.3); deny-list logging (§9.5); keys never in Vite env, client code, localStorage, Redux, or client logs (SC-7) | §10, §16, §9.5, §26 |
-| Upload-borne attack | Allowlist MIME types and size caps (`AUDIO_ALLOWED_MIME_TYPES`, `AUDIO_MAX_SIZE_BYTES`, `AVATAR_*`, §11.3) enforced by multer before processing; binaries stored as files with metadata-only docs (§22.5); no `filePath` ever reaches the client | §32, §28, §29 |
-| Credential brute force | bcrypt with `BCRYPT_SALT_ROUNDS` (12); the three rate-limit tiers (ADR-029); single-attempt reauth | §28, §27.3 |
-| Provider compromise / forged output | Backend-only proxy (the browser never holds provider credentials); every provider response validated against the §34/§35 schema before storage; "best effort" text never stored | §16, §34, §35 |
-| Information leak via errors | User-facing messages only (§27.5); internals, stack traces and provider names stay server-side (§42.4) | §27, §42 |
-| Infrastructure shadowing | Production static serving never shadows `/api/v1` or the health endpoint | §65.3 |
+| Threat                                                        | Control                                                                                                                                                                                                                                          | Owner                                          |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- |
+| Stored XSS — server-authored HTML rendered in client surfaces | §61.3 double-gate sanitization (sanitize-on-write + sanitize-on-render); `dangerouslySetInnerHTML` only on already-sanitized input; toasts are never HTML                                                                                        | §46.16, §53, §54, §55, §58                     |
+| Session hijacking / CSRF                                      | httpOnly + `SameSite` cookies; dual-token JWT with rotation (access 15 min, refresh 7 days); no bearer material in localStorage, Redux, or client logs                                                                                           | §28, §27 (CORS `CLIENT_ORIGIN`, `credentials`) |
+| Operator/query injection                                      | `express-mongo-sanitize` in the fixed chain (ADR-035), applied to every user input before query building; §29 validators as the field-level enforcement gate                                                                                     | §27.2, §29                                     |
+| Secret exposure                                               | Keys only in `backend/.env` (§10.2); frozen env object (§10.3); backend-only proxy (§16.3); deny-list logging (§9.5); keys never in Vite env, client code, localStorage, Redux, or client logs (SC-7)                                            | §10, §16, §9.5, §26                            |
+| Upload-borne attack                                           | Allowlist MIME types and size caps (`AUDIO_ALLOWED_MIME_TYPES`, `AUDIO_MAX_SIZE_BYTES`, `AVATAR_*`, §11.3) enforced by multer before processing; binaries stored as files with metadata-only docs (§22.5); no `filePath` ever reaches the client | §32, §28, §29                                  |
+| Credential brute force                                        | bcrypt with `BCRYPT_SALT_ROUNDS` (12); the three rate-limit tiers (ADR-029); single-attempt reauth                                                                                                                                               | §28, §27.3                                     |
+| Provider compromise / forged output                           | Backend-only proxy (the browser never holds provider credentials); every provider response validated against the §34/§35 schema before storage; "best effort" text never stored                                                                  | §16, §34, §35                                  |
+| Information leak via errors                                   | User-facing messages only (§27.5); internals, stack traces and provider names stay server-side (§42.4)                                                                                                                                           | §27, §42                                       |
+| Infrastructure shadowing                                      | Production static serving never shadows `/api/v1` or the health endpoint                                                                                                                                                                         | §65.3                                          |
 
 ### 61.3 Rich-text HTML sanitization policy (normative)
 
@@ -13008,7 +13063,7 @@ gates**; no surface may rely on only one:
 
 ### 62.1 Purpose & scope
 
-§62 is the authority for *when and how* data is permanently
+§62 is the authority for _when and how_ data is permanently
 removed (BR-15/BR-16 mechanics): the two-pass in-process sweeper
 (ADR-015), the `ARCHIVED_TTL_SECONDS` retention window, the TTL
 safety net, and the orphan sweep. It exists because the two-path
@@ -13160,15 +13215,15 @@ explicitly closes the §40.7 cross-check on sweeper leftovers.
 
 ### 62.8 Edge-case table
 
-| Case | Behavior |
-|---|---|
-| Restore after deadline, before the sweep | 409 with the window message; removal on the next run (§62.3) |
-| TTL fires before the sweeper | Pass 2 removes the dependents on the next run (§62.4) |
-| Branch still referenced by reports/visits/items | The reference check refuses removal (skip + log); deletion waits for the last reference (§62.3, §20.5) |
-| Binary missing at removal | The doc is still removed with its parent; the missing file is logged, not retried |
-| Unlink permission failure | Logged; retried on the next run (§62.4); bounded by §9.5 |
-| Run overlapping an upload | Temp files are reclaimed by the multer-temp rule (§62.4); the upload controller owns its final move (§32) |
-| Window elapsed during an edit | Retention is deadline-based; removal proceeds (concurrency rule, §62.5) |
+| Case                                            | Behavior                                                                                                  |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Restore after deadline, before the sweep        | 409 with the window message; removal on the next run (§62.3)                                              |
+| TTL fires before the sweeper                    | Pass 2 removes the dependents on the next run (§62.4)                                                     |
+| Branch still referenced by reports/visits/items | The reference check refuses removal (skip + log); deletion waits for the last reference (§62.3, §20.5)    |
+| Binary missing at removal                       | The doc is still removed with its parent; the missing file is logged, not retried                         |
+| Unlink permission failure                       | Logged; retried on the next run (§62.4); bounded by §9.5                                                  |
+| Run overlapping an upload                       | Temp files are reclaimed by the multer-temp rule (§62.4); the upload controller owns its final move (§32) |
+| Window elapsed during an edit                   | Retention is deadline-based; removal proceeds (concurrency rule, §62.5)                                   |
 
 ### 62.9 Verification usage
 
@@ -13217,13 +13272,13 @@ below, not of a test harness.
 
 ### 63.2 Gate taxonomy
 
-| Gate | What it proves | When |
-|---|---|---|
-| Build & syntax gates (§63.3) | The code compiles and passes lint | Every change (§9.7) and phase-gate (§66) |
-| Global grep-gate inventory (§63.4) | The spec-conventions are structurally enforced | Phase gates P5/P7/P8 (§66) |
-| Cross-section owner-mirror checks (§63.5) | A change's sections and their mirrors stay in sync | Same-change review (§9.7, §15.7) |
-| Standalone claims | A section introduces only what its Verification usage claims | Every authored section |
-| Manual acceptance matrix (§63.6) | SC-1…SC-5 behaviors with real artifacts | Named §66 phase gates |
+| Gate                                      | What it proves                                               | When                                     |
+| ----------------------------------------- | ------------------------------------------------------------ | ---------------------------------------- |
+| Build & syntax gates (§63.3)              | The code compiles and passes lint                            | Every change (§9.7) and phase-gate (§66) |
+| Global grep-gate inventory (§63.4)        | The spec-conventions are structurally enforced               | Phase gates P5/P7/P8 (§66)               |
+| Cross-section owner-mirror checks (§63.5) | A change's sections and their mirrors stay in sync           | Same-change review (§9.7, §15.7)         |
+| Standalone claims                         | A section introduces only what its Verification usage claims | Every authored section                   |
+| Manual acceptance matrix (§63.6)          | SC-1…SC-5 behaviors with real artifacts                      | Named §66 phase gates                    |
 
 ### 63.3 Build & syntax gates
 
@@ -13240,24 +13295,24 @@ below, not of a test harness.
 The consolidated gate set every phase gate re-runs; the owning
 section is the rule's authority:
 
-| Gate | Rule | Owner |
-|---|---|---|
-| Logger | No `console.log` in the backend — Winston only | §9.5, ADR-019 |
-| Scripts | Verification scripts print to stdout via `process.stdout.write` — no `console.log` literal | §63.10, §9.5 |
-| Status codes | No numeric HTTP codes — semantic `httpStatus.js` names only | §11.6, §9.7 |
-| Magic values | No literals outside §10/§11 frozen objects | §11.2, §10.3 |
-| Key doctrine | No `.id` property access; primary keys are `_id` | §9.3, §9.7 |
-| Paths to the client | No `filePath` in any client DTO | §22.7, §32 |
-| Non-existent fields | No `saveMode`, `half-day`, `lng`, `lat`, `visitNo`, `supervisorName`, `branchDigest` anywhere | §9.3, §21.2, §52 |
-| Transition authority | Exactly one status transition-guard table | §31.4 |
-| Editor surface | The only editor implementation is `MuiEditor` (§46.16) | §53, §14.4 |
-| ± discipline | No client-side `±`-resolution; tokens verbatim | §53.3, §58, §64 |
-| Toast API | Only `showToast` triggers the toast surface | §60.3 |
-| Network layer | `fetch`/`axios` appear only in `features/apiSlice.js` | §42.7 |
-| Mock gating | No mock registration outside the §40.5 guard | §40.5 |
-| Sweeper timing | Only `SWEEPER_INTERVAL_MS`/`ARCHIVED_TTL_SECONDS` | §62 |
-| TTL count | Exactly one TTL index (Report) | §18.3, §62 |
-| Secret hygiene | No provider keys in `client/`; deny-list terms absent from log sites | §9.5, §61.8 |
+| Gate                 | Rule                                                                                          | Owner            |
+| -------------------- | --------------------------------------------------------------------------------------------- | ---------------- |
+| Logger               | No `console.log` in the backend — Winston only                                                | §9.5, ADR-019    |
+| Scripts              | Verification scripts print to stdout via `process.stdout.write` — no `console.log` literal    | §63.10, §9.5     |
+| Status codes         | No numeric HTTP codes — semantic `httpStatus.js` names only                                   | §11.6, §9.7      |
+| Magic values         | No literals outside §10/§11 frozen objects                                                    | §11.2, §10.3     |
+| Key doctrine         | No `.id` property access; primary keys are `_id`                                              | §9.3, §9.7       |
+| Paths to the client  | No `filePath` in any client DTO                                                               | §22.7, §32       |
+| Non-existent fields  | No `saveMode`, `half-day`, `lng`, `lat`, `visitNo`, `supervisorName`, `branchDigest` anywhere | §9.3, §21.2, §52 |
+| Transition authority | Exactly one status transition-guard table                                                     | §31.4            |
+| Editor surface       | The only editor implementation is `MuiEditor` (§46.16)                                        | §53, §14.4       |
+| ± discipline         | No client-side `±`-resolution; tokens verbatim                                                | §53.3, §58, §64  |
+| Toast API            | Only `showToast` triggers the toast surface                                                   | §60.3            |
+| Network layer        | `fetch`/`axios` appear only in `features/apiSlice.js`                                         | §42.7            |
+| Mock gating          | No mock registration outside the §40.5 guard                                                  | §40.5            |
+| Sweeper timing       | Only `SWEEPER_INTERVAL_MS`/`ARCHIVED_TTL_SECONDS`                                             | §62              |
+| TTL count            | Exactly one TTL index (Report)                                                                | §18.3, §62       |
+| Secret hygiene       | No provider keys in `client/`; deny-list terms absent from log sites                          | §9.5, §61.8      |
 
 ### 63.5 Cross-section owner-mirror checks
 
@@ -13273,14 +13328,14 @@ source.
 
 ### 63.6 Manual acceptance matrix (SC-1 … SC-5)
 
-| Success criterion | Manual check | Run point (per §66) |
-|---|---|---|
-| SC-1 — transcription accuracy | Real Amharic audio walk through the §52 wizard: chunk-attach → transcribe → review; re-transcription available and working (§33) | P7 backend validation; DoD item 4 (§2.6) |
-| SC-2 — format & tone match | Generated output compared against the §6.8 samples (structure + tone, Type-1 and Type-2) | P7, then P8 regression |
-| SC-3 — surgical corrections | Mode-1/2/3 correction on one section; the §35 diff verification leaves unrelated sections byte-identical | P7 (service), P8 (UI) |
-| SC-4 — full loop, both types | End-to-end record → transcribe → review → generate → correct → export for a Type-1 day and a Type-2 day (§6.4) | P7 |
-| SC-5 — five-format export | PDF (print), TXT, CSV, XLSX reproduce the report content; Google Docs shows the ENABLED-flag stub behavior (§37.3) or the live document | P8 |
-| SC-6/SC-7 — engineering & security gates | The §63.3/§63.4 gates pass; key locations verified | Every phase gate, full sweep at P5/P8 |
+| Success criterion                        | Manual check                                                                                                                            | Run point (per §66)                      |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| SC-1 — transcription accuracy            | Real Amharic audio walk through the §52 wizard: chunk-attach → transcribe → review; re-transcription available and working (§33)        | P7 backend validation; DoD item 4 (§2.6) |
+| SC-2 — format & tone match               | Generated output compared against the §6.8 samples (structure + tone, Type-1 and Type-2)                                                | P7, then P8 regression                   |
+| SC-3 — surgical corrections              | Mode-1/2/3 correction on one section; the §35 diff verification leaves unrelated sections byte-identical                                | P7 (service), P8 (UI)                    |
+| SC-4 — full loop, both types             | End-to-end record → transcribe → review → generate → correct → export for a Type-1 day and a Type-2 day (§6.4)                          | P7                                       |
+| SC-5 — five-format export                | PDF (print), TXT, CSV, XLSX reproduce the report content; Google Docs shows the ENABLED-flag stub behavior (§37.3) or the live document | P8                                       |
+| SC-6/SC-7 — engineering & security gates | The §63.3/§63.4 gates pass; key locations verified                                                                                      | Every phase gate, full sweep at P5/P8    |
 
 ### 63.7 SC-8 metric discipline
 
@@ -13294,7 +13349,7 @@ after registration (SC-8, §2.4; §69.2 mechanics).
 
 ### 63.8 Verification usage
 
-- This section *is* the gate taxonomy: the §66 phase gates run
+- This section _is_ the gate taxonomy: the §66 phase gates run
   §63.3/§63.4/§63.6 at their named points; the §9.7 hygiene
   checklist re-applies per change.
 - Grep gates: no test-framework package in either manifest
@@ -13417,17 +13472,17 @@ below by construction.
 
 ### 64.3 Bounded resource rules
 
-| Bound | Value (home) | Effect |
-|---|---|---|
-| Clip duration cap | `AUDIO_MAX_DURATION_SEC` = 900 (§11.3) | No unbounded recordings |
-| Clip size cap | `AUDIO_MAX_SIZE_BYTES` = 52428800 (§11.3) | Upload memory/storage bounded at multer |
-| STT chunk cap | `ADDIS_AI_STT_MAX_DURATION_SEC` = 60 (§11.3) | Chunked transcription keeps provider calls bounded (§33) |
-| AI call timeout | `AI_TIMEOUT_MS` (default 30000, §10.4) | Requests never hang unbounded |
-| AI retries | `AI_PROVIDER_RETRIES` = 3 at 1→2→4 s (§11.3) | Bounded retry window per §16.5 |
-| Rate tiers | global 15 min/100 · auth 15 min/20 · AI 1 min/10 (§11.3, §27) | The app-level guard before provider quotas |
-| Pagination | default 10, max 100, server-side (ADR-034, §11.3) | Lists never grow unbounded on the client |
-| Route loading | lazy per route (ADR-025, §41) | No monolithic initial bundle |
-| Retention | `ARCHIVED_TTL_SECONDS` = 2592000 (§62) | Storage stays bounded over time |
+| Bound             | Value (home)                                                  | Effect                                                   |
+| ----------------- | ------------------------------------------------------------- | -------------------------------------------------------- |
+| Clip duration cap | `AUDIO_MAX_DURATION_SEC` = 900 (§11.3)                        | No unbounded recordings                                  |
+| Clip size cap     | `AUDIO_MAX_SIZE_BYTES` = 52428800 (§11.3)                     | Upload memory/storage bounded at multer                  |
+| STT chunk cap     | `ADDIS_AI_STT_MAX_DURATION_SEC` = 60 (§11.3)                  | Chunked transcription keeps provider calls bounded (§33) |
+| AI call timeout   | `AI_TIMEOUT_MS` (default 30000, §10.4)                        | Requests never hang unbounded                            |
+| AI retries        | `AI_PROVIDER_RETRIES` = 3 at 1→2→4 s (§11.3)                  | Bounded retry window per §16.5                           |
+| Rate tiers        | global 15 min/100 · auth 15 min/20 · AI 1 min/10 (§11.3, §27) | The app-level guard before provider quotas               |
+| Pagination        | default 10, max 100, server-side (ADR-034, §11.3)             | Lists never grow unbounded on the client                 |
+| Route loading     | lazy per route (ADR-025, §41)                                 | No monolithic initial bundle                             |
+| Retention         | `ARCHIVED_TTL_SECONDS` = 2592000 (§62)                        | Storage stays bounded over time                          |
 
 ### 64.4 Concurrency posture
 
@@ -13449,16 +13504,16 @@ The `±` prefix (§35.3) marks **official/entitled text the user
 must not freely alias**: the fixed structural labels of the
 official report format. The vocabulary is:
 
-| Token (prefixed `±`) | Official text it maps to | Home |
-|---|---|---|
-| `±ቀን` | Date line of the format | §6.3 field 1 |
-| `±ብራንች` | Branch line (Type-1/Type-2 join) | §6.3 field 2 |
-| `±ስም` | Supervisor name line | §6.3 field 3 |
-| `±ስራ የገባሁበት ሰዓት` | Work-start / per-branch time-range lines | §6.3 field 4 |
-| `±የተሰሩ ስራዎች` | Completed-activities heading | §6.3 field 5 |
-| `±መፍትሄ የሚፈሉ ጉዳዮች` | Issues-heading | §6.3 field 6 |
-| `±አጠቃላይ አስተያየት` | General-opinion heading | §6.3 field 7 |
-| `±ከስራ የወጣሁበት ሰዓት` | Work-exit line | §6.3 field 8 |
+| Token (prefixed `±`) | Official text it maps to                 | Home         |
+| -------------------- | ---------------------------------------- | ------------ |
+| `±ቀን`                | Date line of the format                  | §6.3 field 1 |
+| `±ብራንች`              | Branch line (Type-1/Type-2 join)         | §6.3 field 2 |
+| `±ስም`                | Supervisor name line                     | §6.3 field 3 |
+| `±ስራ የገባሁበት ሰዓት`     | Work-start / per-branch time-range lines | §6.3 field 4 |
+| `±የተሰሩ ስራዎች`         | Completed-activities heading             | §6.3 field 5 |
+| `±መፍትሄ የሚፈሉ ጉዳዮች`    | Issues-heading                           | §6.3 field 6 |
+| `±አጠቃላይ አስተያየት`      | General-opinion heading                  | §6.3 field 7 |
+| `±ከስራ የወጣሁበት ሰዓት`    | Work-exit line                           | §6.3 field 8 |
 
 - The token prefix is a constant: `OFFICIAL_TOKEN_PREFIX` =
   `'±'` (§11.3, added in the same change as this section).
@@ -13594,7 +13649,7 @@ One Express process serves the whole product:
 ### 65.5 Runtime operations
 
 - **Health:** `GET /api/v1/health` → 200 `{ success, message,
-  data: { status, uptime } }` — unauthenticated, no database
+data: { status, uptime } }` — unauthenticated, no database
   touch, excluded from rate-limit tiers (§26.6).
 - **Shutdown:** the ADR-013 protocol on `SIGINT`/`SIGTERM` —
   stop accepting connections, clear the sweeper timer (§26.6,
@@ -13764,13 +13819,13 @@ decision, and the move is recorded in the §69.4 register with
 date and amendment citation. The rows below are the carrying
 records; the conditions stay in §4.2:
 
-| Feature | Re-admission conditions (from §4.2) | Costs it would add |
-|---|---|---|
-| D1 TTS | User request with concrete use case; new phase in §66; audio-output dependency added to §13 | new phase, §13 change |
-| D2 Realtime | New phase in §66; streaming component in §12/§33; performance targets in §64 | new phase, §12/§33/§64 changes |
-| D3 Native apps | New phase in §66; separate client (§41) and store deployment; §13 change | new phase, §41/§13 changes |
-| D4 RBAC | New phase in §66; user model (§19) and auth (§28) redesign; ADR-036 reversal | new phase, §19/§28/§14 changes |
-| D5 Translation | New phase in §66; translation provider design (§16) and language policy (§7) | new phase, §16/§7 changes |
+| Feature        | Re-admission conditions (from §4.2)                                                         | Costs it would add             |
+| -------------- | ------------------------------------------------------------------------------------------- | ------------------------------ |
+| D1 TTS         | User request with concrete use case; new phase in §66; audio-output dependency added to §13 | new phase, §13 change          |
+| D2 Realtime    | New phase in §66; streaming component in §12/§33; performance targets in §64                | new phase, §12/§33/§64 changes |
+| D3 Native apps | New phase in §66; separate client (§41) and store deployment; §13 change                    | new phase, §41/§13 changes     |
+| D4 RBAC        | New phase in §66; user model (§19) and auth (§28) redesign; ADR-036 reversal                | new phase, §19/§28/§14 changes |
+| D5 Translation | New phase in §66; translation provider design (§16) and language policy (§7)                | new phase, §16/§7 changes      |
 
 ### 66.8 Uninstalled-behavior gate
 
@@ -13791,12 +13846,12 @@ entrance gates and §66.6 discipline), and its **exit gate**
 
 **P1 — Foundations & configuration.**
 
-| Task | Sub-tasks | Owning sections |
-|---|---|---|
-| Repo standing | Verify the §15 trees match tracked files; clean untracked build artifacts; confirm manifests match §13.3/§13.4 | §15, §13 |
-| Environment | `.env` contract per §10; fail-fast boot prototype (§26.2) | §10, §26 |
-| Constants | `constants.js` + `httpStatus.js` skeletons per §11 with all §11 tables transcribed | §11 |
-| Phase records | Initialize the §66.3 working files | §66.3 |
+| Task          | Sub-tasks                                                                                                      | Owning sections |
+| ------------- | -------------------------------------------------------------------------------------------------------------- | --------------- |
+| Repo standing | Verify the §15 trees match tracked files; clean untracked build artifacts; confirm manifests match §13.3/§13.4 | §15, §13        |
+| Environment   | `.env` contract per §10; fail-fast boot prototype (§26.2)                                                      | §10, §26        |
+| Constants     | `constants.js` + `httpStatus.js` skeletons per §11 with all §11 tables transcribed                             | §11             |
+| Phase records | Initialize the §66.3 working files                                                                             | §66.3           |
 
 Install & amend: none (both manifests already hold the §13.3/
 §13.4 base). Exit gate: §9.7 hygiene pass; §15 tree ↔ git diff
@@ -13804,12 +13859,12 @@ matches; env read only via the frozen `env` object.
 
 **P2 — Design system & theme.**
 
-| Task | Sub-tasks | Owning sections |
-|---|---|---|
-| Theme tokens | §43 palette/type/surfaces; Ethiopic content face; §44 overrides | §43, §44 |
-| Responsive system | §45 breakpoints and motion | §45 |
-| Component belt | The §46.1–§46.17 reusable components (belt first, pages later) | §46 |
-| Favicon | Content decision + asset | §43, §15.5 |
+| Task              | Sub-tasks                                                       | Owning sections |
+| ----------------- | --------------------------------------------------------------- | --------------- |
+| Theme tokens      | §43 palette/type/surfaces; Ethiopic content face; §44 overrides | §43, §44        |
+| Responsive system | §45 breakpoints and motion                                      | §45             |
+| Component belt    | The §46.1–§46.17 reusable components (belt first, pages later)  | §46             |
+| Favicon           | Content decision + asset                                        | §43, §15.5      |
 
 Install & amend: `@fontsource/noto-serif-ethiopic` (theme phase,
 §13.5); amend §13.4 and §15.5 in the same commit. Exit gate:
@@ -13818,12 +13873,12 @@ states enumerate §60.
 
 **P3 — Frontend foundation & network.**
 
-| Task | Sub-tasks | Owning sections |
-|---|---|---|
-| Entry & routing | App shell, routes and lazy loading (ADR-025); guards §41.5 | §41, §47 |
-| Network layer | `apiSlice` descriptor, reauth chain, envelope unwrap (§42) | §42 |
-| Auth pages | Landing/Login/Register against the §28 contract | §48 |
-| Mock adapter | The §66.10 adapter wired at the §42 boundary | §66.10, §40 |
+| Task            | Sub-tasks                                                  | Owning sections |
+| --------------- | ---------------------------------------------------------- | --------------- |
+| Entry & routing | App shell, routes and lazy loading (ADR-025); guards §41.5 | §41, §47        |
+| Network layer   | `apiSlice` descriptor, reauth chain, envelope unwrap (§42) | §42             |
+| Auth pages      | Landing/Login/Register against the §28 contract            | §48             |
+| Mock adapter    | The §66.10 adapter wired at the §42 boundary               | §66.10, §40     |
 
 Install & amend: none (the adapter is a plain module, §66.10).
 Exit gate: auth flows, guards and §42.3/§42.4 rules verified
@@ -13831,14 +13886,14 @@ against the adapter with §40 fixtures.
 
 **P4 — Frontend feature pages.**
 
-| Task | Sub-tasks | Owning sections |
-|---|---|---|
-| Dashboard | KPIs/charts/latest per §49 | §49, §38 contract |
-| Reports list & details | §50 grid, §51 details incl. editor read-only surface | §50, §51 |
-| Wizard | §52 steps 1–5 incl. recorder and review | §52, §53 |
-| Correction & chat | §54 Modes 1–3, §55 conversation UI | §54, §55 |
-| Branches, profile, exports, search | §56, §57, §58 (print/TXT/XLSX/CSV), §59 | §56–§59 |
-| Editor install | `MuiEditor` (TipTap + dompurify) + toolbar per ADR-038 | §46.16, §53, §14.4 |
+| Task                               | Sub-tasks                                              | Owning sections    |
+| ---------------------------------- | ------------------------------------------------------ | ------------------ |
+| Dashboard                          | KPIs/charts/latest per §49                             | §49, §38 contract  |
+| Reports list & details             | §50 grid, §51 details incl. editor read-only surface   | §50, §51           |
+| Wizard                             | §52 steps 1–5 incl. recorder and review                | §52, §53           |
+| Correction & chat                  | §54 Modes 1–3, §55 conversation UI                     | §54, §55           |
+| Branches, profile, exports, search | §56, §57, §58 (print/TXT/XLSX/CSV), §59                | §56–§59            |
+| Editor install                     | `MuiEditor` (TipTap + dompurify) + toolbar per ADR-038 | §46.16, §53, §14.4 |
 
 Decision point: **OQ-007 landed** here (editor phase, §69):
 the `raw`/`latest` storage format was decided on 2026-08-15
@@ -13858,11 +13913,11 @@ stub, §37.3).
 
 **P5 — Frontend integration readiness & hardening.**
 
-| Task | Sub-tasks | Owning sections |
-|---|---|---|
-| Readiness sweep | Full §63.3/§63.4 gate run; every page walked through loading/empty/error/success with fixtures | §63, §60 |
-| Manual walks | §63.6 SC-1…SC-5 fixture-driven pre-backend walks (SC-1 final only at P7) | §63.6 |
-| Hardening | §61 client-side rules (sanitize-on-render where stored HTML exists), §64 no-client-± greps | §61, §64 |
+| Task            | Sub-tasks                                                                                      | Owning sections |
+| --------------- | ---------------------------------------------------------------------------------------------- | --------------- |
+| Readiness sweep | Full §63.3/§63.4 gate run; every page walked through loading/empty/error/success with fixtures | §63, §60        |
+| Manual walks    | §63.6 SC-1…SC-5 fixture-driven pre-backend walks (SC-1 final only at P7)                       | §63.6           |
+| Hardening       | §61 client-side rules (sanitize-on-render where stored HTML exists), §64 no-client-± greps     | §61, §64        |
 
 Install & amend: none. Exit gate: step-5 review — the frontend
 is declared **integration-ready**: every §42 contract has a
@@ -13871,14 +13926,14 @@ yet.
 
 **P6 — Backend foundation & domain APIs.**
 
-| Task | Sub-tasks | Owning sections |
-|---|---|---|
-| Foundation | §26 boot/logger/health/shutdown; §27 chain, tiers, envelope, sessions | §26, §27 |
-| Models | §19–§24 with §18 conventions, indexes, TTL declarations | §19–§24, §18 |
-| Identity | §28 auth, sessions, OAuth stub; §29 validators | §28, §29 |
-| Domain APIs | §30 branches; §31 reports & status machine; §32 uploads; §33 STT; §34 generation; §35 correction; §36 chat | §30–§36 |
-| Aggregations | §37 exports (content surface + docs stub), §38 analytics, §39 search | §37–§39 |
-| Seeding | §40 mock seed/wipe endpoints | §40 |
+| Task         | Sub-tasks                                                                                                  | Owning sections |
+| ------------ | ---------------------------------------------------------------------------------------------------------- | --------------- |
+| Foundation   | §26 boot/logger/health/shutdown; §27 chain, tiers, envelope, sessions                                      | §26, §27        |
+| Models       | §19–§24 with §18 conventions, indexes, TTL declarations                                                    | §19–§24, §18    |
+| Identity     | §28 auth, sessions, OAuth stub; §29 validators                                                             | §28, §29        |
+| Domain APIs  | §30 branches; §31 reports & status machine; §32 uploads; §33 STT; §34 generation; §35 correction; §36 chat | §30–§36         |
+| Aggregations | §37 exports (content surface + docs stub), §38 analytics, §39 search                                       | §37–§39         |
+| Seeding      | §40 mock seed/wipe endpoints                                                                               | §40             |
 
 Install & amend: none planned (backend manifest is final per
 §13.3; the NVIDIA helper is P7-conditional, §16.4). §15.4 tree
@@ -13888,12 +13943,12 @@ table (§31.4); session template on every write (§27.7).
 
 **P7 — Backend integration & transport.**
 
-| Task | Sub-tasks | Owning sections |
-|---|---|---|
-| Real transport | Client switches to the real API through §42; the §66.10 adapter is **deleted** | §42 |
-| Transport helper | Evaluate the §16.4 condition; install the NVIDIA multipart helper **only if** it holds — never proactively | §16.4, §13.5 |
-| Retention live | §62 sweeper validated: archive → window → sweep; TTL safety net; orphan pass | §62 |
-| Manual acceptance | §63.6 SC-1 real-Amharic walk; SC-3 surgical check; SC-4 full loop both types | §63.6 |
+| Task              | Sub-tasks                                                                                                  | Owning sections |
+| ----------------- | ---------------------------------------------------------------------------------------------------------- | --------------- |
+| Real transport    | Client switches to the real API through §42; the §66.10 adapter is **deleted**                             | §42             |
+| Transport helper  | Evaluate the §16.4 condition; install the NVIDIA multipart helper **only if** it holds — never proactively | §16.4, §13.5    |
+| Retention live    | §62 sweeper validated: archive → window → sweep; TTL safety net; orphan pass                               | §62             |
+| Manual acceptance | §63.6 SC-1 real-Amharic walk; SC-3 surgical check; SC-4 full loop both types                               | §63.6           |
 
 Install & amend: conditional helper per §16.4 (amend §13.3 in
 the same commit if installed). Exit gate: SC-1/SC-3/SC-4 pass;
@@ -13901,12 +13956,12 @@ mock-adapter grep gate clean (§66.10).
 
 **P8 — Deployment & hardening.**
 
-| Task | Sub-tasks | Owning sections |
-|---|---|---|
-| Deployment | §65 contract executed (production sign-off waits on OQ-003; dev-env deployment otherwise) | §65, §69 |
-| Security re-sweep | §61 hardening walk: XSS double-gate, secret hygiene, deny-list logging | §61 |
-| Retention soak | Sweeper across development cycles; §62.8 edge cases exercised | §62 |
-| Full gates | §63.6 full matrix incl. SC-5 five-format export; DoD items 1–4 | §63, §2.6 |
+| Task              | Sub-tasks                                                                                 | Owning sections |
+| ----------------- | ----------------------------------------------------------------------------------------- | --------------- |
+| Deployment        | §65 contract executed (production sign-off waits on OQ-003; dev-env deployment otherwise) | §65, §69        |
+| Security re-sweep | §61 hardening walk: XSS double-gate, secret hygiene, deny-list logging                    | §61             |
+| Retention soak    | Sweeper across development cycles; §62.8 edge cases exercised                             | §62             |
+| Full gates        | §63.6 full matrix incl. SC-5 five-format export; DoD items 1–4                            | §63, §2.6       |
 
 Install & amend: none beyond the approved plan. Exit gate: DoD
 §2.6 complete; §63.4 full sweep; step-5 review closes the phase.
@@ -13928,7 +13983,7 @@ end-to-end through a **client-side development mock adapter**:
   per §40/§25 — the pages and their §60 states are exercised,
   while accuracy claims are explicitly deferred to P7 (SC-1).
   Round-7: the STT-only endpoint (`POST
-  /reports/:reportId/corrections/transcripts`, §31.6) resolves with the
+/reports/:reportId/corrections/transcripts`, §31.6) resolves with the
   deterministic canned Amharic instruction text (the same string
   the direct-voice correction branch transcribes to) — the dialog
   exercises its real fill-the-field/Apply flow; the canned text is
@@ -13968,7 +14023,7 @@ end-to-end through a **client-side development mock adapter**:
   empty TipTap doc serializes as `<p></p>` (truthy); the same
   422 + `content` fieldError covers both the empty string and
   markup-only payloads. (2) **Report list default** — `GET
-  /reports` returns **all** rows of the user when `isArchived` is
+/reports` returns **all** rows of the user when `isArchived` is
   absent (explicit `"true"`/`"false"` still filter), so archived
   rows and their Restore/Delete actions are exercisable before the
   §50 filter dialog exists (OQ-009); the §31.3 "default hidden"
@@ -14015,7 +14070,7 @@ end-to-end through a **client-side development mock adapter**:
 that could harm correctness, availability, or the user's work,
 with the specification controls that already mitigate them and
 the residual exposure that remains. It exists so that mitigations
-are *owned by sections* (not by habits), and so that accepted
+are _owned by sections_ (not by habits), and so that accepted
 residuals are visible decisions rather than accidents.
 
 - **Owned here (normative).** The risk register (§67.2); the
@@ -14037,33 +14092,33 @@ The register rows cite only existing controls — each citation was
 verified against its owning section at the pass-4 re-derivation
 (2026-08-19) and resolves (§67.5).
 
-| ID | Risk | Existing controls (owner) | Residual | Risk owner |
-|---|---|---|---|---|
-| R-1 | AI provider outage or drift (paid-model drift) | Fallback chain ADR-014 (§16.6); retry schedule §16.5; schema gates §34/§35; the §16.2 paid policy is the current pricing reality (the free-only policy does not apply) | AI actions unavailable until a provider returns; manual report authoring; paid-tier cost exposure while addis remains the default text provider (calibrated against the live account at implementation, §16.2) | §34 |
-| R-2 | Provider API contract drift (endpoint/schema changes) | Structured-output contracts §16.4; response validation §34/§35; adapters isolated | Re-point/version-pin at deploy (§16.8); brief breakage | §16 |
-| R-3 | STT chunk failure | Per-chunk failure marking; the pipeline continues past a failed chunk (§16.5/§33); re-run succeeds from failed/pending audios only (§33.7) | Report stays `pending` until every chunk succeeded (no partial merge is ever persisted, §33.7) → re-run or re-record (§33) | §33 |
-| R-4 | Provider rate-quota storms (429) | App AI tier primary guard (§27.3 — the AI tier caps provider calls); `Retry-After` honor under the tier cap (§16.5; addis `.retryAfter` via the SDK, OQ-011) | Transient 502s with §60 copy; retry affordance; STT chunk marked failed on a persistent 429 (§33) | §27 |
-| R-5 | Session-token theft on a shared device | httpOnly + `SameSite`; dual-token rotation (ADR-004, §28) | Logged-off sessions; re-login | §28 |
-| R-6 | Reauth loops on expiry | Single-refresh rule; fail-through on the refresh call (§42.3) | Silent redirect to login (§42.3) | §42 |
-| R-7 | Orphaned files / disk growth | Orphan sweep §62.4; upload caps §32 | Disk contention until next sweep (≤ interval) | §62 |
-| R-8 | Permanent deletion after the retention window | 409 restore-window semantics (§62.3); two-path lifecycle §17.4 | Deletion is contractually permanent (BR-15) | §62 |
-| R-9 | Corrupt or missing audio binary | Documented mock behavior; play 404 + toast (§32, §60) | Recording lost; re-record | §32 |
-| R-10 | Aborted uploads | Multer limits §32; temp reclaim §62.4 | Temp bytes until reclaimed | §32 |
-| R-11 | Offline connectivity | Offline toast (§60); retry re-runs the same §42 call | Work paused until connected | §60 |
-| R-12 | Editor-choice reversal (TipTap/DOMPurify) | Standing replacement path (§14.4, §13.7) | Migration cost at the editor phase | §46 |
-| R-13 | Rich-content XSS | Double gate §61.3/§61.4; no raw HTML — the TipTap editor's output contract (§46.16) and the §61 sanitize rule before render (§55.3) | Residual surface minimized; defense-in-depth | §61 |
-| R-14 | MongoDB outage | Fail-fast boot — config env validation §26.2 and the DB-connect fail-fast after it (§26.6); health endpoint §26.6 (mounted under `/api/v1`, §26.6 — not §65.5, which is the runtime-ops section) | Complete unavailability during the outage | §26 |
-| R-15 | Concurrent-write conflicts | Session template (§27.7); writes serialize in one session; conflicts surface as toast via §27.5/§60, never silent overwrites (§31.8) — with the chat-row race as the raw 409 that §29 never remaps and the client resolves by re-reading and retrying (§36.6) | One action loses; user retries | §18 |
-| R-16 | Unbounded list growth | Server-side pagination (ADR-034); caps §11.3 | Deeper pages beyond max limits unavailable | §27 |
-| R-17 | Data loss without backups | Two-path lifecycle + reference rule (§17.4); no-backups scope (§12.9, §65.6); sweeper transactions unlink binaries only after commit (§62.3) | **Accepted exposure:** permanent loss on infrastructure failure | §12.9 |
-| R-18 | Node LTS EOL in the environment | LTS binding (§13.2/§65.6) | Upgrade lag on the host | §65 |
-| R-19 | Deployment unknowns (OQ-003) | Topology contract §65; dev-env P8 execution | Production not deployed until closure | §69 |
-| R-20 | Google OAuth open (OQ-004) | Stub + `EXPORT_DOCS_ENABLED` flag (§37.3, §28.6) | Google Docs unavailable; SC-5 partial | §37 |
-| R-21 | Export fidelity (BR-18) | Verbatim serialization; DD-MM-YY strings §58 | Browser print variations (A4/paper) | §58 |
-| R-22 | AI credit exhaustion (addis 402) | SDK typed `.availableBalance`; 402 maps to a 502 envelope with the user-facing top-up message and participates in the fallback chain (§16.5/§16.6) | STT cannot fall back (Addis-only, ADR-001) — transcription blocks until top-up | §16 |
-| R-23 | Ethiopian-calendar conversion errors (incl. the 13-day Gregorian offset and Pagume) | `utils/ethiopianDate.js` + the MUI date adapter as the only calendar path (§46.6); dayjs for all formatting (§43.6) — no native `Date` arithmetic for domain dates | A format/parser defect surfaces to every report date; the SC-2 walk gates the day-name/date mapping (§63.6) | §46 |
-| R-24 | STT accuracy below the acceptance bar | SC-1 gate — real-Amharic walk through the §52 wizard (§63.6); chunking + split settings (§33, ADR-007); the §7.7 language contract | Accuracy is empirically unproven until P7; no numeric claim is asserted (SC-8, §63.7) | §33 |
-| R-25 | addisai SDK dependency (single-vendor transport) | ADR-008 — the SDK replaces any raw HTTP to Addis; §16.4 contracts stay in force; the standing replacement path (§14.4/§13.7) covers SDK-level reversal | SDK defects or breaking releases surface at the addis adapter only (§16.7); no other provider SDK is installed (§13.5) | §16 |
+| ID   | Risk                                                                                | Existing controls (owner)                                                                                                                                                                                                                                     | Residual                                                                                                                                                                                                       | Risk owner |
+| ---- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| R-1  | AI provider outage or drift (paid-model drift)                                      | Fallback chain ADR-014 (§16.6); retry schedule §16.5; schema gates §34/§35; the §16.2 paid policy is the current pricing reality (the free-only policy does not apply)                                                                                        | AI actions unavailable until a provider returns; manual report authoring; paid-tier cost exposure while addis remains the default text provider (calibrated against the live account at implementation, §16.2) | §34        |
+| R-2  | Provider API contract drift (endpoint/schema changes)                               | Structured-output contracts §16.4; response validation §34/§35; adapters isolated                                                                                                                                                                             | Re-point/version-pin at deploy (§16.8); brief breakage                                                                                                                                                         | §16        |
+| R-3  | STT chunk failure                                                                   | Per-chunk failure marking; the pipeline continues past a failed chunk (§16.5/§33); re-run succeeds from failed/pending audios only (§33.7)                                                                                                                    | Report stays `pending` until every chunk succeeded (no partial merge is ever persisted, §33.7) → re-run or re-record (§33)                                                                                     | §33        |
+| R-4  | Provider rate-quota storms (429)                                                    | App AI tier primary guard (§27.3 — the AI tier caps provider calls); `Retry-After` honor under the tier cap (§16.5; addis `.retryAfter` via the SDK, OQ-011)                                                                                                  | Transient 502s with §60 copy; retry affordance; STT chunk marked failed on a persistent 429 (§33)                                                                                                              | §27        |
+| R-5  | Session-token theft on a shared device                                              | httpOnly + `SameSite`; dual-token rotation (ADR-004, §28)                                                                                                                                                                                                     | Logged-off sessions; re-login                                                                                                                                                                                  | §28        |
+| R-6  | Reauth loops on expiry                                                              | Single-refresh rule; fail-through on the refresh call (§42.3)                                                                                                                                                                                                 | Silent redirect to login (§42.3)                                                                                                                                                                               | §42        |
+| R-7  | Orphaned files / disk growth                                                        | Orphan sweep §62.4; upload caps §32                                                                                                                                                                                                                           | Disk contention until next sweep (≤ interval)                                                                                                                                                                  | §62        |
+| R-8  | Permanent deletion after the retention window                                       | 409 restore-window semantics (§62.3); two-path lifecycle §17.4                                                                                                                                                                                                | Deletion is contractually permanent (BR-15)                                                                                                                                                                    | §62        |
+| R-9  | Corrupt or missing audio binary                                                     | Documented mock behavior; play 404 + toast (§32, §60)                                                                                                                                                                                                         | Recording lost; re-record                                                                                                                                                                                      | §32        |
+| R-10 | Aborted uploads                                                                     | Multer limits §32; temp reclaim §62.4                                                                                                                                                                                                                         | Temp bytes until reclaimed                                                                                                                                                                                     | §32        |
+| R-11 | Offline connectivity                                                                | Offline toast (§60); retry re-runs the same §42 call                                                                                                                                                                                                          | Work paused until connected                                                                                                                                                                                    | §60        |
+| R-12 | Editor-choice reversal (TipTap/DOMPurify)                                           | Standing replacement path (§14.4, §13.7)                                                                                                                                                                                                                      | Migration cost at the editor phase                                                                                                                                                                             | §46        |
+| R-13 | Rich-content XSS                                                                    | Double gate §61.3/§61.4; no raw HTML — the TipTap editor's output contract (§46.16) and the §61 sanitize rule before render (§55.3)                                                                                                                           | Residual surface minimized; defense-in-depth                                                                                                                                                                   | §61        |
+| R-14 | MongoDB outage                                                                      | Fail-fast boot — config env validation §26.2 and the DB-connect fail-fast after it (§26.6); health endpoint §26.6 (mounted under `/api/v1`, §26.6 — not §65.5, which is the runtime-ops section)                                                              | Complete unavailability during the outage                                                                                                                                                                      | §26        |
+| R-15 | Concurrent-write conflicts                                                          | Session template (§27.7); writes serialize in one session; conflicts surface as toast via §27.5/§60, never silent overwrites (§31.8) — with the chat-row race as the raw 409 that §29 never remaps and the client resolves by re-reading and retrying (§36.6) | One action loses; user retries                                                                                                                                                                                 | §18        |
+| R-16 | Unbounded list growth                                                               | Server-side pagination (ADR-034); caps §11.3                                                                                                                                                                                                                  | Deeper pages beyond max limits unavailable                                                                                                                                                                     | §27        |
+| R-17 | Data loss without backups                                                           | Two-path lifecycle + reference rule (§17.4); no-backups scope (§12.9, §65.6); sweeper transactions unlink binaries only after commit (§62.3)                                                                                                                  | **Accepted exposure:** permanent loss on infrastructure failure                                                                                                                                                | §12.9      |
+| R-18 | Node LTS EOL in the environment                                                     | LTS binding (§13.2/§65.6)                                                                                                                                                                                                                                     | Upgrade lag on the host                                                                                                                                                                                        | §65        |
+| R-19 | Deployment unknowns (OQ-003)                                                        | Topology contract §65; dev-env P8 execution                                                                                                                                                                                                                   | Production not deployed until closure                                                                                                                                                                          | §69        |
+| R-20 | Google OAuth open (OQ-004)                                                          | Stub + `EXPORT_DOCS_ENABLED` flag (§37.3, §28.6)                                                                                                                                                                                                              | Google Docs unavailable; SC-5 partial                                                                                                                                                                          | §37        |
+| R-21 | Export fidelity (BR-18)                                                             | Verbatim serialization; DD-MM-YY strings §58                                                                                                                                                                                                                  | Browser print variations (A4/paper)                                                                                                                                                                            | §58        |
+| R-22 | AI credit exhaustion (addis 402)                                                    | SDK typed `.availableBalance`; 402 maps to a 502 envelope with the user-facing top-up message and participates in the fallback chain (§16.5/§16.6)                                                                                                            | STT cannot fall back (Addis-only, ADR-001) — transcription blocks until top-up                                                                                                                                 | §16        |
+| R-23 | Ethiopian-calendar conversion errors (incl. the 13-day Gregorian offset and Pagume) | `utils/ethiopianDate.js` + the MUI date adapter as the only calendar path (§46.6); dayjs for all formatting (§43.6) — no native `Date` arithmetic for domain dates                                                                                            | A format/parser defect surfaces to every report date; the SC-2 walk gates the day-name/date mapping (§63.6)                                                                                                    | §46        |
+| R-24 | STT accuracy below the acceptance bar                                               | SC-1 gate — real-Amharic walk through the §52 wizard (§63.6); chunking + split settings (§33, ADR-007); the §7.7 language contract                                                                                                                            | Accuracy is empirically unproven until P7; no numeric claim is asserted (SC-8, §63.7)                                                                                                                          | §33        |
+| R-25 | addisai SDK dependency (single-vendor transport)                                    | ADR-008 — the SDK replaces any raw HTTP to Addis; §16.4 contracts stay in force; the standing replacement path (§14.4/§13.7) covers SDK-level reversal                                                                                                        | SDK defects or breaking releases surface at the addis adapter only (§16.7); no other provider SDK is installed (§13.5)                                                                                         | §16        |
 
 ### 67.3 Standing mitigations
 
@@ -14151,81 +14206,81 @@ once and cites it uniformly.
 > discipline is restored here in one change (their terms
 > pre-existed the rows).
 
-| Term | One-line meaning | Home |
-|---|---|---|
-| Report | The day's supervision record (the product's core artifact) | §1, §21 |
-| Type-1 / Type-2 | Single-branch day / multi-visit day | §6.4 |
-| Visit | One branch visit block with `clockIn`/`clockOut`; positional array entry (no key) within `visits[]`; index [0] is the **main-locked** entry (the day's main branch) and is never reordered or removed | §21.2, §31.2-1, §31.9 |
-| Clip | One recorded audio segment bound to the report | §22, §32 |
-| Branch reference | Reports/items hold the branch ObjectId; names resolve by live join | §21.2, §20 |
-| `raw` / `latest` | STT-merged original / the single current-content slot (both on the 1:1 Transcription) | §23, BR-11 |
-| Single undo | Revert `latest` to `raw` while they differ (pre-generation) | §31.6 |
-| Transcription | The report's 1:1 merged STT output row | §23 |
-| Re-transcription | Re-run STT over the report's clips (same-row rewrite, frozen at `generated`) | §23.4, §33 |
-| `±` token | `OFFICIAL_TOKEN_PREFIX`-marked official text | §64.5, §11.3 |
-| Official-format resolution | Server-side, export-time, artifact-only token replacement | §64.6, §37.3 |
-| `±`-display rule | Client renders tokens verbatim with "leave untouched" guidance | §53.3 |
-| Report date | The §6-format date, never the system clock | BR-01 |
-| DD-MM-YY / HH:mm | Ethiopian date / 24-hour zero-padded display conventions | §6.5, §43.6 |
-| Transliteration | English/technical words spelled in Ethiopic script | §7.2 |
-| Chrome vs content | English UI shell strings vs Amharic report content | §7.6 |
-| Fallback chain | Addis AI → Gemini → NVIDIA for generation | ADR-014, §16.6 |
-| Status machine | The four-state forward machine with explicit rewind rows | BR-06, §31.4 |
-| `REPORT_STATUSES` | draft → audio_attached → transcribed → generated | §11.4 |
-| Item | A report's content row (activity / issue / comment) in its own collection | §24A |
-| Archive / restore | Soft two-phase lifecycle step 1 | BR-16, §31.7 |
-| Hard delete | Sweeper pass-1 permanent removal | §62.3 |
-| Retention window | `ARCHIVED_TTL_SECONDS` = 2592000 (30 days) | §62.2, §11.3 |
-| TTL safety net | The single `expireAfterSeconds` index (Report) | §18.3, §62.2 |
-| Sweeper wins races | Parent-deleted-first ordering over the TTL index | §62.2 |
-| Orphan sweep | Sweeper pass 2: unlink retries, race orphans, temp reclaim | §62.4 |
-| Reference check | Branch removal refused while any report/visit/item references it (no dangling, no tombstone) | §17.4, §20 |
-| Seeded fixtures | The §40 deterministic mock set, incl. the persona `ቤዛ አያሌው` | §40.3, §25.3 |
-| Metadata-only audio | Mock audio rows with no physical files | ADR-037, §40.6 |
-| Model registration | `(provider, model, reasoning)` from the locked registries | §11.4, §16.2 |
-| Chunking | 60-second wavSplitter segmentation of STT clips | ADR-007, §33 |
-| Reauth | The single-refresh-attempt client chain | §42.3 |
-| Session transaction | The §27.7 session write template | ADR-018 |
-| Dual-token JWT | httpOnly access/refresh pair with rotation | ADR-004, §28 |
-| Rate tiers | Global/auth/AI limiting windows | ADR-029, §27.3 |
-| Envelope | `{ success, message, data }` response wrapper | §5, §27.4 |
-| DTO transform | The response mapping layer | §17, §27 |
-| Server-side pagination | `docs`-surface list paging; client never aggregates | ADR-034 |
-| States protocol | loading/empty/error/success per surface | ADR-033, §60.2 |
-| `showToast` | The single toast trigger API | §60.3 |
-| Error boundary | The App-level render fallback | §60.8 |
-| `MuiEditor` | The single rich-text editor + read-only renderer | §46.16 |
-| AppShell | The shared layout chrome | §47 |
-| Wizard steps (four) | The creation flow steps: 1. Basic info & Visits → 2. Audio → 3. Transcription → 4. Report (the original five-step list merged Visits into step 1 — the round-report-step amendment) | §52.2 |
-| Modes 1–3 | Content-save / typed-instruction / voice-instruction correction | §54 |
-| Surgical correction | Only addressed sections change (diff-verified) | BR-09, SC-3, §35.3 |
-| Candidate → save flow | Corrected candidates persist only on Save | §35.5 |
-| Mock adapter | Client-side dev module implementing §42 contracts over §40 fixtures | §66.10 |
-| SPA fallback | Production static fallback that never shadows the API | §65.3 |
-| Health endpoint | `GET /api/v1/health`, unauthenticated, no DB touch | §26.6 |
-| Sanitize-on-write / on-render | The §61.3 double gate | §61.3 |
-| Mock-data seeding | The §25-rules-driven dev dataset | ADR-037, §40 |
-| Main-locked | `visits[0]` is the day's main branch entry — never reordered or removed | §31.2-1, §31.9 |
-| Report-detail aggregate | The single response `{ report, transcription: { latest, items } }` that a detail action returns | §34.6 |
-| Single round-trip | One request/response pair carries the whole detail state — no follow-up fetches | §31.6, §34.6 |
-| Ephemeral candidate | The draft correction state that exists only until Save or Cancel (no persisted versioning) | ADR-033, §35.5 |
-| Conditional mount | The mock routes exist only in `development` — mounted by `routes/index.js`, absent otherwise | §40.5 |
-| Top-up message | The user-facing 402 copy: "insufficient AI credits — top up the Addis account" | §16.5, §16.6 |
-| Standing reasoning | The conversation-level reasoning-effort setting applied to every §34/§35 request of that conversation | §24.2, §16.2 |
-| Derived name | `firstName`/`lastName` extracted from the email local part at account creation | §19.2, §48.4 |
-| Ledger band | The dashboard's ruled-paper totals band — a flat ruled surface, not a card | §49.2, §44.6 |
+| Term                          | One-line meaning                                                                                                                                                                                      | Home                  |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| Report                        | The day's supervision record (the product's core artifact)                                                                                                                                            | §1, §21               |
+| Type-1 / Type-2               | Single-branch day / multi-visit day                                                                                                                                                                   | §6.4                  |
+| Visit                         | One branch visit block with `clockIn`/`clockOut`; positional array entry (no key) within `visits[]`; index [0] is the **main-locked** entry (the day's main branch) and is never reordered or removed | §21.2, §31.2-1, §31.9 |
+| Clip                          | One recorded audio segment bound to the report                                                                                                                                                        | §22, §32              |
+| Branch reference              | Reports/items hold the branch ObjectId; names resolve by live join                                                                                                                                    | §21.2, §20            |
+| `raw` / `latest`              | STT-merged original / the single current-content slot (both on the 1:1 Transcription)                                                                                                                 | §23, BR-11            |
+| Single undo                   | Revert `latest` to `raw` while they differ (pre-generation)                                                                                                                                           | §31.6                 |
+| Transcription                 | The report's 1:1 merged STT output row                                                                                                                                                                | §23                   |
+| Re-transcription              | Re-run STT over the report's clips (same-row rewrite, frozen at `generated`)                                                                                                                          | §23.4, §33            |
+| `±` token                     | `OFFICIAL_TOKEN_PREFIX`-marked official text                                                                                                                                                          | §64.5, §11.3          |
+| Official-format resolution    | Server-side, export-time, artifact-only token replacement                                                                                                                                             | §64.6, §37.3          |
+| `±`-display rule              | Client renders tokens verbatim with "leave untouched" guidance                                                                                                                                        | §53.3                 |
+| Report date                   | The §6-format date, never the system clock                                                                                                                                                            | BR-01                 |
+| DD-MM-YY / HH:mm              | Ethiopian date / 24-hour zero-padded display conventions                                                                                                                                              | §6.5, §43.6           |
+| Transliteration               | English/technical words spelled in Ethiopic script                                                                                                                                                    | §7.2                  |
+| Chrome vs content             | English UI shell strings vs Amharic report content                                                                                                                                                    | §7.6                  |
+| Fallback chain                | Addis AI → Gemini → NVIDIA for generation                                                                                                                                                             | ADR-014, §16.6        |
+| Status machine                | The four-state forward machine with explicit rewind rows                                                                                                                                              | BR-06, §31.4          |
+| `REPORT_STATUSES`             | draft → audio_attached → transcribed → generated                                                                                                                                                      | §11.4                 |
+| Item                          | A report's content row (activity / issue / comment) in its own collection                                                                                                                             | §24A                  |
+| Archive / restore             | Soft two-phase lifecycle step 1                                                                                                                                                                       | BR-16, §31.7          |
+| Hard delete                   | Sweeper pass-1 permanent removal                                                                                                                                                                      | §62.3                 |
+| Retention window              | `ARCHIVED_TTL_SECONDS` = 2592000 (30 days)                                                                                                                                                            | §62.2, §11.3          |
+| TTL safety net                | The single `expireAfterSeconds` index (Report)                                                                                                                                                        | §18.3, §62.2          |
+| Sweeper wins races            | Parent-deleted-first ordering over the TTL index                                                                                                                                                      | §62.2                 |
+| Orphan sweep                  | Sweeper pass 2: unlink retries, race orphans, temp reclaim                                                                                                                                            | §62.4                 |
+| Reference check               | Branch removal refused while any report/visit/item references it (no dangling, no tombstone)                                                                                                          | §17.4, §20            |
+| Seeded fixtures               | The §40 deterministic mock set, incl. the persona `ቤዛ አያሌው`                                                                                                                                           | §40.3, §25.3          |
+| Metadata-only audio           | Mock audio rows with no physical files                                                                                                                                                                | ADR-037, §40.6        |
+| Model registration            | `(provider, model, reasoning)` from the locked registries                                                                                                                                             | §11.4, §16.2          |
+| Chunking                      | 60-second wavSplitter segmentation of STT clips                                                                                                                                                       | ADR-007, §33          |
+| Reauth                        | The single-refresh-attempt client chain                                                                                                                                                               | §42.3                 |
+| Session transaction           | The §27.7 session write template                                                                                                                                                                      | ADR-018               |
+| Dual-token JWT                | httpOnly access/refresh pair with rotation                                                                                                                                                            | ADR-004, §28          |
+| Rate tiers                    | Global/auth/AI limiting windows                                                                                                                                                                       | ADR-029, §27.3        |
+| Envelope                      | `{ success, message, data }` response wrapper                                                                                                                                                         | §5, §27.4             |
+| DTO transform                 | The response mapping layer                                                                                                                                                                            | §17, §27              |
+| Server-side pagination        | `docs`-surface list paging; client never aggregates                                                                                                                                                   | ADR-034               |
+| States protocol               | loading/empty/error/success per surface                                                                                                                                                               | ADR-033, §60.2        |
+| `showToast`                   | The single toast trigger API                                                                                                                                                                          | §60.3                 |
+| Error boundary                | The App-level render fallback                                                                                                                                                                         | §60.8                 |
+| `MuiEditor`                   | The single rich-text editor + read-only renderer                                                                                                                                                      | §46.16                |
+| AppShell                      | The shared layout chrome                                                                                                                                                                              | §47                   |
+| Wizard steps (four)           | The creation flow steps: 1. Basic info & Visits → 2. Audio → 3. Transcription → 4. Report (the original five-step list merged Visits into step 1 — the round-report-step amendment)                   | §52.2                 |
+| Modes 1–3                     | Content-save / typed-instruction / voice-instruction correction                                                                                                                                       | §54                   |
+| Surgical correction           | Only addressed sections change (diff-verified)                                                                                                                                                        | BR-09, SC-3, §35.3    |
+| Candidate → save flow         | Corrected candidates persist only on Save                                                                                                                                                             | §35.5                 |
+| Mock adapter                  | Client-side dev module implementing §42 contracts over §40 fixtures                                                                                                                                   | §66.10                |
+| SPA fallback                  | Production static fallback that never shadows the API                                                                                                                                                 | §65.3                 |
+| Health endpoint               | `GET /api/v1/health`, unauthenticated, no DB touch                                                                                                                                                    | §26.6                 |
+| Sanitize-on-write / on-render | The §61.3 double gate                                                                                                                                                                                 | §61.3                 |
+| Mock-data seeding             | The §25-rules-driven dev dataset                                                                                                                                                                      | ADR-037, §40          |
+| Main-locked                   | `visits[0]` is the day's main branch entry — never reordered or removed                                                                                                                               | §31.2-1, §31.9        |
+| Report-detail aggregate       | The single response `{ report, transcription: { latest, items } }` that a detail action returns                                                                                                       | §34.6                 |
+| Single round-trip             | One request/response pair carries the whole detail state — no follow-up fetches                                                                                                                       | §31.6, §34.6          |
+| Ephemeral candidate           | The draft correction state that exists only until Save or Cancel (no persisted versioning)                                                                                                            | ADR-033, §35.5        |
+| Conditional mount             | The mock routes exist only in `development` — mounted by `routes/index.js`, absent otherwise                                                                                                          | §40.5                 |
+| Top-up message                | The user-facing 402 copy: "insufficient AI credits — top up the Addis account"                                                                                                                        | §16.5, §16.6          |
+| Standing reasoning            | The conversation-level reasoning-effort setting applied to every §34/§35 request of that conversation                                                                                                 | §24.2, §16.2          |
+| Derived name                  | `firstName`/`lastName` extracted from the email local part at account creation                                                                                                                        | §19.2, §48.4          |
+| Ledger band                   | The dashboard's ruled-paper totals band — a flat ruled surface, not a card                                                                                                                            | §49.2, §44.6          |
 
 ### 68.4 Administrative keys
 
-| Key | Meaning | Home |
-|---|---|---|
-| BR-xx | Business rule (numbered BR-01 … BR-19) | §5 |
-| ADR-xxx | Architectural decision record (ADR-001 … ADR-038) | §14 |
-| OQ-xxx | Open question (registry) | §69 |
-| D1–D5 | Deferred features (re-admissible) | §4.2 |
-| A1–A6 | Assumptions (registered) | §3.4, §69.3 |
-| SC-x / G-x / F-x | Success criteria / goals / feature list | §2.4 / §2.3 / §3.1.2 |
-| `TODO(open)` | In-code marker for an open-question point | §69.1 |
+| Key              | Meaning                                           | Home                 |
+| ---------------- | ------------------------------------------------- | -------------------- |
+| BR-xx            | Business rule (numbered BR-01 … BR-19)            | §5                   |
+| ADR-xxx          | Architectural decision record (ADR-001 … ADR-038) | §14                  |
+| OQ-xxx           | Open question (registry)                          | §69                  |
+| D1–D5            | Deferred features (re-admissible)                 | §4.2                 |
+| A1–A6            | Assumptions (registered)                          | §3.4, §69.3          |
+| SC-x / G-x / F-x | Success criteria / goals / feature list           | §2.4 / §2.3 / §3.1.2 |
+| `TODO(open)`     | In-code marker for an open-question point         | §69.1                |
 
 ### 68.5 Verification usage
 
@@ -14273,7 +14328,7 @@ content rules: no prose invention outside this registry).
      feature moves to §4.2 with a record here (§4.5).
   4. **SC-8 metrics.** A new quantitative metric registers here
      before any section adopts it (§2.4 SC-8, §63.7).
-  5. **Non-blocking by default.** Only OQ rows marked *blocking*
+  5. **Non-blocking by default.** Only OQ rows marked _blocking_
      in §69.2 gate a phase or a section's finalization.
 - **Explicitly out of scope §69.** No new constant (§11
   unchanged), no path, no package; §69 never decides a question
@@ -14281,23 +14336,23 @@ content rules: no prose invention outside this registry).
 
 ### 69.2 Open Questions register
 
-| OQ | Status | Question | Owning sections | Blocks |
-|---|---|---|---|---|
-| OQ-001 | **CLOSED** (2026-08-09) | Where do generated content and version history live? | §21 | — |
-| OQ-002 | **CLOSED** (2026-08-11) | Required vs optional `clockIn`/`clockOut` at model level | §21.2, §31 | — |
-| OQ-003 | **OPEN** | Deployment target: host, domain, production MongoDB | §65, §12.10 | §65 production sign-off (P8 deployment, §66) |
-| OQ-004 | **OPEN** | Google OAuth: real integration vs stub | §28, §37 | Google Docs export; SC-5 partial (§37.3) |
-| OQ-005 | **CLOSED** (2026-08-10) | Exact dashboard KPI set & charts | §49 | — |
-| OQ-006 | **CLOSED** (2026-08-11) | Export file naming convention | §58 | — |
-| OQ-007 | **CLOSED** (2026-08-15) | `raw`/`latest` storage format: plain text vs rich-text HTML | §21.2, §46.16, §53, §61 | — |
-| OQ-008 | **OPEN** | Landing page: further work wanted by the owner — the round-9 review is not final; polish/concept revision deferred until after all eight phases | §48.2, §66 | Post-P8 owner window (§66.9 P8 / §2.6); non-blocking |
-| OQ-009 | **OPEN** | The Reports filter feature is provisional: the dialog renders a TBD surface — what to filter (status/branch/archived were working guesses), branch single vs multi-select, server pagination of filtered results, and date vs date-range (or both) are unresolved; until closure the page holds no filter state and lists what `GET /reports` returns. **2026-08-20 status note:** §39's global search is LIVE (the §59 dialog's backend — test-05 search group green); the reports-LIST filter dialog and its `search` param remain deferred here | §50.3, §66 | The §50 filter dialog (full implementation; the mock list-all convenience persists until then) |
-| OQ-010 | **OPEN** | The font-size selector in the MuiEditor toolbar does not apply a size — reported through rounds 8.2, 8.3, 8.4, and 8.5 (hard-reload confirmed each time). Three mechanisms were found and fixed statically (nested-chain stored-mark wipe §46.16 r8.3, paragraph-selection UX r8.4, churning seed-sync re-seed §53.3 r8.5), yet the user repro still fails; the remaining cause is UNKNOWN and the fix is NOT fixed — deferred to round-8.6 | §46.16, §53.3, §53.5 | The §46.16 toolbar font-size contract (round-8.6 investigation must start from the live flow: a `[MuiEditor] fontSize dispatch`-style diagnostic + the served-module check, not static analysis alone) |
-| OQ-011 | **OPEN** | Addis AI free-tier limits (60 RPM / 1000 RPD / 3 concurrent requests) — provider-published at research time (2026-08-18); policy-only today, calibrated against the live account at implementation | §16.2, §16.5, §27 | None — the app AI tier (RATE_LIMIT_AI_*) is the primary guard; provider 429s are second-layer |
-| OQ-012 | **OPEN** | The addisai SDK's `SttLanguage` enum accepts am \| om \| en \| ha \| sw while the docs list am \| om — provider self-conflict; moot for the app (am-only, §7.7 reserves om/ti); whichever language activates later follows the SDK enum | §16.4, §33 | None |
-| OQ-013 | **OPEN** | The SDK's `chat_audio_input` + `transcription.clean` single-call option — a future Mode-3 one-call alternative to STT-then-TTT; not adopted (the current two-step path is the §35.2 contract) | §16.4, §35 | None — future option only |
-| OQ-014 | **OPEN** | The Register page's name-reveal line (§48.4) mirrors the §19.2 auto-extraction rule client-side — display-only, the server decides at creation; the preview is marked approximate so a later §19.2 rule change never misleads | §48.4, §19.2, §43.2 | The §48.4 name-reveal line (pass-3 UI/UX amendment) |
-| OQ-015 | **OPEN** (registered 2026-08-22, owner-approved) | **AI-output quality defect ledger — a dedicated authorized backend pass is required BEFORE the Phase-F acceptance walks (SC-2/SC-3):** (a) generation injects narration fragments as extra activity bullets and duplicates an opinion bullet (owner repro 2026-08-22; prompt/render discipline of §34.3–§34.5/§6); (b) schema-less provider paths drift to JSON — a pre-generated correction returned a fenced ```json block that `plainToHtml` wrapped verbatim (live probe 2026-08-22), and a `{"report": …}` payload surfaced in owner testing; the plain-prose carve-out needs a fence/JSON guard with §16.5 retry semantics; (c) STT occasionally duplicates a phrase (provider accuracy — R-24/SC-8 context). The corrections wire itself verified spec-conformant (`data.content`, HTML) by the same live probe | §34.3, §34.4, §34.5, §35.4, §16.4, §16.5, §67 | The Phase-F acceptance walks (SC-2 format & tone, SC-3 surgical corrections); non-blocking for all other work |
+| OQ     | Status                                           | Question                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Owning sections                               | Blocks                                                                                                                                                                                                 |
+| ------ | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| OQ-001 | **CLOSED** (2026-08-09)                          | Where do generated content and version history live?                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | §21                                           | —                                                                                                                                                                                                      |
+| OQ-002 | **CLOSED** (2026-08-11)                          | Required vs optional `clockIn`/`clockOut` at model level                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | §21.2, §31                                    | —                                                                                                                                                                                                      |
+| OQ-003 | **OPEN**                                         | Deployment target: host, domain, production MongoDB                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | §65, §12.10                                   | §65 production sign-off (P8 deployment, §66)                                                                                                                                                           |
+| OQ-004 | **OPEN**                                         | Google OAuth: real integration vs stub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | §28, §37                                      | Google Docs export; SC-5 partial (§37.3)                                                                                                                                                               |
+| OQ-005 | **CLOSED** (2026-08-10)                          | Exact dashboard KPI set & charts                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | §49                                           | —                                                                                                                                                                                                      |
+| OQ-006 | **CLOSED** (2026-08-11)                          | Export file naming convention                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | §58                                           | —                                                                                                                                                                                                      |
+| OQ-007 | **CLOSED** (2026-08-15)                          | `raw`/`latest` storage format: plain text vs rich-text HTML                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | §21.2, §46.16, §53, §61                       | —                                                                                                                                                                                                      |
+| OQ-008 | **OPEN**                                         | Landing page: further work wanted by the owner — the round-9 review is not final; polish/concept revision deferred until after all eight phases                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | §48.2, §66                                    | Post-P8 owner window (§66.9 P8 / §2.6); non-blocking                                                                                                                                                   |
+| OQ-009 | **OPEN**                                         | The Reports filter feature is provisional: the dialog renders a TBD surface — what to filter (status/branch/archived were working guesses), branch single vs multi-select, server pagination of filtered results, and date vs date-range (or both) are unresolved; until closure the page holds no filter state and lists what `GET /reports` returns. **2026-08-20 status note:** §39's global search is LIVE (the §59 dialog's backend — test-05 search group green); the reports-LIST filter dialog and its `search` param remain deferred here                                                                                                                                                                                                                                                                   | §50.3, §66                                    | The §50 filter dialog (full implementation; the mock list-all convenience persists until then)                                                                                                         |
+| OQ-010 | **OPEN**                                         | The font-size selector in the MuiEditor toolbar does not apply a size — reported through rounds 8.2, 8.3, 8.4, and 8.5 (hard-reload confirmed each time). Three mechanisms were found and fixed statically (nested-chain stored-mark wipe §46.16 r8.3, paragraph-selection UX r8.4, churning seed-sync re-seed §53.3 r8.5), yet the user repro still fails; the remaining cause is UNKNOWN and the fix is NOT fixed — deferred to round-8.6                                                                                                                                                                                                                                                                                                                                                                          | §46.16, §53.3, §53.5                          | The §46.16 toolbar font-size contract (round-8.6 investigation must start from the live flow: a `[MuiEditor] fontSize dispatch`-style diagnostic + the served-module check, not static analysis alone) |
+| OQ-011 | **OPEN**                                         | Addis AI free-tier limits (60 RPM / 1000 RPD / 3 concurrent requests) — provider-published at research time (2026-08-18); policy-only today, calibrated against the live account at implementation                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | §16.2, §16.5, §27                             | None — the app AI tier (RATE*LIMIT_AI*\*) is the primary guard; provider 429s are second-layer                                                                                                         |
+| OQ-012 | **OPEN**                                         | The addisai SDK's `SttLanguage` enum accepts am \| om \| en \| ha \| sw while the docs list am \| om — provider self-conflict; moot for the app (am-only, §7.7 reserves om/ti); whichever language activates later follows the SDK enum                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | §16.4, §33                                    | None                                                                                                                                                                                                   |
+| OQ-013 | **OPEN**                                         | The SDK's `chat_audio_input` + `transcription.clean` single-call option — a future Mode-3 one-call alternative to STT-then-TTT; not adopted (the current two-step path is the §35.2 contract)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | §16.4, §35                                    | None — future option only                                                                                                                                                                              |
+| OQ-014 | **OPEN**                                         | The Register page's name-reveal line (§48.4) mirrors the §19.2 auto-extraction rule client-side — display-only, the server decides at creation; the preview is marked approximate so a later §19.2 rule change never misleads                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | §48.4, §19.2, §43.2                           | The §48.4 name-reveal line (pass-3 UI/UX amendment)                                                                                                                                                    |
+| OQ-015 | **OPEN** (registered 2026-08-22, owner-approved) | **AI-output quality defect ledger — a dedicated authorized backend pass is required BEFORE the Phase-F acceptance walks (SC-2/SC-3):** (a) generation injects narration fragments as extra activity bullets and duplicates an opinion bullet (owner repro 2026-08-22; prompt/render discipline of §34.3–§34.5/§6); (b) schema-less provider paths drift to JSON — a pre-generated correction returned a fenced ```json block that `plainToHtml`wrapped verbatim (live probe 2026-08-22), and a`{"report": …}` payload surfaced in owner testing; the plain-prose carve-out needs a fence/JSON guard with §16.5 retry semantics; (c) STT occasionally duplicates a phrase (provider accuracy — R-24/SC-8 context). The corrections wire itself verified spec-conformant (`data.content`, HTML) by the same live probe | §34.3, §34.4, §34.5, §35.4, §16.4, §16.5, §67 | The Phase-F acceptance walks (SC-2 format & tone, SC-3 surgical corrections); non-blocking for all other work                                                                                          |
 
 | **OQ-016** | **OPEN** (registered 2026-08-22; amended same day) | The §30.2.1 branch-detail aggregate's embedded reports grid is server-paginated at the FIXED first page (the route mounts no query chain): the client renders the honest "Latest N of T" caption + View-all link and SUPPRESSES the grid's pagination footer via sx (inert controls would lie); full Actions/selection/CSV otherwise match the §50 surface exactly. A backend query-chain addition would enable real paging but `backend/*` stays untouched without owner instruction | §56.5, §30.2.1 | Non-blocking (presentation-only) |
 | **OQ-017** | **OPEN** (registered 2026-08-22, owner review round) | The Branches Filter dialog is provisional like §50.3's: its one working control is Show-Archived (§30.2); further filters (which fields, date vs range, pagination interplay) are under design and will land together with the reports filter feature | §56.4 | The §56.4 dialog's full surface |
@@ -14335,8 +14390,8 @@ closed 2026-08-20, suite `scripts/test-04-domains.mjs` all green):**
 - **SDK surface fact (recorded in §16.4, 2026-08-20):** the shipped
   addisai ^0.2.0 returns the OpenAI-style `ChatCompletion` for
   `chat.completions.create` (the adapter maps `choices[0].message.
-  content`); the STT surface (`speech.transcribe` → `{ text,
-  confidence, usage }`) matches the §16.4 normalization — the
+content`); the STT surface (`speech.transcribe` → `{ text,
+confidence, usage }`) matches the §16.4 normalization — the
   `requestId` rides `usage_metadata.requestId` (verified live in the
   suite).
 - **Verification gate (2026-08-20, §63.10):** every group green —
@@ -14400,12 +14455,11 @@ checks, zero AI calls):**
   §37.5 payload with live visit names + ± as-is, 422 no-latest,
   archived 200, docs 404 unmounted, BR-13), sourcegates 6 (the §39.2
   exit gate verified LIVE — exactly one text index on branches over
-  {name, location}; no RegExp/$regex in search.service; `$group`
-  confined to the two named homes; no exportedAt). Regressions stay
-  green: test-01 12, test-02 39, test-03 37, test-04 124. **OQ-009
-  status note:** §39's global search is LIVE (the §59 dialog's
-  backend); the §50 reports-LIST filter dialog remains deferred under
-  OQ-009 (the list's `search` param stays inert, D9).
+  {name, location}; no RegExp/$regex in search.service; `$group`confined to the two named homes; no exportedAt). Regressions stay
+green: test-01 12, test-02 39, test-03 37, test-04 124. **OQ-009
+status note:** §39's global search is LIVE (the §59 dialog's
+backend); the §50 reports-LIST filter dialog remains deferred under
+OQ-009 (the list's`search` param stays inert, D9).
 
 **Sub-phase-6 implementation record (seeding & sweepers §40/§25/§62
 — closed 2026-08-20, suite `scripts/test-06-seeding.mjs` all green,
@@ -14469,7 +14523,7 @@ checks, zero AI calls):**
   the §26.6 initial MongoDB connect retries with bounded
   exponential backoff before the fail-fast exit —
   `DB_RETRY_INITIAL_MS` (1000) doubling per attempt, capped at
-  `DB_RETRY_MAX_MS` (30000),   `DB_RETRY_MAX_ATTEMPTS` (10)
+  `DB_RETRY_MAX_MS` (30000), `DB_RETRY_MAX_ATTEMPTS` (10)
   consecutive failures then exit 1 (worst case ≈4–5 min including
   each attempt's own selection-timeout cost; verified live
   2026-08-21 — the 1000/2000/4000/8000 ms escalation).
@@ -14507,8 +14561,7 @@ Records (closed):
 - **Round-report-step resolutions (C1–C10), CLOSED 2026-08-17.**
   The §52 report-step round resolved ten design conflicts by
   owner decision; each cites its deciding amendment:
-  - **C1** — keep the four merged steps (1. Basic info & Visits,
-    2. Audio, 3. Transcription, 4. Report); no five-step split.
+  - **C1** — keep the four merged steps (1. Basic info & Visits, 2. Audio, 3. Transcription, 4. Report); no five-step split.
     Amended: §52.2/§52.3/§52.8/§31.2-1 (merged numbering).
   - **C2** — Edit mode included in the round: the
     `/reports/:reportId/wizard` route + status-matched entry
@@ -14528,9 +14581,9 @@ Records (closed):
     generated-desk card is NOT backfilled this round (deferred
     to §49's round; provisional under OQ-008's pattern).
 - **C8** — the empty body blocks finish with the highlighted
-     field + helper (the §46.4 None→error protocol in the §53.5
-     footer; name fields validated client-side at 1..100 per
-     §46.4 mirrors).
+  field + helper (the §46.4 None→error protocol in the §53.5
+  footer; name fields validated client-side at 1..100 per
+  §46.4 mirrors).
   - **C9** — report-step CTA label = "Create" (Add) / "Finish"
     (Edit) (§52.2/§52.8; the stale step-5 "Finish is not this
     bar's job" note is amended in the same change).
@@ -14560,7 +14613,7 @@ Records (closed):
   (§6.11/§17.4, BR-14 — live reference checks instead, §20.3/
   §20.5/§62); search holds exactly one text index (branches,
   §39); analytics KPIs `{reportsThisMonth, inProgress, generated,
-  activeBranches}` with `GET /analytics/items` reading Item rows
+activeBranches}` with `GET /analytics/items` reading Item rows
   only (§38); sweeper holds exactly one TTL index (Report) with
   branch removal behind the reference check (§62).
 - **Mock-DTO alignment — OPEN (carried by §52+ linking rounds).**
@@ -14579,7 +14632,7 @@ Records (open):
 - **OQ-003 — OPEN.** Deployment target unknowns (host, domain,
   production MongoDB). Until closure: §65 stands as the topology
   contract, P8 runs against the development environment, and
-  production sign-off stays blocked (a *blocking* row). Closure
+  production sign-off stays blocked (a _blocking_ row). Closure
   path: an owner decision recorded here with the §65.9
   verification updated in the same change.
 - **OQ-004 — OPEN.** Google OAuth real vs stub. Until closure:
@@ -14602,7 +14655,7 @@ Records (open):
   final — polish and/or concept revision are deferred until
   after all eight phases. Until closure: the §48.2 composition
   stands as delivered and nothing in the §66 P3 exit gate
-  depends on it (*non-blocking* row). Closure: an owner
+  depends on it (_non-blocking_ row). Closure: an owner
   decision recorded here with the §48.2 composition amended in
   the same change (§66.6).
 - **OQ-009 — OPEN.** Registered at the R3-fix round (owner
@@ -14644,11 +14697,11 @@ Records (open):
   change.
 - **S12 text-generation contracts + addisai SDK — CLOSED
   2026-08-18 (owner: "proceed" on the S12 plan).** §16 derived
-against the SDK source: addisai ^0.2.0 adopted for all Addis
-   traffic (STT `speech.transcribe` and TTT
-   `chat.completions.create` — the SDK's method surface, wire
-   targets §16.4; no raw HTTP, §16.8 SDK gate); the SDK sends no
-   `model` (display id only),
+  against the SDK source: addisai ^0.2.0 adopted for all Addis
+  traffic (STT `speech.transcribe` and TTT
+  `chat.completions.create` — the SDK's method surface, wire
+  targets §16.4; no raw HTTP, §16.8 SDK gate); the SDK sends no
+  `model` (display id only),
   no `persona`, no `topP`/`topK` (gemini/nvidia-only, §11.3);
   retries SDK-managed (`maxRetries: AI_PROVIDER_RETRIES`,
   `timeout: AI_TIMEOUT_MS`, §16.7); typed `.retryAfter`/`.availableBalance`;
@@ -14691,7 +14744,7 @@ review file is resolved as follows:
 
 - **C1 (kernel) — RESOLVED, owner-approved.** §6.4/§21.2/BR-03:
   the main branch is always the first visit (`visits[0].branch
-  === branch`), `visits` ≥ 1 always, **Type = visits.length**
+=== branch`), `visits` ≥ 1 always, **Type = visits.length**
   (the "1 + visits.length" form retired). Applied §6.4, §5 BR-03,
   §6.6/§6.10 locked decisions, §21.2 field registry, §21.7,
   §31.2-1/§31.2-2, §31.9.
@@ -14933,14 +14986,14 @@ The operative index of the §3.4 boundaries table (its rows are
 the home; this table is the operational form — kept in sync by
 the same change that touches §3.4):
 
-| # | Assumption (index form) |
-|---|---|
-| A1 | One web app — client + backend, no satellite tools |
-| A2 | One person per account; no shared accounts |
-| A3 | Branch and record scope = the registering user (§3.2.3) |
-| A4 | A report is per date (format date, not the clock); multi-clip days allowed (BR-01/BR-02) |
-| A5 | Both format types supported: Type-1 single branch, Type-2 multi-visit with per-branch ranges |
-| A6 | Amharic first-class; English/technical terms transliterated; UI stays English (§1.7/§7) |
+| #   | Assumption (index form)                                                                      |
+| --- | -------------------------------------------------------------------------------------------- |
+| A1  | One web app — client + backend, no satellite tools                                           |
+| A2  | One person per account; no shared accounts                                                   |
+| A3  | Branch and record scope = the registering user (§3.2.3)                                      |
+| A4  | A report is per date (format date, not the clock); multi-clip days allowed (BR-01/BR-02)     |
+| A5  | Both format types supported: Type-1 single branch, Type-2 multi-visit with per-branch ranges |
+| A6  | Amharic first-class; English/technical terms transliterated; UI stays English (§1.7/§7)      |
 
 **Extension rule.** A new assumption is written in §3.4 first and
 mirrored here in the same change; §69 never invents an
@@ -14951,13 +15004,13 @@ assumption that §3.4 does not state.
 Re-admission mechanics live in §4.5/§66.7; this register carries
 the records:
 
-| Feature | Status | Re-admission record |
-|---|---|---|
-| D1 TTS | Deferred (§4.2) | None to date |
-| D2 Realtime | Deferred (§4.2) | None to date |
-| D3 Native apps | Deferred (§4.2) | None to date |
-| D4 RBAC | Deferred (§4.2; ADR-036 governs) | None to date |
-| D5 Translation | Deferred (§4.2) | None to date |
+| Feature        | Status                           | Re-admission record |
+| -------------- | -------------------------------- | ------------------- |
+| D1 TTS         | Deferred (§4.2)                  | None to date        |
+| D2 Realtime    | Deferred (§4.2)                  | None to date        |
+| D3 Native apps | Deferred (§4.2)                  | None to date        |
+| D4 RBAC        | Deferred (§4.2; ADR-036 governs) | None to date        |
+| D5 Translation | Deferred (§4.2)                  | None to date        |
 
 A re-admission appends date + amendment citation to the row,
 removes the item from §4.2, and adds the phase to §66.9 in the

@@ -395,52 +395,52 @@
   በአጠቃላይ በሦስቱም ቅርንጫፎች የሥራ እንቅስቃሴው ጥሩ ነበር።
 
     ከስራ የወጣሁበት ሰዓት: 12:30
-    ```
+  ```
 
-    ```text
-    ቀን: 22-10-18
-    ብራንች: መድኃኒዓለም
-    ስም: ቤዛ አያሌው
-    ስራ የገባሁበት ሰዓት: 01:55
+  ```text
+  ቀን: 22-10-18
+  ብራንች: መድኃኒዓለም
+  ስም: ቤዛ አያሌው
+  ስራ የገባሁበት ሰዓት: 01:55
 
-    የተሰሩ ስራዎች:
-    በቼክሊስቱ መሰረት በመድኃኒዓለም ቅርንጫፍ የሚከናወኑ መደበኛ የአሰራር ሂደቶች፣ የንፅህና አጠባበቅ ሁኔታ እና የሰራተኞች ዝግጁነት በተገቢው መልኩ መሆናቸውን አረጋግጫለሁ።
-    ኤፍሬም በህመም እረፍት ላይ ስለነበር የእሱን የሥራ ቦታ ሸፍኜያለሁ።
+  የተሰሩ ስራዎች:
+  በቼክሊስቱ መሰረት በመድኃኒዓለም ቅርንጫፍ የሚከናወኑ መደበኛ የአሰራር ሂደቶች፣ የንፅህና አጠባበቅ ሁኔታ እና የሰራተኞች ዝግጁነት በተገቢው መልኩ መሆናቸውን አረጋግጫለሁ።
+  ኤፍሬም በህመም እረፍት ላይ ስለነበር የእሱን የሥራ ቦታ ሸፍኜያለሁ።
 
-    መፍትሄ የሚፈሉ ጉዳዮች:
-    በዋናው መግቢያ በር ላይ የሚቀመጠው ምንጣፍ (ካርፔት) እንዲገዛልን ቀደም ሲል ጠይቄ የነበረ ሲሆን አሁንም በተቻለ ፍጥነት እንዲሟላልን እጠይቃለሁ።
+  መፍትሄ የሚፈሉ ጉዳዮች:
+  በዋናው መግቢያ በር ላይ የሚቀመጠው ምንጣፍ (ካርፔት) እንዲገዛልን ቀደም ሲል ጠይቄ የነበረ ሲሆን አሁንም በተቻለ ፍጥነት እንዲሟላልን እጠይቃለሁ።
 
-    አጠቃላይ አስተያየት:
-    በአጠቃላይ የሥራ እንቅስቃሴው ጥሩ ነበር።
+  አጠቃላይ አስተያየት:
+  በአጠቃላይ የሥራ እንቅስቃሴው ጥሩ ነበር።
 
-    ከስራ የወጣሁበት ሰዓት: 09:30
-    ```
+  ከስራ የወጣሁበት ሰዓት: 09:30
+  ```
 
-    ```text
-    ቀን: 09-11-18
-    ብራንች: ጎላጉል እና ብስራተ ገብርኤል ብራንች
-    ስም: ቤዛ አያሌው
-    ስራ የገባሁበት ሰዓት:
-    ከ1:05 እስከ 2:20 በጎላጉል ብራንች
-    ከ3:30 እስከ 9:20 በብስራተ ገብርኤል ብራንች
-    ከ9:55 እስከ 12:00 በጎላጉል ብራንች
+  ```text
+  ቀን: 09-11-18
+  ብራንች: ጎላጉል እና ብስራተ ገብርኤል ብራንች
+  ስም: ቤዛ አያሌው
+  ስራ የገባሁበት ሰዓት:
+  ከ1:05 እስከ 2:20 በጎላጉል ብራንች
+  ከ3:30 እስከ 9:20 በብስራተ ገብርኤል ብራንች
+  ከ9:55 እስከ 12:00 በጎላጉል ብራንች
 
-    የተሰራ ስራዎች:
-    በጎላጉል እና በብስራተ ገብርኤል ብራንቾች በቼክሊስቱ መሰረት የሚከናወኑ የዕለት ተዕለት ተግባራትን፣ የአሰራር ሂደቶችን፣ የንጽህና አጠባበቅ ሁኔታዎችን እና የሰራተኞችን ዝግጁነት ተከታትዬ አረጋግጫለሁ።
-    በጎላጉል ብራንች በአንዳንድ ሰራተኞች ላይ የአሰራር ስርዓት ክፍተት ስለነበረ፤ እነዚህን ሰራተኞች እና ሱፐርቫይዘሩን ጨምሮ ያየሁትን የስራ አሰራር ክፍተት በድጋሚ እንዳይፈጽሙ መመሪያ ሰጥቻቸዋለሁ።
-    በጎላጉል ብራንች ማክሰኞ ሪፖርት ተደርጎ የነበረውን የእቃ ማጠቢያ ሲንክ ድሬኔጅ (ሲንፎን) በማትያስ አማካኝነት እንዲስተካከል አድርጌያለሁ።
-    በብስራተ ገብርኤል ብራንች ከዚህ ቀደም ተጠይቆ የነበረውን ኢንሴክት ኪለር በማትያስ አማካኝነት እንዲሰቀል አድርጌያለሁ።
+  የተሰራ ስራዎች:
+  በጎላጉል እና በብስራተ ገብርኤል ብራንቾች በቼክሊስቱ መሰረት የሚከናወኑ የዕለት ተዕለት ተግባራትን፣ የአሰራር ሂደቶችን፣ የንጽህና አጠባበቅ ሁኔታዎችን እና የሰራተኞችን ዝግጁነት ተከታትዬ አረጋግጫለሁ።
+  በጎላጉል ብራንች በአንዳንድ ሰራተኞች ላይ የአሰራር ስርዓት ክፍተት ስለነበረ፤ እነዚህን ሰራተኞች እና ሱፐርቫይዘሩን ጨምሮ ያየሁትን የስራ አሰራር ክፍተት በድጋሚ እንዳይፈጽሙ መመሪያ ሰጥቻቸዋለሁ።
+  በጎላጉል ብራንች ማክሰኞ ሪፖርት ተደርጎ የነበረውን የእቃ ማጠቢያ ሲንክ ድሬኔጅ (ሲንፎን) በማትያስ አማካኝነት እንዲስተካከል አድርጌያለሁ።
+  በብስራተ ገብርኤል ብራንች ከዚህ ቀደም ተጠይቆ የነበረውን ኢንሴክት ኪለር በማትያስ አማካኝነት እንዲሰቀል አድርጌያለሁ።
 
-    መፍትሄ የሚፈልጉ ጉዳዮች:
-    በብስራተ ገብርኤል ብራንች ያለው የዲፕ ፍራየር ኮንታክተር ተበላሽቶ ስለነበር ለማትያስ አሳውቄዋለሁ፤ ነገ መጥቶ እንደሚያስተካክለው አረጋግጦልኛል።
-    በብስራተ ገብርኤል በእግር ተረግጦ የሚሰራው የእጅ መታጠቢያ በህንፃው ላይ ባሉ የሌሎች ድርጅት ሰራተኞች ጭምር ጥቅም ላይ እየዋለ ይገኛል። በዚህም የተነሳ ከፍተኛ የሳሙና እና የውሃ ብክነት ከመኖሩም በላይ እጅ መታጠቢያው ቶሎ ቶሎ እየተበላሸ በመሆኑ፣ ከህንፃው አስተዳደር ጋር በመነጋገር አፋጣኝ መፍትሄ ሊሰጠው ይገባል።
-    በጎላጉል ብራንች የላሉ ሶኬቶች እና ማብሪያ ማጥፊያዎች ስላሉ ለማትያስ አሳውቄዋለሁ፤ ነገ መጥቶ እንደሚያስተካክል ነግሮኛል።
+  መፍትሄ የሚፈልጉ ጉዳዮች:
+  በብስራተ ገብርኤል ብራንች ያለው የዲፕ ፍራየር ኮንታክተር ተበላሽቶ ስለነበር ለማትያስ አሳውቄዋለሁ፤ ነገ መጥቶ እንደሚያስተካክለው አረጋግጦልኛል።
+  በብስራተ ገብርኤል በእግር ተረግጦ የሚሰራው የእጅ መታጠቢያ በህንፃው ላይ ባሉ የሌሎች ድርጅት ሰራተኞች ጭምር ጥቅም ላይ እየዋለ ይገኛል። በዚህም የተነሳ ከፍተኛ የሳሙና እና የውሃ ብክነት ከመኖሩም በላይ እጅ መታጠቢያው ቶሎ ቶሎ እየተበላሸ በመሆኑ፣ ከህንፃው አስተዳደር ጋር በመነጋገር አፋጣኝ መፍትሄ ሊሰጠው ይገባል።
+  በጎላጉል ብራንች የላሉ ሶኬቶች እና ማብሪያ ማጥፊያዎች ስላሉ ለማትያስ አሳውቄዋለሁ፤ ነገ መጥቶ እንደሚያስተካክል ነግሮኛል።
 
-    አጠቃላይ አስተያየት:
-    በአጠቃላይ በሁለቱም ብራንቾች ያለው የስራ እንቅስቃሴ ጥሩ ነው።
+  አጠቃላይ አስተያየት:
+  በአጠቃላይ በሁለቱም ብራንቾች ያለው የስራ እንቅስቃሴ ጥሩ ነው።
 
-    ከስራ የወጣሁበት ሰዓት: 12:00
-    ```
+  ከስራ የወጣሁበት ሰዓት: 12:00
+  ```
 
 ---
 
@@ -726,7 +726,7 @@
 
 #### Creation & Capture
 
-- **US-31.01** — As an Area Supervisor, I want report creation accepting my branch, optional declared date, the day clock pair and a required visit list whose first entry must be that same main branch — violations answered with field-level detail naming the offending visit — every referenced branch validated as active and mine, times accepted as display strings without ordering enforcement, and no supervisor-name field accepted at all since headers join my profile — so that creation encodes the visits model exactly.
+- **US-31.01** — As an Area Supervisor, I want report creation accepting my branch, date, req.user.fullName, the day clock pair, audio (1 or more) and a required visit (branch, clockIn/clockOut) list whose first entry must be that same main branch — violations answered with field-level detail naming the offending visit — every referenced branch validated as active and mine, times accepted as display strings without ordering enforcement, and no supervisor-name field accepted at all since headers join my profile — so that creation encodes the visits model exactly.
 - **US-31.02** — As an Area Supervisor, I want the whole visit block replaceable under those identical rules and individual visits editable or removable by position — except the main entry which is locked against both writing and deletion outright — with all capture edits refused once generated, so that the route structure stays truthful to what happened.
 - **US-31.03** — As an Area Supervisor, I want header fields editable through a targeted patch — date and clocks freely while pre-generation, branch swaps re-validating the main-visit lock and permitted only before any speech exists — so that early corrections stay cheap.
 
