@@ -25,14 +25,12 @@ plan → feedback → build → commit protocol.
 
 ## Current Cycle
 
-**Sub-section:** Section 3 Batch B — boundaries & access (3.1 exclusions + non-goals · 3.2 actor
-rules, registration model, ownership privacy, account-sharing ban)
-**State:** Batch A (scope capabilities, US-3.01–3.15) shipped this window; awaiting owner switch
-to plan mode for Batch B; then Section 3 closes
-**Next Step:** plan mode — present Batch B with D15 breakdowns (5 deferral exclusions,
-never-becomes non-goals consolidated, anonymous/authenticated surface rules, email+password-only
-registration w/ derived names + Google-stub no-password, everything-private-incl-branches +
-deletion-refused-while-referenced, one-person-per-account).
+**Sub-section:** 4.1 (Section 4 — Deferred Features & Non-Goals; cadence per D16 — likely ONE
+whole-section batch since heavy overlap with US-3.16–3.21 means few residual stories: rationale
+detail + re-admission conditions)
+**State:** Section 3 COMPLETE this window (Batch B shipped); awaiting owner switch to plan mode
+**Next Step:** plan mode — present Section 4 proposal with D15 dispositions; expect mostly
+owned-by-Section-3 skips with only re-admission conditions as new wants.
 
 ## Phases (one per top-level section; cycles are per sub-section)
 
@@ -59,7 +57,8 @@ deletion-refused-while-referenced, one-person-per-account).
 |   | **Section 2 — COMPLETE (US-2.01 … US-2.20)** | done | — |
 | 3 | Scope, Users & Personas | in_progress | partial |
 |   | — Batch A: scope capabilities (identity, branches, report mgmt, views, chat, analytics) | complete | this window |
-|   | — Batch B: boundaries & access | pending | — |
+|   | — Batch B: boundaries & access | complete | this window |
+|   | **Section 3 — COMPLETE (US-3.01 … US-3.27; Google-stub story dropped by owner ruling)** | done | — |
 | 4 | Deferred Features & Non-Goals | pending | — |
 | 5 | Core Business Rules | pending | — |
 | 6 | Report Format Specification | pending | — |

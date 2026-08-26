@@ -158,3 +158,17 @@
 ## Next
 
 - Await commit confirmation → push → announce **Section 3 Batch B (boundaries & access)**.
+
+## Session 13 — Section 3 Batch B (boundaries & access) — SECTION 3 COMPLETE
+
+- Plan with D15 disposition table: translation exclusion skipped (owned by US-1.37); platform
+  skipped (US-2.12/2.19); Google-stub story proposed with honest unavailable framing → owner
+  ruled DROP entirely; block renumbered US-3.16–3.27.
+- Build: Navigation + blocks appended; working files synced.
+- Milestone: Section 3 fully derived (12 capability + 12 boundary/access stories).
+- Commit pending: docs: user stories — Section 3 Batch B: boundaries & access.
+
+## Next
+
+- Await commit confirmation → push → announce **Section 4 (Deferred Features & Non-Goals)**,
+  proposed as a single light batch per D16.

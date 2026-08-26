@@ -23,6 +23,7 @@
   - [2.6 Definition of Done](#26-definition-of-done)
 - [3. Scope, Users & Personas](#3-scope-users--personas)
   - [3.1 Scope](#31-scope)
+  - [3.2 Users & Actor Model](#32-users--actor-model)
 
 ---
 
@@ -175,3 +176,24 @@
 #### Analytics
 
 - **US-3.15** — As an Area Supervisor, I want my records turned into ready-made insight — counts, statuses and activity per branch served to me — so that spotting patterns never requires manual tallying.
+
+#### Accepted Exclusions (this version)
+
+- **US-3.16** — As the product owner, I accept that this version reads silently — reports and transcriptions stay as text with nothing spoken aloud — so that the build stays focused on producing reports rather than voicing them.
+- **US-3.17** — As the product owner, I accept that transcription happens after a clip is uploaded rather than live while speaking, so that accuracy work keeps its full pipeline instead of a rushed stream.
+- **US-3.18** — As the product owner, I accept that everything happens in the browser with no native phone applications, so that one codebase serves every device I work from.
+- **US-3.19** — As the product owner, I accept that everyone uses the same single kind of account with no special roles or permission levels, so that the application remains simple for exactly the professional it serves.
+
+#### Permanent Non-Goals
+
+- **US-3.20** — As the product owner, I want this product to remain a supervision-reporting tool and nothing more — never drifting into being a general document editor or word processor — so that every feature keeps serving the daily report.
+- **US-3.21** — As the product owner, I want the boundaries of this product held firmly — one company's supervision world, not a multi-company platform; reporting, not payroll, inventory or sales; a workplace tool behind sign-in, never a public consumer app — so that scope discipline survives success.
+
+### 3.2 Users & Actor Model
+
+- **US-3.22** — As an anonymous visitor, I want exactly three places available to me — the introduction page plus sign-in and sign-up — while every working surface waits behind an account, so that the boundary between browsing and working stays obvious; and once signed in, I may still revisit the introduction page, seeing a sign-out affordance there instead of entry buttons.
+- **US-3.23** — As a Boss receiving my supervisor's reports, I want to do so entirely through the delivered files and documents — with no account of my own anywhere in the system — so that reading a report never requires joining anything.
+- **US-3.24** — As an Area Supervisor, I want sign-up to ask only for my email and password while my display name forms itself from my address, leaving picture and position for my profile page afterwards, so that joining takes seconds without questionnaires.
+- **US-3.25** — As an Area Supervisor, I want everything I create — branches, reports, recordings, transcriptions, conversations and analytics — to belong to me alone and stay invisible to every other account, with nothing ever shared or visible across accounts, so that my workspace is truly mine.
+- **US-3.26** — As an Area Supervisor, I want records connected to their branches by a living link whose removal is refused while anything still points at them, so that history can never dangle or break through an early deletion.
+- **US-3.27** — As the product owner, I want each account to belong to exactly one person with no shared logins, so that accountability for every report is never in doubt.
