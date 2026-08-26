@@ -14,6 +14,8 @@
   - [1.5 System Overview](#15-system-overview)
   - [1.6 Report Format Summary](#16-report-format-summary)
   - [1.7 Language & Tone](#17-language--tone)
+- [2. Goals, Objectives & Success Criteria](#2-goals-objectives--success-criteria)
+  - [2.1 Primary Goal](#21-primary-goal)
 
 ---
 
@@ -88,3 +90,12 @@
 - **US-1.36** — As an Area Supervisor, I want every piece of interface text — the application shell, navigation, page titles, labels, buttons, validation messages and helper guidance — written in English, so that the tooling around my work stays uniform and professional no matter which language my content uses.
 - **US-1.37** — As an Area Supervisor, I want my audio, transcriptions, AI conversations and generated reports kept exactly in the language I used — Amharic, English or a mix of both — with the system never translating anything on its own and any translation ability existing only as a separate future choice rather than part of this application, so that my words survive the whole journey verbatim.
 - **US-1.38** — As an Area Supervisor, I want every recording I make treated as Amharic speech by definition, so that transcription arrives tuned for my language on each and every clip.
+
+---
+
+## 2. Goals, Objectives & Success Criteria
+
+### 2.1 Primary Goal
+
+- **US-2.01** — As an Area Supervisor, I want to describe my working day once, aloud in Amharic, and receive the finished, professionally structured Amharic daily supervision report back with only minimal effort from me along the way, so that producing the report becomes a natural by-product of speaking rather than a task I must sit down and perform.
+- **US-2.02** — As an Area Supervisor, I want our way of reporting transformed — away from hand-writing reports in Microsoft Word, Google Docs, Telegram or WhatsApp and into an AI-assisted digital process that carries the work for me — so that daily documentation no longer leans on typing stamina, free evenings or perfect recall.

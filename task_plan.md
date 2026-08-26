@@ -25,13 +25,12 @@ plan → feedback → build → commit protocol.
 
 ## Current Cycle
 
-**Sub-section:** 2.1 Primary Goal (Section 2 — Goals, Objectives & Success Criteria)
-**State:** Section 1 fully shipped this window (1.7 done → all of Section 1 complete); awaiting
-owner switch to plan mode for the first Section 2 cycle
-**Next Step:** plan mode — present exact story statements for 2.1 Primary Goal with D15
-breakdowns; heading verbatim (goals = wants); per D11 embed goal mechanics inline; watch overlap
-with US-1.01/US-1.06 (speak-and-report vision + manual-writing elimination already stated) and
-carry only genuinely new framing per D14.
+**Sub-section:** 2.2 Supporting Goals
+**State:** 2.1 shipped this window (Section 2 opened); awaiting owner switch to plan mode for 2.2
+**Next Step:** plan mode — present exact story statements for 2.2 Supporting Goals with D15
+breakdowns; G1–G9 map to wants; dedupe against US-1.x owners per D14, carrying only each goal's
+distinctive facet (e.g., accuracy-first principle, surgical-correction guarantee, verified
+workflow, export breadth, Amharic-first stance).
 
 ## Phases (one per top-level section; cycles are per sub-section)
 
@@ -51,6 +50,13 @@ carry only genuinely new framing per D14.
 |   | — 1.6 Report Format Summary | pending | — |
 |   | — 1.7 Language & Tone | pending (adapted name) | — |
 | 2 | Goals, Objectives & Success Criteria | pending | — |
+| 2 | Goals, Objectives & Success Criteria | in_progress | partial |
+|   | — 2.1 Primary Goal | complete | this window |
+|   | — 2.2 Supporting Goals | pending | — |
+|   | — 2.3 Objectives | pending | — |
+|   | — 2.4 Success Criteria | pending (gate class per D08) | — |
+|   | — 2.5 Guardrails | pending (gate class) | — |
+|   | — 2.6 Definition of Done | pending (gate class) | — |
 | 3 | Scope, Users & Personas | pending | — |
 | 4 | Deferred Features & Non-Goals | pending | — |
 | 5 | Core Business Rules | pending | — |

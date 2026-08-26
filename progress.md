@@ -104,3 +104,15 @@
 ## Next
 
 - Await commit confirmation → push → announce **2.1 Primary Goal** (Section 2 opens).
+
+## Session 9 — Section 2.1 Primary Goal (Section 2 opened)
+
+- Plan with D15 breakdown: two goals angled at their unowned facets (effort-minimality;
+  workflow-transformation framing) to avoid cloning US-1.01/US-1.06 per D14.
+- Build: Section 2 heading + 2.1 block appended (US-2.01–US-2.02); Navigation extended;
+  task_plan phase table expanded for all Section 2 subsections. Commit pending:
+  docs: user stories — Section 2.1 Primary Goal.
+
+## Next
+
+- Await commit confirmation → push → announce **2.2 Supporting Goals**.
