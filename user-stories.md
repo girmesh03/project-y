@@ -12,6 +12,7 @@
   - [1.3 Problems to Solve](#13-problems-to-solve)
   - [1.4 Solution Objectives](#14-solution-objectives)
   - [1.5 System Overview](#15-system-overview)
+  - [1.6 Report Format Summary](#16-report-format-summary)
 
 ---
 
@@ -72,3 +73,11 @@
 
 - **US-1.29** — As an Area Supervisor, I want the whole journey to run as one continuous loop inside the same application — speaking my day into clips, hearing them back as transcriptions, refining those, generating the structured Amharic report, conversing the report into its final shape, and delivering it in the format my boss expects — so that a working day travels from voice to deliverable in one place and one sitting, never hopping between tools.
 - **US-1.30** — As an Area Supervisor, I want every artifact produced along the way — the day's clips, their transcriptions, my refinements, the generated report, and my exchanges with the AI — kept together as part of that same day's record, so that each stage always resumes from where the previous one ended and nothing has to be recreated.
+
+### 1.6 Report Format Summary
+
+- **US-1.31** — As an Area Supervisor, I want every generated report laid out on the same eight fixed Amharic lines — ቀን (the date), ብራንች (the branch), ስም (my name), ስራ የገባሁበት ሰዓት (the work-start time), then the three bulleted sections የተሰሩ ስራዎች (completed activities), መፍትሄ የሚፈሉ ጉዳዮች (unresolved issues) and አጠቃላይ አስተያየት (general opinion), closed by ከስራ የወጣሁበት ሰዓት (the work-exit time) — so that every report my boss receives carries exactly the shape the organization expects.
+- **US-1.32** — As an Area Supervisor, I want a day spent at one branch rendered in the single-branch form — one branch name on the branch line and one plain work-start time — so that simple days stay simple.
+- **US-1.33** — As an Area Supervisor, I want a day covering several visits rendered in the multi-branch form — all visited branches joined with " / " on the branch line, and one time-range line per visit reading ከ[HH:mm] - [HH:mm] followed by the branch name and ብራንች, ordered by when each visit started, with the day starting at the earliest clock-in and ending at the latest clock-out — so that even the busiest day reads unambiguously.
+- **US-1.34** — As a Boss receiving an exported report, I want professional, direct, clear Amharic written from the supervisor's point of view in the style of the organization's sample reports, so that every submission reads finished and presentable without edits.
+- **US-1.35** — As an Area Supervisor, I want each activity in the generated report written in my first-person voice with wording shaped by the kind of work it was — a check reported as verifying, a repair follow-up as arranging, a directive as instructing — and every issue written as an open matter asking for its solution, so that each line reads like me reporting my own day rather than loose narration.

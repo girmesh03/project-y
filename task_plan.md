@@ -25,12 +25,11 @@ plan → feedback → build → commit protocol.
 
 ## Current Cycle
 
-**Sub-section:** 1.6 Report Format Summary
-**State:** Section 1 amendments + 1.5 shipped this window; awaiting owner switch to plan mode for 1.6
-**Next Step:** plan mode — present exact story statements for 1.6 Report Format Summary with the
-plain-language breakdown style (D15); heading stays verbatim per tone policy; per D11 embed the
-format mechanics the objective level owns (Type-1/Type-2 distinction at want altitude; verbatim
-skeletons land at their owning cycles).
+**Sub-section:** 1.7 Language & Tone (adapted name per D05)
+**State:** 1.6 shipped this window; awaiting owner switch to plan mode for 1.7
+**Next Step:** plan mode — present exact story statements for 1.7 with D15 breakdowns;
+per D11 embed the language-boundary mechanics the objective level owns (English chrome /
+content freedom / transliteration already partly in US-1.28 — dedupe carefully per D14).
 
 ## Phases (one per top-level section; cycles are per sub-section)
 
@@ -42,7 +41,8 @@ skeletons land at their owning cycles).
 |   | — 1.3 Problems to Solve | complete | 84e0b63 (files) / 1e36352 |
 |   | — 1.4 Solution Objectives | complete | 9f35173 |
 |   | — Section 1 completeness amendments (US-1.21, US-1.28) | complete | this window |
-|   | — 1.5 System Overview | complete | this window |
+|   | — 1.5 System Overview | complete | f52b786 |
+|   | — 1.6 Report Format Summary | complete | this window |
 |   | — 1.5 System Overview | pending | — |
 |   | — 1.6 Report Format Summary | pending | — |
 |   | — 1.7 Language & Tone | pending (adapted name) | — |

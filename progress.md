@@ -79,3 +79,16 @@
 ## Next
 
 - Await commit confirmation → push → announce **1.6 Report Format Summary**.
+
+## Session 7 — Section 1.6 Report Format Summary
+
+- Plan with D15 breakdown table (skeleton lines, Type-1/Type-2 rules, notation, tone).
+- Owner addition: generation-time item voice — activities first-person contextualized by work
+  kind; issues framed as matters requiring solution → new US-1.35.
+- Caught and corrected a label-typo risk before write (የተሰሩ ስራዎች verified form used).
+- Build: Navigation + 1.6 block appended (US-1.31–US-1.35); working files synced. Commit pending:
+  docs: user stories — Section 1.6 Report Format Summary.
+
+## Next
+
+- Await commit confirmation → push → announce **1.7 Language & Tone** (adapted name per D05).
